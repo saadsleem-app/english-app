@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#FBF6EC">
+<link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>إنجليزي آيلتس — محمد بيه خالد</title>
@@ -309,7 +310,8 @@ window.IC = {
 };
 
 window.DATA = {
-  app: { name:'إنجليزي آيلتس', user:'محمد بيه خالد', ver:'0.1', build:'2026-12-25' },
+  app: { name:'إنجليزي آيلتس', user:'محمد بيه خالد', ver:'0.1', build:'2026-12-25',
+         pkg:'com.saad.english', label:'إنجليزي آيلتس', key:'enapp.v1' },
 
   levels: [
     { id:'fnd', code:'F1', name:'تأسيس آيلتس', en:'IELTS Foundation', note:'الأساس: مفردات وقواعد ونطق', band:'A2 → B1', units:4 },
@@ -597,9 +599,11 @@ var DEF = {
   wordsSeen:{}
 };
 var ST;
+var KEY = (D.app && D.app.key ? D.app.key : 'enapp.v1');
+window.STOREKEY = KEY;
 function loadState(){
   try{
-    var raw = localStorage.getItem('ielts_state');
+    var raw = localStorage.getItem(KEY+'.state');
     ST = raw ? JSON.parse(raw) : null;
   }catch(e){ ST = null; }
   if(!ST || typeof ST !== 'object') ST = JSON.parse(JSON.stringify(DEF));
@@ -615,7 +619,7 @@ var saveT=null;
 function save(){
   clearTimeout(saveT);
   saveT = setTimeout(function(){
-    try{ localStorage.setItem('ielts_state', JSON.stringify(ST)); flashSaved(); }
+    try{ localStorage.setItem(KEY+'.state', JSON.stringify(ST)); flashSaved(); }
     catch(e){ toast('مش قادر أحفظ التقدم — المساحة مليانة'); }
   }, 120);
 }
@@ -1317,7 +1321,7 @@ window.SAVE_WRITING = function(id){
   var t = document.getElementById('wtext');
   var n = t ? (t.value.trim().match(/\S+/g)||[]).length : 0;
   if(n < 30){ toast('اكتب على الأقل ٣٠ كلمة قبل الحفظ'); return; }
-  try{ localStorage.setItem('ielts_w_'+id, t.value); }catch(e){}
+  try{ localStorage.setItem(window.STOREKEY+'.writing.'+id, t.value); }catch(e){}
   window.SAVE_TASK(id, 1, 1);
 };
 window.SAVE_TASK = function(id, c, t){
@@ -1671,6 +1675,9 @@ SCREENS.settings = function(){
     '<button class="btn ghost sm" onclick="MEASURE()">قياس</button></div>'+
     '<div class="hr"></div>'+
     '<div class="row"><div class="grow"><b class="small">نسخة التطبيق</b><div class="small muted">'+esc(D.app.ver)+' · '+esc(D.app.build)+'</div></div><span class="badge ok">محدّث</span></div>'+
+    '<div class="hr"></div>'+
+    '<div class="row"><div class="grow"><b class="small">هوية التطبيق</b><div class="small muted" style="direction:ltr;text-align:right">'+esc(D.app.pkg)+'</div></div><span class="badge grey">مستقل</span></div>'+
+    '<div class="small muted" style="margin-top:8px">ده معرّف التطبيق في نسخة الأندرويد. مختلف تمامًا عن تطبيق الألماني، فالاتنين بيقعدوا جنب بعض على نفس الموبايل ومحدش بيمسح التاني.</div>'+
     '<div class="small muted" style="margin-top:10px">التحديثات بتيجي في نسخة الأندرويد. النسخة اللي في المتصفح دي بتفتح على طول من غير تنزيل.</div></div>';
 
   h += '<div class="sec"><h2>عن التطبيق</h2></div>';
@@ -1717,12 +1724,12 @@ window.SET_NOTIF = function(){
 window.SET_NOTIF_TIME = function(v){ window.ST.notifTime=v; window.SAVE(); window.RENDER(); };
 window.RESET = function(){
   if(!confirm('هتمسح كل التقدم. متأكد؟')) return;
-  try{ localStorage.removeItem('ielts_state'); }catch(e){}
+  try{ localStorage.removeItem(window.STOREKEY+'.state'); }catch(e){}
   location.reload();
 };
 window.STORAGE_TEXT = function(){
   var n = 0;
-  try{ n = (localStorage.getItem('ielts_state')||'').length; }catch(e){}
+  try{ n = (localStorage.getItem(window.STOREKEY+'.state')||'').length; }catch(e){}
   return (n/1024).toFixed(1)+' كيلوبايت في المتصفح';
 };
 window.MEASURE = function(){
