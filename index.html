@@ -287,6 +287,8 @@ textarea.inp{min-height:120px;padding:12px 14px;line-height:1.6;resize:vertical}
 .formline{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.75;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;color:var(--ink);word-break:break-word}
 .formline div+div{margin-top:2px}
 
+textarea.inp::placeholder{text-align:right}
+
 </style>
 </head>
 <body>
@@ -4615,7 +4617,7 @@ SCREENS.task = function(R){
     (t.guide||[]).forEach(function(g,i){ h += '<div class="li"><span class="ic">'+(i+1)+'</span><span class="tx"><b style="font-weight:600">'+esc(g)+'</b></span></div>'; });
     h += '</div>';
     h += '<div class="sec"><h2>اكتب هنا</h2><span class="more" id="wcount">0 كلمة</span></div>';
-    h += '<textarea class="inp" id="wtext" placeholder="Start writing…" oninput="WCOUNT()" style="direction:ltr;text-align:left"></textarea>';
+    h += '<textarea class="inp" id="wtext" placeholder="اكتب إجابتك هنا" oninput="WCOUNT()" style="direction:ltr;text-align:left"></textarea>';
     window._bandOpts = {kind:'writing', minWords:t.minWords, task:t.task};
     h += '<div id="bandout"></div>';
     h += '<button class="btn ghost" style="margin-top:10px" onclick="BAND_SHOW_W()">قدّر إجابتي بالباند</button>';
@@ -5309,7 +5311,7 @@ window.addEventListener('load', function(){
           if(t.data){
             h += '<div dir="ltr" style="margin-top:10px">'+window.CHART_HTML(t.data, t.prompt_en, t.title)+'</div>';
           }
-          h += '<textarea class="inp" style="margin-top:10px;min-height:150px;direction:ltr;text-align:left" placeholder="Write your answer here" oninput="MK_TEXT(\'t'+t.task+'\',this.value)">'+esc((st.text||{})['t'+t.task]||'')+'</textarea>';
+          h += '<textarea class="inp" style="margin-top:10px;min-height:150px;direction:ltr;text-align:left" placeholder="اكتب إجابتك هنا" oninput="MK_TEXT(\'t'+t.task+'\',this.value)">'+esc((st.text||{})['t'+t.task]||'')+'</textarea>';
           h += '<div class="small muted" style="margin-top:6px">عدد الكلمات: '+((st.text||{})['t'+t.task]||'').trim().split(/\s+/).filter(Boolean).length+'</div></div>';
         });
       }
@@ -5327,7 +5329,7 @@ window.addEventListener('load', function(){
         m.parts.forEach(function(p){
           var key = 'p'+p.part, val = ((st.text||{})[key]||'');
           h += '<div class="card"><div class="small muted">Part '+p.part+' — اكتب اللي قلته بالإنجليزي</div>'+
-            '<textarea class="inp" style="margin-top:8px;min-height:110px;direction:ltr;text-align:left" placeholder="Type what you said" oninput="MK_TEXT(\''+key+'\',this.value)">'+esc(val)+'</textarea>'+
+            '<textarea class="inp" style="margin-top:8px;min-height:110px;direction:ltr;text-align:left" placeholder="اكتب اللي قلته" oninput="MK_TEXT(\''+key+'\',this.value)">'+esc(val)+'</textarea>'+
             '<div class="small muted" style="margin-top:6px">عدد الكلمات: '+(val.trim().split(/\s+/).filter(Boolean).length)+'</div></div>';
         });
         h += '<div class="card flat"><div class="small muted">سجّل صوتك بموبايلك وأنت بتتكلم، وسمّع نفسك بعدين. مفيش تسجيل جوه التطبيق.</div></div>';
