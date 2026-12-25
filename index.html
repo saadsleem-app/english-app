@@ -283,6 +283,10 @@ textarea.inp{min-height:120px;padding:12px 14px;line-height:1.6;resize:vertical}
 .tile .im svg{width:38px;height:38px;stroke:var(--gold-2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .chip svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;vertical-align:-2px}
 
+/* سطر الشكل اللاتيني المستقل (bidi) */
+.formline{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.75;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;color:var(--ink);word-break:break-word}
+.formline div+div{margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -582,7 +586,8 @@ window.L1_UNITS = [
    {id:'w11', en:'colleague', ar:'زميل شغل', ipa:'/ˈkɒliːɡ/', pos:'noun', ex_en:'My colleague speaks English well.', ex_ar:'زميلي في الشغل بيتكلم إنجليزي كويس.'},
    {id:'w12', en:'neighbour', ar:'جار', ipa:'/ˈneɪbə/', pos:'noun', ex_en:'My neighbour has two children.', ex_ar:'جاري عنده طفلين.'}
   ],
-  grammar:{ id:'g1', title:'فعل be: am / is / are', note:'I am · he/she/it is · you/we/they are. النفي: am not / is not / are not.',
+  grammar:{ id:'g1', title:'فعل be: am / is / are', note:'فعل الكينونة في الحاضر: لكل ضمير شكله، والنفي بكلمة النفي، والسؤال بتقديم الفعل.',
+   form:'I am · he/she/it is · you/we/they are\nnegative: am not / is not / are not',
    ex:[{en:'I am from Egypt.', ar:'أنا من مصر.'},{en:'She is a nurse.', ar:'هي ممرضة.'},{en:'They are at home.', ar:'هما في البيت.'}],
    ex_q:{q:'She ___ a nurse.', opts:['is','are','am'], a:0} },
   pron:{ id:'p1', title:'صوت /ɪ/ القصير', note:'sit · live · this — مش /iː/ الطويلة زي seat',
@@ -603,7 +608,8 @@ window.L1_UNITS = [
    {id:'w23', en:'sleep', ar:'ينام', ipa:'/sliːp/', pos:'verb', ex_en:'I sleep before eleven.', ex_ar:'بنام قبل الحداشر.'},
    {id:'w24', en:'usually', ar:'عادةً', ipa:'/ˈjuːʒuəli/', pos:'adv', ex_en:'I usually walk to work.', ex_ar:'عادةً بمشي للشغل.'}
   ],
-  grammar:{ id:'g2', title:'الحاضر البسيط', note:'I/you/we/they + الفعل · he/she/it + s. النفي: don\'t / doesn\'t.',
+  grammar:{ id:'g2', title:'الحاضر البسيط', note:'الحاضر البسيط: الفعل زي ما هو مع الجمع، وبياخد s مع المفرد الغائب، والنفي والسؤال بفعل مساعد.',
+   form:'I/you/we/they work · he/she/it works\nnegative: don\'t / doesn\'t · question: Do you …?',
    ex:[{en:'I start at eight.', ar:'ببدأ الساعة تمانية.'},{en:'She starts at nine.', ar:'هي بتبدأ الساعة تسعة.'},{en:'He does not work on Friday.', ar:'هو ما بيشتغلش يوم الجمعة.'}],
    ex_q:{q:'He ___ at four.', opts:['finishes','finish','finishing'], a:0} },
   pron:{ id:'p2', title:'نهاية -s في الأفعال', note:'starts /s/ · goes /z/ · finishes /ɪz/',
@@ -624,7 +630,8 @@ window.L1_UNITS = [
    {id:'w35', en:'grandfather', ar:'جد', ipa:'/ˈɡrænfɑːðə/', pos:'noun', ex_en:'My grandfather is eighty.', ex_ar:'جدي عنده تمانين سنة.'},
    {id:'w36', en:'relative', ar:'قريب (من العيلة)', ipa:'/ˈrelətɪv/', pos:'noun', ex_en:'We visit our relatives on Friday.', ex_ar:'بنزور قرايبنا يوم الجمعة.'}
   ],
-  grammar:{ id:'g3', title:'الملكية: my / his / her + \'s', note:'my mother · his wife · Sara\'s brother',
+  grammar:{ id:'g3', title:'الملكية: my / his / her + \'s', note:'الملكية: صفة ملكية قبل الاسم، أو إضافة ’s للاسم.',
+   form:'my mother · his wife · Sara\'s brother',
    ex:[{en:'My sister is a nurse.', ar:'أختي ممرضة.'},{en:'Khaled\'s father is a driver.', ar:'أبو خالد سواق.'}],
    ex_q:{q:'This is ___ book. (أنا)', opts:['my','me','I'], a:0} },
   pron:{ id:'p3', title:'صوت /θ/ و /ð/', note:'three /θ/ · this /ð/ — اللسان بين الأسنان',
@@ -645,7 +652,8 @@ window.L1_UNITS = [
    {id:'w47', en:'move in', ar:'يسكن / ينتقل للسكن', ipa:'/muːv ɪn/', pos:'verb', ex_en:'We move in next week.', ex_ar:'هنسكن الأسبوع الجاي.'},
    {id:'w48', en:'deposit', ar:'تأمين / عربون', ipa:'/dɪˈpɒzɪt/', pos:'noun', ex_en:'They ask for one month deposit.', ex_ar:'بيطلبوا تأمين شهر.'}
   ],
-  grammar:{ id:'g4', title:'There is / There are', note:'There is + مفرد · There are + جمع. النفي: There isn\'t / There aren\'t.',
+  grammar:{ id:'g4', title:'There is / There are', note:'للتعبير عن وجود حاجة في المكان: صيغة للمفرد وصيغة للجمع، والنفي بكلمة النفي.',
+   form:'There is + singular · There are + plural\nnegative: There isn\'t / There aren\'t',
    ex:[{en:'There is a lift in the building.', ar:'فيه أسانسير في العمارة.'},{en:'There are two bedrooms.', ar:'فيه أوضتين نوم.'}],
    ex_q:{q:'___ two bedrooms in the flat.', opts:['There are','There is','It is'], a:0} },
   pron:{ id:'p4', title:'الصوت الخفيف /ə/', note:'الكلمة فيها مقطع ضعيف سريع: banana /bəˈnɑːnə/',
@@ -666,7 +674,8 @@ window.L1_UNITS = [
    {id:'w59', en:'frozen', ar:'مجمد', ipa:'/ˈfrəʊzn/', pos:'adj', ex_en:'I buy frozen vegetables sometimes.', ex_ar:'بشتري خضار مجمد ساعات.'},
    {id:'w60', en:'discount', ar:'خصم', ipa:'/ˈdɪskaʊnt/', pos:'noun', ex_en:'There is a discount today.', ex_ar:'فيه خصم النهاردة.'}
   ],
-  grammar:{ id:'g5', title:'some / any / a lot of', note:'some في الإثبات · any في النفي والسؤال',
+  grammar:{ id:'g5', title:'some / any / a lot of', note:'كلمات الكمية: واحدة للإثبات، وواحدة للنفي والسؤال، وواحدة للكمية الكبيرة.',
+   form:'some (positive) · any (negative/question) · a lot of (large quantity)',
    ex:[{en:'I need some milk.', ar:'محتاج شوية لبن.'},{en:'We do not have any bread.', ar:'معندناش عيش.'}],
    ex_q:{q:'Do you have ___ water?', opts:['any','some','a'], a:0} },
   pron:{ id:'p6', title:'/æ/ قصيرة و /e/', note:'man /æ/ · men /e/ — افتح بقك أكتر في الأولى',
@@ -687,7 +696,8 @@ window.L1_UNITS = [
    {id:'w71', en:'healthy', ar:'صحي', ipa:'/ˈhelθi/', pos:'adj', ex_en:'Walking every day is healthy.', ex_ar:'المشي كل يوم صحي.'},
    {id:'w72', en:'tired', ar:'تعبان', ipa:'/ˈtaɪəd/', pos:'adj', ex_en:'I am tired after the night shift.', ex_ar:'أنا تعبان بعد وردية الليل.'}
   ],
-  grammar:{ id:'g6', title:'have / has', note:'I/you/we/they have · he/she/it has',
+  grammar:{ id:'g6', title:'have / has', note:'الملكية بفعل الملكية: شكل للجمع وشكل للمفرد الغائب.',
+   form:'I/you/we/they have · he/she/it has',
    ex:[{en:'I have a headache.', ar:'عندي صداع.'},{en:'She has a fever.', ar:'عندها حرارة.'}],
    ex_q:{q:'He ___ a bad cough.', opts:['has','have','is'], a:0} },
   pron:{ id:'p7', title:'/v/ و /f/', note:'very /v/ · fan /f/ — الشفة تحت الأسنان',
@@ -708,7 +718,8 @@ window.L1_UNITS = [
    {id:'w83', en:'contract', ar:'عقد', ipa:'/ˈkɒntrækt/', pos:'noun', ex_en:'I signed a one-year contract.', ex_ar:'وقعت عقد سنة.'},
    {id:'w84', en:'skill', ar:'مهارة', ipa:'/skɪl/', pos:'noun', ex_en:'English is an important skill.', ex_ar:'الإنجليزي مهارة مهمة.'}
   ],
-  grammar:{ id:'g7', title:'الحاضر المستمر', note:'am/is/are + فعل+ing للحاجة اللي بتحصل دلوقتي',
+  grammar:{ id:'g7', title:'الحاضر المستمر', note:'للحاجة اللي بتحصل دلوقتي: فعل الكينونة + الفعل + ing.',
+   form:'am/is/are + verb-ing',
    ex:[{en:'I am working now.', ar:'أنا بشتغل دلوقتي.'},{en:'They are having a break.', ar:'هما بياخدوا استراحة دلوقتي.'}],
    ex_q:{q:'She ___ for a new job.', opts:['is looking','look','looks'], a:0} },
   pron:{ id:'p8', title:'التشديد في الكلمات الطويلة', note:'الاسم غالبًا في الأول، الفعل في الآخر: RECord / reCORD',
@@ -729,7 +740,8 @@ window.L1_UNITS = [
    {id:'w95', en:'cancel', ar:'يلغي', ipa:'/ˈkænsl/', pos:'verb', ex_en:'They cancelled the trip.', ex_ar:'هم لغوا الرحلة.'},
    {id:'w96', en:'arrive at', ar:'يوصل إلى (مكان)', ipa:'/əˈraɪv æt/', pos:'phrase', ex_en:'We arrive at the station at six.', ex_ar:'بنوصل المحطة الساعة ستة.'}
   ],
-  grammar:{ id:'g8', title:'الماضي البسيط (الأفعال المنتظمة)', note:'الفعل + ed: book → booked · arrive → arrived',
+  grammar:{ id:'g8', title:'الماضي البسيط (الأفعال المنتظمة)', note:'الماضي المنتظم: نزوّد ed على الفعل، مع تغييرات بسيطة في الإملاء.',
+   form:'book → booked · arrive → arrived · study → studied',
    ex:[{en:'I booked two tickets.', ar:'حجزت تذكرتين.'},{en:'The train arrived late.', ar:'القطر وصل متأخر.'}],
    ex_q:{q:'We ___ the hotel last week.', opts:['booked','book','booking'], a:0} },
   pron:{ id:'p9', title:'نهايات -ed', note:'booked /t/ · arrived /d/ · wanted /ɪd/',
@@ -750,7 +762,8 @@ window.L1_UNITS = [
    {id:'w107', en:'degree', ar:'شهادة جامعية', ipa:'/dɪˈɡriː/', pos:'noun', ex_en:'She has a degree in nursing.', ex_ar:'عندها بكالوريوس تمريض.'},
    {id:'w108', en:'improve', ar:'يتحسن / يحسّن', ipa:'/ɪmˈpruːv/', pos:'verb', ex_en:'I want to improve my English.', ex_ar:'عايز أحسّن إنجليزي.'}
   ],
-  grammar:{ id:'g9', title:'الماضي البسيط (الأفعال الشاذة)', note:'go → went · have → had · take → took. السؤال: Did you …?',
+  grammar:{ id:'g9', title:'الماضي البسيط (الأفعال الشاذة)', note:'أفعال الماضي الشاذة بتتغير شكلها، والسؤال بفعل مساعد.',
+   form:'go → went · have → had · take → took\nquestion: Did you …?',
    ex:[{en:'I went to the library yesterday.', ar:'رحت المكتبة امبارح.'},{en:'Did you finish the homework?', ar:'خلصت الواجب؟'}],
    ex_q:{q:'I ___ the exam last term.', opts:['took','take','taken'], a:0} },
   pron:{ id:'p10', title:'صوت /ŋ/', note:'thinking · English · long — مش /n/ عادية',
@@ -771,7 +784,8 @@ window.L1_UNITS = [
    {id:'w119', en:'flood', ar:'فيضان / غرق', ipa:'/flʌd/', pos:'noun', ex_en:'The flood closed the road.', ex_ar:'الفيضان قفل الطريق.'},
    {id:'w120', en:'dry', ar:'جاف / ناشف', ipa:'/draɪ/', pos:'adj', ex_en:'The air is dry in summer.', ex_ar:'الهوا ناشف في الصيف.'}
   ],
-  grammar:{ id:'g10', title:'المقارنة والتفضيل', note:'hot → hotter → the hottest · useful → more useful → the most useful',
+  grammar:{ id:'g10', title:'المقارنة والتفضيل', note:'المقارنة بين اتنين، والتفضيل بين مجموعة، والصفة الطويلة بترتيب مختلف.',
+   form:'hot → hotter → the hottest · useful → more useful → the most useful',
    ex:[{en:'Summer is hotter than spring.', ar:'الصيف أحر من الربيع.'},{en:'This is the hottest month.', ar:'ده أحر شهر.'}],
    ex_q:{q:'Cairo is ___ than Tanta.', opts:['bigger','big','biggest'], a:0} },
   pron:{ id:'p11', title:'/w/ و /v/', note:'weather /w/ · very /v/ — /w/ الشفتين مدورين',
@@ -792,7 +806,8 @@ window.L1_UNITS = [
    {id:'w131', en:'meet', ar:'يقابل', ipa:'/miːt/', pos:'verb', ex_en:'We meet every Friday.', ex_ar:'بنتقابل كل جمعة.'},
    {id:'w132', en:'weekend', ar:'ويك إند / آخر الأسبوع', ipa:'/ˌwiːkˈend/', pos:'noun', ex_en:'I rest at the weekend.', ex_ar:'برتاح في الويك إند.'}
   ],
-  grammar:{ id:'g11', title:'like / enjoy + فعل+ing', note:'I like reading · I enjoy swimming · I would like to travel',
+  grammar:{ id:'g11', title:'like / enjoy + فعل+ing', note:'بعد أفعال الإعجاب بنستخدم الفعل + ing، وبعد الرغبة بنستخدم to + الفعل.',
+   form:'I like reading · I enjoy swimming · I would like to travel',
    ex:[{en:'I like playing football.', ar:'بحب ألعب كورة.'},{en:'She enjoys cooking.', ar:'هي بتستمتع بالطبخ.'}],
    ex_q:{q:'I enjoy ___ music.', opts:['listening to','listen','to listen'], a:0} },
   pron:{ id:'p12', title:'الاختصارات والربط', note:'I\'d like · don\'t · it\'s — الحروف بتتاكل في الكلام السريع',
@@ -813,7 +828,8 @@ window.L1_UNITS = [
    {id:'w143', en:'building', ar:'مبنى / عمارة', ipa:'/ˈbɪldɪŋ/', pos:'noun', ex_en:'The building is tall.', ex_ar:'المبنى عالي.'},
    {id:'w144', en:'entrance', ar:'مدخل', ipa:'/ˈentrəns/', pos:'noun', ex_en:'The entrance is at the back.', ex_ar:'المدخل في الخلف.'}
   ],
-  grammar:{ id:'g12', title:'حروف المكان والأمر', note:'in / on / at · الأمر: Turn left · Go straight',
+  grammar:{ id:'g12', title:'حروف المكان والأمر', note:'حروف المكان الثلاثة، وصيغة الأمر.',
+   form:'in / on / at · Turn left · Go straight',
    ex:[{en:'The bank is on the left.', ar:'البنك على الشمال.'},{en:'Turn right at the lights.', ar:'خد يمين عند الإشارة.'}],
    ex_q:{q:'The café is ___ the school.', opts:['next to','next','to next'], a:0} },
   pron:{ id:'p5', title:'نغمة السؤال', note:'الأسئلة بـ yes/no بتطلع النغمة في الآخر · أسئلة wh- بتنزل',
@@ -1221,18 +1237,18 @@ window.L1_SPEAKING = [
 
 /* بيانات كل وحدة: بترفع أي مهارة، وبتدرّب أي نوع مهمة، وبعدها تقدر تعمل إيه */
 window.L1_META = {
-  f1u1:{ skill:'الاستماع + الكتابة', task:'Listening Part 1 · Form completion — Writing Task 1: جمل تعريف بسيطة', canDo:'تقدّم نفسك وتكتب بياناتك الشخصية في ٤ جمل صح.' },
-  f1u2:{ skill:'الاستماع + المحادثة', task:'Listening Part 1 · Form completion — Speaking Part 1: أسئلة عن الروتين', canDo:'تحكي يومك بالترتيب وتقول مواعيدك بالساعة.' },
-  f1u3:{ skill:'المحادثة + القراءة', task:'Speaking Part 1 · وصف الأشخاص — Reading: TFNG على وصف', canDo:'تتكلم عن عيلتك وتوصف شخص في جمل كاملة.' },
-  f1u4:{ skill:'الاستماع + الكتابة', task:'Listening Part 1 · Form completion (سكن) — Writing: وصف مكان', canDo:'تسأل عن شقة وتفهم شروط الإيجار والعربون.' },
-  f1u5:{ skill:'الاستماع + المحادثة', task:'Listening Part 1 · Form completion (حجز) — Speaking Part 1: الأكل', canDo:'تشتري وتطلب أكل وتسأل عن السعر والفاتورة.' },
-  f1u6:{ skill:'الاستماع + المحادثة', task:'Listening Part 1 · موعد طبي — Speaking Part 3: الصحة', canDo:'توصف وجع وتحجز ميعاد وتفهم تعليمات الدوا.' },
-  f1u7:{ skill:'القراءة + الكتابة', task:'Reading: MCQ — Writing Task 2: رأي في الشغل', canDo:'تتكلم عن خبرتك ومهاراتك وتكتب فقرة عن وظيفة.' },
-  f1u8:{ skill:'الاستماع + القراءة', task:'Listening Part 2 · Map labelling — Reading: ملء فراغات', canDo:'تشتري تذكرة وتسأل عن رصيف وميعاد قطر.' },
-  f1u9:{ skill:'القراءة + الكتابة', task:'Reading: TFNG — Writing Task 2: التعليم', canDo:'تتكلم عن دراستك وتكتب رأيك في طريقة تعليم.' },
-  f1u10:{ skill:'الاستماع + الكتابة', task:'Listening Part 4 · Note completion — Writing Task 1: وصف أرقام', canDo:'تفهم نشرة جو وتوصف تغير في الأرقام.' },
-  f1u11:{ skill:'المحادثة + القراءة', task:'Speaking Part 1 و2 — Reading: MCQ', canDo:'تتكلم عن هواياتك وتفضيلاتك بدقيقة كاملة.' },
-  f1u12:{ skill:'الاستماع + المحادثة', task:'Listening Part 2 · Map labelling — Speaking Part 1: مدينتك', canDo:'تسأل عن مكان وتفهم وتدّي اتجاهات.' }
+  f1u1:{ skill:'الاستماع + الكتابة', task:'Listening Part 1 · Form completion + Writing Task 1', taskAr:'مهمة استماع (ملء نموذج بيانات) ومهمة كتابة (جمل تعريف بسيطة).', canDo:'تقدّم نفسك وتكتب بياناتك الشخصية في ٤ جمل صح.' },
+  f1u2:{ skill:'الاستماع + المحادثة', task:'Listening Part 1 · Form completion + Speaking Part 1', taskAr:'مهمة استماع (ملء نموذج) وأسئلة محادثة عن الروتين.', canDo:'تحكي يومك بالترتيب وتقول مواعيدك بالساعة.' },
+  f1u3:{ skill:'المحادثة + القراءة', task:'Speaking Part 1 + Reading · True/False/Not Given', taskAr:'أسئلة محادثة عن وصف الأشخاص، وسؤال قراءة صح/غلط/غير مذكور.', canDo:'تتكلم عن عيلتك وتوصف شخص في جمل كاملة.' },
+  f1u4:{ skill:'الاستماع + الكتابة', task:'Listening Part 1 · Form completion + Writing Task 1', taskAr:'مهمة استماع (ملء نموذج سكن) ومهمة كتابة (وصف مكان).', canDo:'تسأل عن شقة وتفهم شروط الإيجار والعربون.' },
+  f1u5:{ skill:'الاستماع + المحادثة', task:'Listening Part 1 · Form completion + Speaking Part 1', taskAr:'مهمة استماع (حجز) وأسئلة محادثة عن الأكل.', canDo:'تشتري وتطلب أكل وتسأل عن السعر والفاتورة.' },
+  f1u6:{ skill:'الاستماع + المحادثة', task:'Listening Part 1 · Note completion + Speaking Part 3', taskAr:'مهمة استماع (ملء ملاحظات) وأسئلة محادثة عن الصحة.', canDo:'توصف وجع وتحجز ميعاد وتفهم تعليمات الدوا.' },
+  f1u7:{ skill:'القراءة + الكتابة', task:'Reading · Multiple choice + Writing Task 2', taskAr:'سؤال قراءة اختيار من متعدد، ومهمة كتابة رأي.', canDo:'تتكلم عن خبرتك ومهاراتك وتكتب فقرة عن وظيفة.' },
+  f1u8:{ skill:'الاستماع + القراءة', task:'Listening Part 2 · Map labelling + Reading · Gap fill', taskAr:'مهمة استماع (توصيف خريطة) وسؤال قراءة ملء فراغات.', canDo:'تشتري تذكرة وتسأل عن رصيف وميعاد قطر.' },
+  f1u9:{ skill:'القراءة + الكتابة', task:'Reading · True/False/Not Given + Writing Task 2', taskAr:'سؤال قراءة صح/غلط/غير مذكور، ومهمة كتابة عن التعليم.', canDo:'تتكلم عن دراستك وتكتب رأيك في طريقة تعليم.' },
+  f1u10:{ skill:'الاستماع + الكتابة', task:'Listening Part 4 · Note completion + Writing Task 1', taskAr:'مهمة استماع (ملء ملاحظات) ومهمة كتابة وصف أرقام.', canDo:'تفهم نشرة جو وتوصف تغير في الأرقام.' },
+  f1u11:{ skill:'المحادثة + القراءة', task:'Speaking Part 1 and 2 + Reading · Multiple choice', taskAr:'أسئلة محادثة (جزء ١ و٢) وسؤال قراءة اختيار من متعدد.', canDo:'تتكلم عن هواياتك وتفضيلاتك بدقيقة كاملة.' },
+  f1u12:{ skill:'الاستماع + المحادثة', task:'Listening Part 2 · Map labelling + Speaking Part 1', taskAr:'مهمة استماع (توصيف خريطة) وأسئلة محادثة عن مدينتك.', canDo:'تسأل عن مكان وتفهم وتدّي اتجاهات.' }
 };
 
 </script>
@@ -1241,7 +1257,7 @@ window.L1_META = {
 (function(){
   var D = window.DATA;
   D.units = (window.L1_UNITS||[]).concat(D.units.filter(function(u){ return u.lvl!=='fnd'; }));
-  if(window.L1_META){ D.units.forEach(function(u){ if(window.L1_META[u.id]){ var m=window.L1_META[u.id]; u.skill=m.skill; u.task=m.task; u.canDo=m.canDo; u.ph=false; } }); }
+  if(window.L1_META){ D.units.forEach(function(u){ if(window.L1_META[u.id]){ var m=window.L1_META[u.id]; u.skill=m.skill; u.task=m.task; u.taskAr=m.taskAr; u.canDo=m.canDo; u.ph=false; } }); }
   D.listening = (window.L1_LISTENING||[]).concat(D.listening.filter(function(x){ return x.lvl!=='fnd'; }));
   D.reading = (window.L1_READING||[]).concat(D.reading.filter(function(x){ return x.lvl!=='fnd'; }));
   D.writing = (window.L1_WRITING||[]).concat(D.writing.filter(function(x){ return x.lvl!=='fnd'; }));
@@ -1455,6 +1471,7 @@ function openSheet(title, html){
   s.innerHTML = '<div class="bd" data-close="1"></div><div class="pn"><div class="grab"></div>'+
     '<div class="hd"><b>'+esc(title)+'</b><button class="pill" data-close="1">إغلاق</button></div>'+
     '<div class="sheet-body">'+html+'</div></div>';
+  isoLatin(s);
   s.classList.add('on');
 }
 function closeSheet(){ var s = el('sheet'); s.classList.remove('on'); s.innerHTML=''; }
@@ -1514,6 +1531,48 @@ function cycleSpeed(){
 }
 window.CYCLE_SPEED = cycleSpeed;
 
+
+/* ---------- عزل النص اللاتيني وسط العربي (bidi) ---------- */
+var ISO_SKIP = {SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,CODE:1};
+function isoLatin(root){
+  if(!root || !document.createTreeWalker) return;
+  var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  var list = [], n;
+  while((n = walk.nextNode())) list.push(n);
+  list.forEach(function(node){
+    var p = node.parentNode;
+    if(!p || ISO_SKIP[p.tagName]) return;
+    if(p.closest && p.closest('span[dir="ltr"], .formline, .passage-en, textarea')) return;
+    var t = node.nodeValue || '';
+    if(!/[A-Za-z0-9]/.test(t)) return;
+    var RE = /[^\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF\n]+/g;
+    var frag = document.createDocumentFragment(), last = 0, m, hit = false;
+    while((m = RE.exec(t))){
+      var run = m[0];
+      if(!/[A-Za-z0-9]/.test(run)) continue;
+      var lead = (run.match(/^\s+/)||[''])[0];
+      var trail = (run.match(/\s+$/)||[''])[0];
+      var core = run.slice(lead.length, run.length - trail.length);
+      if(!core) continue;
+      if(m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+      if(lead) frag.appendChild(document.createTextNode(lead));
+      var sp = document.createElement('span');
+      sp.setAttribute('dir','ltr');
+      sp.style.unicodeBidi = 'isolate';
+      sp.style.direction = 'ltr';
+      sp.textContent = core;
+      frag.appendChild(sp);
+      if(trail) frag.appendChild(document.createTextNode(trail));
+      last = m.index + run.length;
+      hit = true;
+    }
+    if(!hit) return;
+    if(last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    p.replaceChild(frag, node);
+  });
+}
+window.ISO = isoLatin;
+
 /* ---------- رسم ---------- */
 function render(){
   R = parse();
@@ -1529,6 +1588,7 @@ function render(){
   if(!el('mini')) app.insertAdjacentHTML('beforeend', miniBar());
   if(!el('sheet')) app.insertAdjacentHTML('beforeend', '<div class="sheet" id="sheet"></div>');
   if(!el('toast')) app.insertAdjacentHTML('beforeend', '<div class="toast" id="toast"></div>');
+  isoLatin(app);
   mini();
   window.scrollTo(0,0);
 }
@@ -1721,8 +1781,10 @@ SCREENS.lesson = function(R){
     '<div class="sub" style="direction:ltr;text-align:right">'+esc(u.en)+'</div>'+
     '<div class="small" style="margin-top:8px;color:var(--ink-2)">'+esc(u.goal)+'</div>'+
     (u.skill? '<div class="hr"></div><div class="small"><b>المهارة:</b> '+esc(u.skill)+'</div>'+
-      '<div class="small"><b>نوع مهمة آيلتس:</b> '+esc(u.task)+'</div>'+
-      '<div class="small"><b>بعد الوحدة تقدر:</b> '+esc(u.canDo)+'</div>' : '')+
+      '<div class="small" style="margin-top:8px"><b>نوع مهمة آيلتس:</b></div>'+
+      '<div class="formline" dir="ltr">'+esc(u.task)+'</div>'+
+      (u.taskAr? '<div class="small" style="margin-top:6px;color:var(--ink-2)">'+esc(u.taskAr)+'</div>' : '')+
+      '<div class="small" style="margin-top:8px"><b>بعد الوحدة تقدر:</b> '+esc(u.canDo)+'</div>' : '')+
     '<div style="margin-top:12px">'+UI.bar(p.pct)+'</div></div>';
 
   h += '<div class="chips" style="margin:14px 0">';
@@ -1755,6 +1817,7 @@ SCREENS.lesson = function(R){
     var g = u.grammar;
     h += '<div class="sec"><h2>'+esc(g.title)+'</h2><span class="more">قاعدة الوحدة</span></div>';
     h += '<div class="card"><div class="small" style="color:var(--ink-2)">'+esc(g.note)+'</div>';
+    if(g.form){ h += '<div class="formline" dir="ltr">'+String(g.form).split('\n').map(function(l){ return '<div>'+esc(l)+'</div>'; }).join('')+'</div>'; }
     g.ex.forEach(function(e){
       h += '<div class="ex" style="margin-top:10px">'+esc(e.en)+'<span class="ar">'+esc(e.ar)+'</span></div>';
     });
@@ -1981,7 +2044,13 @@ window.QCHECK = function(btn, ok){
   var box = btn.parentNode;
   Array.prototype.slice.call(box.querySelectorAll('.opt')).forEach(function(b){ b.classList.remove('ok','bad'); });
   btn.classList.add(ok?'ok':'bad');
-  if(!ok) toast('الإجابة الصح: '+box.querySelectorAll('.opt')[[].indexOf.call(box.children, btn)] ? '' : '');
+  if(ok){ toast('صح ✓'); return; }
+  var right = null;
+  Array.prototype.slice.call(box.querySelectorAll('.opt')).forEach(function(b){
+    var h = b.getAttribute('onclick')||'';
+    if(/,\s*true\s*,/.test(h)) right = b.querySelector('span:last-child');
+  });
+  toast(right ? ('الإجابة الصح: '+right.textContent) : 'غلط، جرّب تاني');
 };
 window.EX_ANS = function(btn, ok, uid, i, score){
   var box = btn.parentNode;
@@ -1990,7 +2059,7 @@ window.EX_ANS = function(btn, ok, uid, i, score){
   var ns = score + (ok?1:0);
   setTimeout(function(){
     var el = document.getElementById('exbox');
-    if(el) el.innerHTML = window.EX_HTML(DB.unitById(uid), i+1, ns);
+    if(el){ el.innerHTML = window.EX_HTML(DB.unitById(uid), i+1, ns); window.ISO && window.ISO(el); }
   }, 550);
 };
 window.GAP_IN = function(key, v){ TASK.answers[key]=v; };
@@ -2105,14 +2174,14 @@ function dictList(q, lvl){
 }
 window.DICT_FILTER = function(){
   var q = document.getElementById('dq').value;
-  document.getElementById('dlist').innerHTML = dictList(q, window.__dlvl||'');
+  var _d1=document.getElementById('dlist'); _d1.innerHTML = dictList(q, window.__dlvl||''); window.ISO && window.ISO(_d1);
 };
 window.DICT_LVL = function(btn, lvl){
   window.__dlvl = lvl;
   Array.prototype.slice.call(btn.parentNode.children).forEach(function(b){ b.classList.remove('on'); });
   btn.classList.add('on');
   var q = document.getElementById('dq').value;
-  document.getElementById('dlist').innerHTML = dictList(q, lvl);
+  var _d2=document.getElementById('dlist'); _d2.innerHTML = dictList(q, lvl); window.ISO && window.ISO(_d2);
 };
 
 /* ---------- كلمة ---------- */
