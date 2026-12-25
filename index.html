@@ -2670,7 +2670,7 @@ SCREENS.task = function(R){
     if(t.cue){
       h += '<div class="card" style="margin-top:12px"><b class="small">Cue card</b>'+
         '<div class="ex" style="margin-top:8px">'+esc(t.cue.en)+'<span class="ar">'+esc(t.cue.ar)+'</span></div>'+
-        '<div class="row" style="margin-top:10px"><span class="badge">تحضير '+t.prep+' ث</span><span class="badge">كلام '+t.talk+' ث</span></div></div>';
+        '<div class="row" style="margin-top:10px"><span class="badge">تحضير '+(t.prep||60)+' ث</span><span class="badge">كلام '+(t.talk||120)+' ث</span></div></div>';
     }
     h += '<div class="sec"><h2>الأسئلة</h2><span class="more">'+(t.questions||[]).length+'</span></div>';
     (t.questions||[]).forEach(function(q,i){
