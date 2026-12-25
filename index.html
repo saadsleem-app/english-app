@@ -1190,9 +1190,9 @@ window.L1_WRITING = [
   minWords:250,
   guide:['مقدمة بالخلاف','فقرة رأي أول','فقرة رأي تاني','فقرة رأيك + خاتمة'],
   criteria:['الرد على المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
-{ id:'w11', lvl:'fnd', task:1, title:'خريطة: تغير مكان', ph:false,
-  prompt_en:'The maps below show a village centre in 2000 and today. Summarise the information by selecting and reporting the main features.',
-  prompt_ar:'الخرايط بتوضح مركز قرية سنة ٢٠٠٠ والنهاردة. لخص المعلومات واذكر أهم الملامح.',
+{ id:'w11', lvl:'fnd', task:1, title:'جدول: تغير مكان', ph:false,
+  prompt_en:'The table below shows how a village centre changed between 2000 and today. Summarise the information by selecting and reporting the main features.',
+  prompt_ar:'الجدول بيوضح إزاي مركز قرية اتغير بين سنة ٢٠٠٠ والنهاردة. لخص المعلومات واذكر أهم الملامح.',
   data:{head:['Place','2000','Today'], rows:[['Market','open market','closed shops'],['School','small building','larger building'],['Road','one road','two roads'],['Park','none','small park']]},
   minWords:150,
   guide:['مقدمة','نظرة عامة على التغير','تفاصيل كل مكان','جملة ختامية'],
@@ -2771,6 +2771,222 @@ window.MOCKS = [
 
 </script>
 <script>
+/* ===== رسومات Task 1 ===== */
+(function(){
+  var COLORS = ['#B98A2F','#2F6FB9','#3E8E5A','#A8452F','#6B4FA0','#B96A2F'];
+
+  function num(s){
+    var t = String(s).replace(/[,%]/g,'').replace(/[^\d.\-]/g,'');
+    var v = parseFloat(t);
+    return isNaN(v)? null : v;
+  }
+  function chartType(prompt, title){
+    var p = ((prompt||'')+' '+(title||'')).toLowerCase();
+    if(p.indexOf('line graph')>-1 || p.indexOf('رسم خط')>-1) return 'line';
+    if(p.indexOf('bar chart')>-1 || p.indexOf('أعمدة')>-1) return 'bar';
+    if(p.indexOf('pie chart')>-1 || p.indexOf('دائري')>-1) return 'pie';
+    if(p.indexOf('diagram')>-1 || p.indexOf('stages')>-1 || p.indexOf('process')>-1 || p.indexOf('عملية')>-1) return 'process';
+    return 'table';
+  }
+
+  function niceStep(v){
+    if(!(v>0)) return 1;
+    var st=Math.pow(10,Math.floor(Math.log(v)/Math.LN10));
+    var mults=[1,2,2.5,5,10];
+    for(var i=0;i<mults.length;i++){ if(st*mults[i]>=v) return st*mults[i]; }
+    return st*10;
+  }
+
+  function svgOpen(w,h){ return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="display:block;max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">'; }
+
+  function line(data){
+    var head=data.head, rows=data.rows;
+    var series=head.slice(1).map(function(h,i){ return {name:h, idx:i+1, color:COLORS[i%COLORS.length]}; });
+    var vals=[];
+    rows.forEach(function(r){ series.forEach(function(s){ var v=num(r[s.idx]); if(v!=null) vals.push(v); }); });
+    var max=Math.max.apply(null,vals), min=Math.min.apply(null,vals);
+    var lo = min>0 ? min*0.92 : 0, hi = (max||10)*1.05;
+    var st = niceStep((hi-lo)/4);
+    min = Math.floor(lo/st)*st;
+    max = min + st*4;
+    if(max < hi) max = min + st*5;
+    var W=360,H=230, L=38, R=12, T=16, B=46;
+    var iw=W-L-R, ih=H-T-B;
+    function X(i){ return L + (rows.length===1?iw/2:(i*iw/(rows.length-1))); }
+    function Y(v){ return T + ih - ((v-min)/(max-min||1))*ih; }
+    var s=svgOpen(W,H);
+    // grid + y labels
+    for(var g=0; g<=4; g++){
+      var v = min + (max-min)*g/4, y=Y(v);
+      s += '<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(W-R)+'" y2="'+y.toFixed(1)+'" stroke="#E4DCCB" stroke-width="1"/>';
+      s += '<text x="'+(L-6)+'" y="'+(y+4).toFixed(1)+'" font-size="10" fill="#8A7E6A" text-anchor="end">'+Math.round(v)+'</text>';
+    }
+    // x labels
+    rows.forEach(function(r,i){
+      var anc = rows.length>1 ? (i===0?'start':(i===rows.length-1?'end':'middle')) : 'middle';
+      var lx = i===0 ? L : (i===rows.length-1 ? (W-R) : X(i));
+      s += '<text x="'+lx.toFixed(1)+'" y="'+(T+ih+16)+'" font-size="9.5" fill="#6B6152" text-anchor="'+anc+'">'+String(r[0]).slice(0,13)+'</text>';
+    });
+    // lines
+    series.forEach(function(se){
+      var pts=[];
+      rows.forEach(function(r,i){ var v=num(r[se.idx]); if(v!=null) pts.push(X(i).toFixed(1)+','+Y(v).toFixed(1)); });
+      s += '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+se.color+'" stroke-width="2.4" stroke-linejoin="round"/>';
+      rows.forEach(function(r,i){ var v=num(r[se.idx]); if(v!=null) s += '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="3" fill="'+se.color+'"/>'; });
+    });
+    // axis
+    s += '<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="#B8AD98" stroke-width="1.2"/>';
+    // legend
+    series.forEach(function(se,i){
+      var lx=L+i*Math.min(110,(W-L-R)/series.length), ly=H-14;
+      s += '<rect x="'+lx+'" y="'+(ly-8)+'" width="10" height="10" fill="'+se.color+'" rx="2"/>';
+      s += '<text x="'+(lx+14)+'" y="'+ly+'" font-size="10" fill="#5B5346">'+se.name+'</text>';
+    });
+    return s+'</svg>';
+  }
+
+  function bar(data){
+    var head=data.head, rows=data.rows;
+    var series=head.slice(1).map(function(h,i){ return {name:h, idx:i+1, color:COLORS[i%COLORS.length]}; });
+    var vals=[]; rows.forEach(function(r){ series.forEach(function(s){ var v=num(r[s.idx]); if(v!=null) vals.push(v); }); });
+    var raw=(Math.max.apply(null,vals)||10)*1.08;
+    var step=Math.pow(10,Math.floor(Math.log(raw/4)/Math.LN10));
+    var mults=[1,2,2.5,5,10];
+    for(var mi=0; mi<mults.length; mi++){ if(step*mults[mi]*4>=raw){ step=step*mults[mi]; break; } }
+    var max=step*4;
+    var W=360,H=240,L=34,R=10,T=14,B=56;
+    var iw=W-L-R, ih=H-T-B;
+    var groupW=iw/rows.length, barW=Math.min(18,(groupW-10)/series.length);
+    var s=svgOpen(W,H);
+    for(var g=0; g<=4; g++){
+      var v=max*g/4, y=T+ih-(g*ih/4);
+      s += '<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(W-R)+'" y2="'+y.toFixed(1)+'" stroke="#E4DCCB" stroke-width="1"/>';
+      s += '<text x="'+(L-6)+'" y="'+(y+4).toFixed(1)+'" font-size="10" fill="#8A7E6A" text-anchor="end">'+Math.round(v)+'</text>';
+    }
+    rows.forEach(function(r,i){
+      var gx=L+i*groupW+groupW/2;
+      series.forEach(function(se,j){
+        var v=num(r[se.idx]); if(v==null) return;
+        var bh=(v/max)*ih, x=gx-(series.length*barW)/2+j*barW, y=T+ih-bh;
+        s += '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="'+se.color+'" rx="2"/>';
+      });
+      s += '<text x="'+gx.toFixed(1)+'" y="'+(T+ih+16)+'" font-size="9.5" fill="#6B6152" text-anchor="middle">'+String(r[0]).slice(0,12)+'</text>';
+    });
+    s += '<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="#B8AD98" stroke-width="1.2"/>';
+    series.forEach(function(se,i){
+      var lx=L+i*Math.min(110,(W-L-R)/series.length), ly=H-16;
+      s += '<rect x="'+lx+'" y="'+(ly-8)+'" width="10" height="10" fill="'+se.color+'" rx="2"/>';
+      s += '<text x="'+(lx+14)+'" y="'+ly+'" font-size="10" fill="#5B5346">'+se.name+'</text>';
+    });
+    return s+'</svg>';
+  }
+
+  function pie(data){
+    var head=data.head, rows=data.rows;
+    var cols=head.slice(1);
+    var W=360, H=232, R=58;
+    var s=svgOpen(W,H);
+    cols.forEach(function(cn,ci){
+      var cx = 95 + ci*170, cy = 74;
+      var total=0, parts=[];
+      rows.forEach(function(r,i){ var v=num(r[ci+1]); if(v!=null && v>0){ parts.push({v:v, name:String(r[0]), color:COLORS[i%COLORS.length]}); total+=v; } });
+      var a0=-Math.PI/2;
+      parts.forEach(function(p){
+        var a1 = a0 + (p.v/total)*Math.PI*2;
+        var x0=cx+R*Math.cos(a0), y0=cy+R*Math.sin(a0), x1=cx+R*Math.cos(a1), y1=cy+R*Math.sin(a1);
+        var large = (a1-a0)>Math.PI?1:0;
+        s += '<path d="M'+cx+','+cy+' L'+x0.toFixed(1)+','+y0.toFixed(1)+' A'+R+','+R+' 0 '+large+' 1 '+x1.toFixed(1)+','+y1.toFixed(1)+' Z" fill="'+p.color+'" stroke="#FBF6EC" stroke-width="1"/>';
+        var am=(a0+a1)/2, lx=cx+(R*0.6)*Math.cos(am), ly=cy+(R*0.6)*Math.sin(am);
+        if((p.v/total)>0.05) s += '<text x="'+lx.toFixed(1)+'" y="'+(ly+3).toFixed(1)+'" font-size="9" fill="#fff" text-anchor="middle">'+Math.round(p.v/total*100)+'%</text>';
+        a0=a1;
+      });
+      s += '<text x="'+cx+'" y="'+(cy+R+15)+'" font-size="10" fill="#6B6152" text-anchor="middle">'+cn+'</text>';
+    });
+    rows.forEach(function(r,i){
+      var col = i%2, rowi = Math.floor(i/2);
+      var x = 26 + col*170, y = H-34+rowi*18;
+      s += '<rect x="'+x+'" y="'+(y-8)+'" width="9" height="9" fill="'+COLORS[i%COLORS.length]+'" rx="2"/>';
+      s += '<text x="'+(x+13)+'" y="'+y+'" font-size="9.5" fill="#5B5346">'+String(r[0]).slice(0,16)+'</text>';
+    });
+    return s+'</svg>';
+  }
+
+  function multipie(data){
+    var head=data.head, rows=data.rows;
+    var groups=[], seen={};
+    rows.forEach(function(r){
+      var g=String(r[0]);
+      if(!seen[g]){ seen[g]=1; groups.push({name:g, items:[]}); }
+      for(var k=0;k<groups.length;k++){ if(groups[k].name===g){ groups[k].items.push({name:String(r[1]), v:num(r[2])}); break; } }
+    });
+    var W=360, H=206, R=52;
+    var s=svgOpen(W,H);
+    groups.forEach(function(g,gi){
+      var cx = 95 + gi*170, cy = 62;
+      var total=0; g.items.forEach(function(it){ if(it.v) total+=it.v; });
+      var a0=-Math.PI/2;
+      g.items.forEach(function(it,i){
+        if(!it.v || !total) return;
+        var a1=a0+(it.v/total)*Math.PI*2, col=COLORS[i%COLORS.length];
+        var x0=cx+R*Math.cos(a0), y0=cy+R*Math.sin(a0), x1=cx+R*Math.cos(a1), y1=cy+R*Math.sin(a1);
+        var large=(a1-a0)>Math.PI?1:0;
+        s += '<path d="M'+cx+','+cy+' L'+x0.toFixed(1)+','+y0.toFixed(1)+' A'+R+','+R+' 0 '+large+' 1 '+x1.toFixed(1)+','+y1.toFixed(1)+' Z" fill="'+col+'" stroke="#FBF6EC" stroke-width="1"/>';
+        var am=(a0+a1)/2, lx=cx+(R*0.62)*Math.cos(am), ly=cy+(R*0.62)*Math.sin(am);
+        if((it.v/total)>0.05) s += '<text x="'+lx.toFixed(1)+'" y="'+(ly+3).toFixed(1)+'" font-size="9" fill="#fff" text-anchor="middle">'+Math.round(it.v/total*100)+'%</text>';
+        a0=a1;
+      });
+      s += '<text x="'+cx+'" y="'+(cy+R+14)+'" font-size="10" fill="#6B6152" text-anchor="middle">'+esc(g.name)+'</text>';
+      g.items.forEach(function(it,i){
+        var y = cy+R+34+i*16, x = cx-70;
+        s += '<rect x="'+x+'" y="'+(y-8)+'" width="9" height="9" fill="'+COLORS[i%COLORS.length]+'" rx="2"/>';
+        s += '<text x="'+(x+13)+'" y="'+y+'" font-size="9" fill="#5B5346">'+esc(it.name).slice(0,18)+'</text>';
+      });
+    });
+    return s+'</svg>';
+  }
+
+  function process(data){
+    var rows=data.rows, W=360, boxH=30, gap=14, H=rows.length*(boxH+gap)+6;
+    var s=svgOpen(W,H);
+    rows.forEach(function(r,i){
+      var y=4+i*(boxH+gap);
+      s += '<rect x="14" y="'+y+'" width="'+(W-28)+'" height="'+boxH+'" rx="7" fill="#F3EAD7" stroke="#C9B98E"/>';
+      s += '<text x="26" y="'+(y+19)+'" font-size="10.5" fill="#8A6A1F" font-weight="600">'+String(r[0])+'</text>';
+      s += '<text x="44" y="'+(y+19)+'" font-size="10.5" fill="#4A4237">'+String(r[1])+'</text>';
+      if(r[2]) s += '<text x="'+(W-26)+'" y="'+(y+19)+'" font-size="9.5" fill="#7A6F5E" text-anchor="end">'+String(r[2])+'</text>';
+      if(i<rows.length-1){
+        var ay=y+boxH+2;
+        s += '<path d="M'+(W/2)+','+ay+' l0,'+(gap-6)+'" stroke="#B9A87C" stroke-width="1.6"/>';
+        s += '<path d="M'+(W/2-4)+','+(ay+gap-9)+' L'+(W/2)+','+(ay+gap-4)+' L'+(W/2+4)+','+(ay+gap-9)+'" fill="none" stroke="#B9A87C" stroke-width="1.6"/>';
+      }
+    });
+    return s+'</svg>';
+  }
+
+  function table(data){
+    return '<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;direction:ltr;font-family:Segoe UI,sans-serif;font-size:14px">'+
+      '<tr>'+data.head.map(function(x){ return '<th style="border:1px solid var(--line);padding:6px;text-align:left;background:var(--panel-2)">'+esc(x)+'</th>'; }).join('')+'</tr>'+
+      data.rows.map(function(r){ return '<tr>'+r.map(function(c){ return '<td style="border:1px solid var(--line);padding:6px">'+esc(c)+'</td>'; }).join('')+'</tr>'; }).join('')+
+      '</table></div>';
+  }
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  window.CHART_TYPE = chartType;
+  window.CHART_HTML = function(data, prompt, title){
+    if(!data) return '';
+    if(data.head && data.head.length===3 && /chart|رسم/i.test(String(data.head[0]))) return multipie(data);
+    var t = chartType(prompt, title);
+    if(t==='line') return line(data);
+    if(t==='bar') return bar(data);
+    if(t==='pie') return pie(data);
+    if(t==='process') return process(data);
+    return table(data);
+  };
+})();
+
+</script>
+<script>
 /* ============ المحرك: حالة، تنقل، صوت، هيكل ============ */
 (function(){
 'use strict';
@@ -3046,6 +3262,7 @@ function isoLatin(root){
   list.forEach(function(node){
     var p = node.parentNode;
     if(!p || ISO_SKIP[p.tagName]) return;
+    if(p.closest && p.closest('svg')) return;
     if(p.closest && p.closest('span[dir="ltr"], .formline, .passage-en, textarea')) return;
     var t = node.nodeValue || '';
     if(!/[A-Za-z0-9]/.test(t)) return;
@@ -3460,10 +3677,7 @@ SCREENS.task = function(R){
       '<div class="ex" style="margin-top:8px">'+esc(t.prompt_en)+'<span class="ar">'+esc(t.prompt_ar)+'</span></div>'+
       '<div class="small muted" style="margin-top:10px">الحد الأدنى '+t.minWords+' كلمة</div></div>';
     if(t.data){
-      h += '<div class="card"><b class="small">البيانات</b><div style="overflow:auto;margin-top:8px"><table style="width:100%;border-collapse:collapse;direction:ltr;font-family:Segoe UI,sans-serif;font-size:14px">'+
-        '<tr>'+t.data.head.map(function(x){ return '<th style="border:1px solid var(--line);padding:6px;text-align:left;background:var(--panel-2)">'+esc(x)+'</th>'; }).join('')+'</tr>'+
-        t.data.rows.map(function(r){ return '<tr>'+r.map(function(c){ return '<td style="border:1px solid var(--line);padding:6px">'+esc(c)+'</td>'; }).join('')+'</tr>'; }).join('')+
-      '</table></div></div>';
+      h += '<div class="card"><b class="small">الرسم</b><div dir="ltr" style="margin-top:8px">'+window.CHART_HTML(t.data, t.prompt_en, t.title)+'</div></div>';
     }
     h += '<div class="sec"><h2>الخطة</h2><span class="more">'+(t.guide||[]).length+' خطوات</span></div>';
     h += '<div class="list">';
@@ -4151,11 +4365,7 @@ window.addEventListener('load', function(){
           h += '<div class="sec"><h2>Task '+t.task+'</h2><span class="more">'+t.minWords+' كلمة+</span></div>';
           h += '<div class="card"><div class="ex">'+esc(t.prompt_en)+'<span class="ar">'+esc(t.prompt_ar)+'</span></div>';
           if(t.data){
-            h += '<div class="tbl" dir="ltr" style="margin-top:10px"><table><thead><tr>';
-            t.data.head.forEach(function(c){ h += '<th>'+esc(c)+'</th>'; });
-            h += '</tr></thead><tbody>';
-            t.data.rows.forEach(function(r){ h += '<tr>'+r.map(function(c){ return '<td>'+esc(c)+'</td>'; }).join('')+'</tr>'; });
-            h += '</tbody></table></div>';
+            h += '<div dir="ltr" style="margin-top:10px">'+window.CHART_HTML(t.data, t.prompt_en, t.title)+'</div>';
           }
           h += '<textarea class="inp" style="margin-top:10px;min-height:150px;direction:ltr;text-align:left" placeholder="Write your answer here" oninput="MK_TEXT(\'t'+t.task+'\',this.value)">'+esc((st.text||{})['t'+t.task]||'')+'</textarea>';
           h += '<div class="small muted" style="margin-top:6px">عدد الكلمات: '+((st.text||{})['t'+t.task]||'').trim().split(/\s+/).filter(Boolean).length+'</div></div>';
