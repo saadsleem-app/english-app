@@ -320,7 +320,8 @@ window.DATA = {
   levels: [
     { id:'fnd', code:'F1', name:'تأسيس آيلتس', en:'IELTS Foundation', note:'الأساس: مفردات وقواعد ونطق', band:'A2 → B1 · هدف ٤٫٠–٤٫٥', units:12 },
     { id:'b5',  code:'B5', name:'آيلتس ٥ – ٥٫٥', en:'IELTS 5.0–5.5', note:'تدريب آيلتس حقيقي', band:'B1 → B2 · هدف ٥٫٠–٥٫٥', units:10 },
-    { id:'b6',  code:'B6', name:'آيلتس ٦ – ٦٫٥', en:'IELTS 6.0–6.5', note:'تثبيت مستوى الجامعات', band:'B2 · هدف ٦٫٠–٦٫٥', units:10 }
+    { id:'b6',  code:'B6', name:'آيلتس ٦ – ٦٫٥', en:'IELTS 6.0–6.5', note:'تثبيت مستوى الجامعات', band:'B2 · هدف ٦٫٠–٦٫٥', units:10 },
+    { id:'b7',  code:'B7', name:'آيلتس ٧+', en:'IELTS 7.0+', note:'مستوى متقدم وأكاديمي', band:'C1 · هدف ٧٫٠+', units:10 }
   ],
 
   units: [
@@ -2606,6 +2607,678 @@ window.L3_SPEAKING = [
 
 </script>
 <script>
+/* ===== مستوى ٧+ — الوحدات ١–٥ ===== */
+window.L4_UNITS_A = [
+{ id:'b7u1', lvl:'b7', no:1, title:'العمل عن بعد والاقتصاد الحر', en:'Remote work and the gig economy',
+  goal:'تناقش مزايا وعيوب العمل عن بعد والاقتصاد الحر وتكتب مقال رأي بأسلوب أكاديمي.',
+  vocab:[
+   {id:'b7w1', en:'telecommute', ar:'يشتغل من بعيد', ipa:'/ˌtelikəˈmjuːt/', pos:'verb', ex_en:'Half the team now telecommutes twice a week.', ex_ar:'نص الفريق بقى يشتغل من بعيد مرتين في الأسبوع.'},
+   {id:'b7w2', en:'flexibility', ar:'مرونة', ipa:'/ˌfleksəˈbɪləti/', pos:'noun', ex_en:'Flexibility is the main reason she stayed.', ex_ar:'المرونة هي السبب الأساسي إنها فضلت.'},
+   {id:'b7w3', en:'productivity', ar:'إنتاجية', ipa:'/ˌprɒdʌkˈtɪvəti/', pos:'noun', ex_en:'Productivity rose after the change.', ex_ar:'الإنتاجية زادت بعد التغيير.'},
+   {id:'b7w4', en:'freelance', ar:'مستقل', ipa:'/ˈfriːlɑːns/', pos:'adj', ex_en:'He works as a freelance designer.', ex_ar:'هو بيشتغل مصمم مستقل.'},
+   {id:'b7w5', en:'contractor', ar:'متعاقد', ipa:'/kənˈtræktə/', pos:'noun', ex_en:'The company hires contractors for short projects.', ex_ar:'الشركة بتوظف متعاقدين لمشاريع قصيرة.'},
+   {id:'b7w6', en:'insecurity', ar:'عدم أمان', ipa:'/ˌɪnsɪˈkjʊərəti/', pos:'noun', ex_en:'Job insecurity affects sleep and health.', ex_ar:'عدم الأمان في الشغل بيأثر على النوم والصحة.'},
+   {id:'b7w7', en:'autonomy', ar:'استقلالية', ipa:'/ɔːˈtɒnəmi/', pos:'noun', ex_en:'Workers value autonomy more than a bonus.', ex_ar:'الموظفين بيقدّروا الاستقلالية أكتر من المكافأة.'},
+   {id:'b7w8', en:'commute', ar:'رحلة الذهاب للشغل', ipa:'/kəˈmjuːt/', pos:'verb', ex_en:'She commutes an hour each way.', ex_ar:'هي بتاخد ساعة في كل اتجاه في الطريق.'},
+   {id:'b7w9', en:'workload', ar:'حجم الشغل', ipa:'/ˈwɜːkləʊd/', pos:'noun', ex_en:'The workload doubled without new staff.', ex_ar:'حجم الشغل اتضاعف من غير موظفين جداد.'},
+   {id:'b7w10', en:'deadline-driven', ar:'مرتبط بمواعيد نهائية', ipa:'/ˈdedlaɪn ˈdrɪvn/', pos:'adj', ex_en:'It is a deadline-driven job with long hours.', ex_ar:'دي شغلة مرتبطة بمواعيد نهائية وساعات طويلة.'},
+   {id:'b7w11', en:'collaborate', ar:'يتعاون', ipa:'/kəˈlæbəreɪt/', pos:'verb', ex_en:'Teams collaborate through shared documents.', ex_ar:'الفرق بتتعاون من خلال ملفات مشتركة.'},
+   {id:'b7w12', en:'oversight', ar:'إشراف ورقابة', ipa:'/ˈəʊvəsaɪt/', pos:'noun', ex_en:'Remote staff still need clear oversight.', ex_ar:'الموظفين عن بعد لسه محتاجين رقابة واضحة.'},
+   {id:'b7w13', en:'turnover', ar:'معدل تغيّر الموظفين', ipa:'/ˈtɜːnəʊvə/', pos:'noun', ex_en:'High turnover costs the company money.', ex_ar:'معدل تغيّر الموظفين العالي بيكلف الشركة فلوس.'},
+   {id:'b7w14', en:'hybrid', ar:'مختلط', ipa:'/ˈhaɪbrɪd/', pos:'adj', ex_en:'They moved to a hybrid model in 2023.', ex_ar:'اتنقلوا لنظام مختلط سنة ٢٠٢٣.'}
+  ],
+  grammar:{ id:'b7g1', title:'القلب بعد النفي (Inversion)', note:'لما الجملة تبدأ بتعبير نفي أو شبه نفي، بنقلب ترتيب الفعل المساعد والفاعل. الأسلوب ده بيرفع درجة الأكاديمية في الكتابة.',
+   form:'Not only did costs fall, but quality improved. · Rarely have I seen such a clear result. · Little did they know about the risk.',
+   ex:[{en:'Not only did the team finish early, but it also cut costs.', ar:'مش بس الفريق خلص بدري، لكن كمان قلل التكاليف.'},{en:'Rarely have researchers agreed on this point.', ar:'نادرًا ما اتفق الباحثين على النقطة دي.'}],
+   ex_q:{q:'Not only ___ the plan fail, but it also cost a fortune.', opts:['did','does','was'], a:0} },
+  pron:{ id:'b7p1', title:'حركة النبر في عيلة الكلمة', note:'لما الكلمة تتحول لاسم أو صفة، النبر بيتحرك لمقطع تاني. لو النبر غلط، المستمع الأصلي بياخد وقت يفهمك.', eg:'PHO-to-graph · pho-TO-gra-phy · e-CON-o-my · ec-o-NOM-ic',
+   items:[{w:'photography',ar:'تصوير'},{w:'economic',ar:'اقتصادي'},{w:'photograph',ar:'صورة فوتوغرافية'}] } },
+{ id:'b7u2', lvl:'b7', no:2, title:'الصحة النفسية في الشغل', en:'Mental health at work',
+  goal:'تتكلم عن الاحتراق الوظيفي والدعم النفسي وتكتب مقال مشكلة وحل بأسلوب محايد.',
+  vocab:[
+   {id:'b7w15', en:'burnout', ar:'احتراق وظيفي', ipa:'/ˈbɜːnaʊt/', pos:'noun', ex_en:'Two nurses took leave because of burnout.', ex_ar:'ممرضتين خدوا أجازة بسبب الاحتراق الوظيفي.'},
+   {id:'b7w16', en:'resilience', ar:'قدرة على التحمّل', ipa:'/rɪˈzɪliəns/', pos:'noun', ex_en:'Training can build resilience, but it is not enough alone.', ex_ar:'التدريب بيبني قدرة على التحمّل، لكنه لوحده مش كفاية.'},
+   {id:'b7w17', en:'stigma', ar:'وصمة', ipa:'/ˈstɪɡmə/', pos:'noun', ex_en:'The stigma around therapy is slowly falling.', ex_ar:'الوصمة حول العلاج النفسي بتقل بالتدريج.'},
+   {id:'b7w18', en:'wellbeing', ar:'رفاهية وصحة نفسية', ipa:'/ˌwelˈbiːɪŋ/', pos:'noun', ex_en:'The firm measures staff wellbeing every quarter.', ex_ar:'الشركة بتقيس رفاهية الموظفين كل تلات شهور.'},
+   {id:'b7w19', en:'morale', ar:'روح معنوية', ipa:'/məˈrɑːl/', pos:'noun', ex_en:'Morale improved when shifts became predictable.', ex_ar:'الروح المعنوية اتحسنت لما الورديات بقت منتظمة.'},
+   {id:'b7w20', en:'counselling', ar:'إرشاد نفسي', ipa:'/ˈkaʊnsəlɪŋ/', pos:'noun', ex_en:'Free counselling is offered to all employees.', ex_ar:'إرشاد نفسي مجاني متاح لكل الموظفين.'},
+   {id:'b7w21', en:'chronic', ar:'مزمن', ipa:'/ˈkrɒnɪk/', pos:'adj', ex_en:'Chronic stress damages concentration.', ex_ar:'التوتر المزمن بيضر التركيز.'},
+   {id:'b7w22', en:'preventive', ar:'وقائي', ipa:'/prɪˈventɪv/', pos:'adj', ex_en:'Preventive measures are cheaper than treatment.', ex_ar:'الإجراءات الوقائية أرخص من العلاج.'},
+   {id:'b7w23', en:'absenteeism', ar:'الغياب المتكرر', ipa:'/ˌæbsənˈtiːɪzəm/', pos:'noun', ex_en:'Absenteeism fell by a fifth after the change.', ex_ar:'الغياب المتكرر قل بخُمس بعد التغيير.'},
+   {id:'b7w24', en:'supportive', ar:'داعم', ipa:'/səˈpɔːtɪv/', pos:'adj', ex_en:'A supportive manager makes a real difference.', ex_ar:'المدير الداعم بيفرق فعلاً.'},
+   {id:'b7w25', en:'trigger', ar:'محفّز أو سبب مباشر', ipa:'/ˈtrɪɡə/', pos:'noun', ex_en:'Long meetings are a common trigger of fatigue.', ex_ar:'الاجتماعات الطويلة محفّز شائع للإجهاد.'},
+   {id:'b7w26', en:'coping', ar:'تعامل مع الضغط', ipa:'/ˈkəʊpɪŋ/', pos:'noun', ex_en:'Coping strategies vary from person to person.', ex_ar:'طرق التعامل مع الضغط بتختلف من شخص للتاني.'},
+   {id:'b7w27', en:'disclose', ar:'يفصح عن', ipa:'/dɪsˈkləʊz/', pos:'verb', ex_en:'Few workers disclose a mental health problem.', ex_ar:'قليل من الموظفين بيفصحوا عن مشكلة نفسية.'},
+   {id:'b7w28', en:'exhaustion', ar:'إنهاك', ipa:'/ɪɡˈzɔːstʃən/', pos:'noun', ex_en:'She described months of exhaustion.', ex_ar:'وصفت شهور من الإنهاك.'}
+  ],
+  grammar:{ id:'b7g2', title:'أفعال النقل والتحفّظ (Hedging)', note:'في الأكاديمي مش بنقول الرأي كحقيقة مطلقة، بننسبه لمصدر أو بنخففه. ده بيبين إنك بتفكر بشكل نقدي.',
+   form:'It is argued that … · Researchers suggest that … · This may indicate … · The evidence appears to show …',
+   ex:[{en:'Researchers suggest that shorter shifts reduce burnout.', ar:'الباحثين بيقترحوا إن الورديات الأقصر بتقلل الاحتراق.'},{en:'The data appears to support this view.', ar:'البيانات بتبدو إنها بتدعم الرأي ده.'}],
+   ex_q:{q:'The study ___ that more breaks improve focus.', opts:['suggests','suggest','is suggest'], a:0} },
+  pron:{ id:'b7p2', title:'نبر الجملة والتضاد', note:'بنضغط على الكلمة اللي بنعاكس بيها حاجة اتقالت. النبر بيغيّر المعنى مش الكلمات.', eg:'I said MONday, not Tuesday. · She wants FLEXIBILITY, not money.',
+   items:[{w:'I said Monday, not Tuesday',ar:'قلت الاتنين مش التلات'},{w:'not money',ar:'مش فلوس'},{w:'burnout',ar:'احتراق وظيفي'}] } },
+{ id:'b7u3', lvl:'b7', no:3, title:'الإعلام والرأي العام', en:'Media and public opinion',
+  goal:'تحلل مصادر الأخبار وتتكلم عن التحيّز والشفافية وتكتب مقال مناقشة.',
+  vocab:[
+   {id:'b7w29', en:'propaganda', ar:'دعاية موجهة', ipa:'/ˌprɒpəˈɡændə/', pos:'noun', ex_en:'The campaign was dismissed as propaganda.', ex_ar:'الحملة اتوصفت إنها دعاية موجهة.'},
+   {id:'b7w30', en:'bias', ar:'تحيّز', ipa:'/ˈbaɪəs/', pos:'noun', ex_en:'Readers notice bias in the wording.', ex_ar:'القراء بيلاحظوا التحيّز في الصياغة.'},
+   {id:'b7w31', en:'censorship', ar:'رقابة على المحتوى', ipa:'/ˈsensəʃɪp/', pos:'noun', ex_en:'Censorship increased before the election.', ex_ar:'الرقابة زادت قبل الانتخابات.'},
+   {id:'b7w32', en:'impartial', ar:'محايد', ipa:'/ɪmˈpɑːʃl/', pos:'adj', ex_en:'Public broadcasters must stay impartial.', ex_ar:'الإذاعات العامة لازم تفضل محايدة.'},
+   {id:'b7w33', en:'credible', ar:'موثوق', ipa:'/ˈkredəbl/', pos:'adj', ex_en:'Check whether the source is credible.', ex_ar:'اتأكد إذا كان المصدر موثوق.'},
+   {id:'b7w34', en:'rhetoric', ar:'خطاب بلاغي', ipa:'/ˈretərɪk/', pos:'noun', ex_en:'The rhetoric was strong but the plan was vague.', ex_ar:'الخطاب كان قوي لكن الخطة غامضة.'},
+   {id:'b7w35', en:'polarise', ar:'يستقطب الآراء', ipa:'/ˈpəʊləraɪz/', pos:'verb', ex_en:'The debate polarised the audience.', ex_ar:'النقاش استقطب الجمهور.'},
+   {id:'b7w36', en:'scrutiny', ar:'تدقيق', ipa:'/ˈskruːtəni/', pos:'noun', ex_en:'The claim did not survive scrutiny.', ex_ar:'الادعاء ماقاومش التدقيق.'},
+   {id:'b7w37', en:'agenda', ar:'أجندة أو أولويات', ipa:'/əˈdʒendə/', pos:'noun', ex_en:'Every paper has its own agenda.', ex_ar:'كل جريدة ليها أولوياتها.'},
+   {id:'b7w38', en:'whistleblower', ar:'مُبلّغ عن مخالفات', ipa:'/ˈwɪslbləʊə/', pos:'noun', ex_en:'A whistleblower leaked the documents.', ex_ar:'مُبلّغ عن مخالفات سرّب المستندات.'},
+   {id:'b7w39', en:'manipulate', ar:'يتلاعب', ipa:'/məˈnɪpjuleɪt/', pos:'verb', ex_en:'Short clips can manipulate how viewers feel.', ex_ar:'المقاطع القصيرة بتقدر تتلاعب بإحساس المشاهدين.'},
+   {id:'b7w40', en:'transparency', ar:'شفافية', ipa:'/trænsˈpærənsi/', pos:'noun', ex_en:'Transparency about funding builds trust.', ex_ar:'الشفافية في التمويل بتبني الثقة.'},
+   {id:'b7w41', en:'narrative', ar:'سردية', ipa:'/ˈnærətɪv/', pos:'noun', ex_en:'One narrative dominated the coverage.', ex_ar:'سردية واحدة سيطرت على التغطية.'},
+   {id:'b7w42', en:'outlet', ar:'منصة إعلامية', ipa:'/ˈaʊtlet/', pos:'noun', ex_en:'Small outlets covered the story first.', ex_ar:'منصات صغيرة غطت الموضوع الأول.'}
+  ],
+  grammar:{ id:'b7g3', title:'الأسماء المصدرية (Nominalisation)', note:'في الكتابة الأكاديمية بنحوّل الفعل لاسم عشان الجملة تبقى أكثف وأرسم. ده اللي بيفرق بين ٦٫٥ و٧.',
+   form:'They decided quickly → The decision was taken quickly. · Prices rose → The rise in prices …',
+   ex:[{en:'The rise in prices affected poorer families.', ar:'الزيادة في الأسعار أثرت على الأسر الأفقر.'},{en:'The decision to publish was criticised.', ar:'قرار النشر اتعرض للانتقاد.'}],
+   ex_q:{q:'The ___ to ban the advert was unpopular.', opts:['decision','decide','deciding'], a:0} },
+  pron:{ id:'b7p3', title:'نبر الأسماء الطويلة', note:'الأسماء اللي بتخلص بـ tion أو sion نبرها غالبًا قبل المقطع الأخير بثلاثة مقاطع أو مقطعين.', eg:'in-for-MA-tion · trans-PA-ren-cy · po-lar-i-SA-tion',
+   items:[{w:'information',ar:'معلومات'},{w:'transparency',ar:'شفافية'},{w:'polarisation',ar:'استقطاب'}] } },
+{ id:'b7u4', lvl:'b7', no:4, title:'الهجرة والهوية', en:'Migration and identity',
+  goal:'تناقش الاندماج والهوية وتفهم نص عن الجاليات وتكتب مقال رأي متوازن.',
+  vocab:[
+   {id:'b7w43', en:'integrate', ar:'يندمج', ipa:'/ˈɪntɪɡreɪt/', pos:'verb', ex_en:'Newcomers integrate faster when they work locally.', ex_ar:'القادمين الجدد بيندمجوا أسرع لما يشتغلوا محليًا.'},
+   {id:'b7w44', en:'assimilate', ar:'ينصهر في الثقافة', ipa:'/əˈsɪməleɪt/', pos:'verb', ex_en:'Some policies push migrants to assimilate.', ex_ar:'بعض السياسات بتدفع المهاجرين ينصهروا في الثقافة.'},
+   {id:'b7w45', en:'diaspora', ar:'شتات', ipa:'/daɪˈæspərə/', pos:'noun', ex_en:'The diaspora sends money home every month.', ex_ar:'الشتات بيبعت فلوس للبلد كل شهر.'},
+   {id:'b7w46', en:'refugee', ar:'لاجئ', ipa:'/ˌrefjuˈdʒiː/', pos:'noun', ex_en:'The family arrived as refugees in 2015.', ex_ar:'العيلة وصلت كلاجئين سنة ٢٠١٥.'},
+   {id:'b7w47', en:'asylum', ar:'لجوء', ipa:'/əˈsaɪləm/', pos:'noun', ex_en:'She applied for asylum on arrival.', ex_ar:'قدمت على لجوء أول ما وصلت.'},
+   {id:'b7w48', en:'heritage', ar:'تراث', ipa:'/ˈherɪtɪdʒ/', pos:'noun', ex_en:'Language is part of family heritage.', ex_ar:'اللغة جزء من تراث العيلة.'},
+   {id:'b7w49', en:'bilingual', ar:'ثنائي اللغة', ipa:'/ˌbaɪˈlɪŋɡwəl/', pos:'adj', ex_en:'Bilingual children switch codes easily.', ex_ar:'الأطفال ثنائيو اللغة بينقلوا بين اللغتين بسهولة.'},
+   {id:'b7w50', en:'stereotype', ar:'صورة نمطية', ipa:'/ˈsteriətaɪp/', pos:'noun', ex_en:'The film repeats an old stereotype.', ex_ar:'الفيلم بيكرر صورة نمطية قديمة.'},
+   {id:'b7w51', en:'belonging', ar:'إحساس بالانتماء', ipa:'/bɪˈlɒŋɪŋ/', pos:'noun', ex_en:'Belonging matters more than origin.', ex_ar:'الانتماء أهم من الأصل.'},
+   {id:'b7w52', en:'uproot', ar:'يقتلع من جذوره', ipa:'/ʌpˈruːt/', pos:'verb', ex_en:'War uprooted thousands of families.', ex_ar:'الحرب اقتلعت آلاف العائلات.'},
+   {id:'b7w53', en:'citizenship', ar:'جنسية أو مواطنة', ipa:'/ˈsɪtɪzənʃɪp/', pos:'noun', ex_en:'He received citizenship after six years.', ex_ar:'خد الجنسية بعد ست سنين.'},
+   {id:'b7w54', en:'tolerance', ar:'تسامح', ipa:'/ˈtɒlərəns/', pos:'noun', ex_en:'Tolerance grows with daily contact.', ex_ar:'التسامح بيكبر مع الاحتكاك اليومي.'},
+   {id:'b7w55', en:'xenophobia', ar:'كراهية الأجانب', ipa:'/ˌzenəˈfəʊbiə/', pos:'noun', ex_en:'Xenophobia rose during the crisis.', ex_ar:'كراهية الأجانب زادت وقت الأزمة.'},
+   {id:'b7w56', en:'remittance', ar:'تحويلات مالية للخارج', ipa:'/rɪˈmɪtns/', pos:'noun', ex_en:'Remittances support a tenth of households.', ex_ar:'التحويلات بتدعم عُشر البيوت.'}
+  ],
+  grammar:{ id:'b7g4', title:'جمل الوصل غير المحددة (Non-defining relative clauses)', note:'جملة الوصل اللي بتضيف معلومة مش ضرورية بتتحط بين فاصلتين، والضمير فيها مينفعش be that.',
+   form:'The report, which was published in May, warns of delays. · My neighbour, who moved last year, still visits.',
+   ex:[{en:'The scheme, which began in 2019, now covers ten cities.', ar:'المشروع، اللي بدأ سنة ٢٠١٩، بقى بيغطي عشر مدن.'},{en:'Her father, who arrived in 1990, still speaks Arabic at home.', ar:'أبوها، اللي وصل سنة ١٩٩٠، لسه بيتكلم عربي في البيت.'}],
+   ex_q:{q:'The study, ___ was funded by the city, found no link.', opts:['which','that','what'], a:0} },
+  pron:{ id:'b7p4', title:'تجمعات الحروف الساكنة', note:'الإنجليزي بيجمع سواكن كتير في آخر الكلمة، وده أصعب حاجة للمتحدث العربي. متحطش حركة بينهم.',
+   eg:'strengths · texts · asked · months',
+   items:[{w:'strengths',ar:'نقاط قوة'},{w:'texts',ar:'نصوص'},{w:'asked',ar:'سأل'}] } },
+{ id:'b7u5', lvl:'b7', no:5, title:'الذكاء الاصطناعي والأخلاق', en:'Artificial intelligence and ethics',
+  goal:'تناقش أخلاقيات الذكاء الاصطناعي والمسؤولية وتكتب مقال مشكلة وحل بأدلة.',
+  vocab:[
+   {id:'b7w57', en:'algorithm', ar:'خوارزمية', ipa:'/ˈælɡərɪðəm/', pos:'noun', ex_en:'The algorithm decides which posts you see.', ex_ar:'الخوارزمية بتحدد البوستات اللي بتشوفها.'},
+   {id:'b7w58', en:'automation', ar:'أتمتة', ipa:'/ˌɔːtəˈmeɪʃn/', pos:'noun', ex_en:'Automation changed the tasks, not the number of jobs.', ex_ar:'الأتمتة غيرت المهام مش عدد الوظائف.'},
+   {id:'b7w59', en:'accountability', ar:'مساءلة', ipa:'/əˌkaʊntəˈbɪləti/', pos:'noun', ex_en:'There is no clear accountability when a model fails.', ex_ar:'مفيش مساءلة واضحة لما الموديل يغلط.'},
+   {id:'b7w60', en:'discrimination', ar:'تمييز', ipa:'/dɪˌskrɪmɪˈneɪʃn/', pos:'noun', ex_en:'The tool showed discrimination against older applicants.', ex_ar:'الأداة أظهرت تمييز ضد المتقدمين الأكبر سنًا.'},
+   {id:'b7w61', en:'surveillance', ar:'مراقبة', ipa:'/səˈveɪləns/', pos:'noun', ex_en:'Constant surveillance changes behaviour.', ex_ar:'المراقبة المستمرة بتغير السلوك.'},
+   {id:'b7w62', en:'consent', ar:'موافقة', ipa:'/kənˈsent/', pos:'noun', ex_en:'Users rarely give informed consent.', ex_ar:'المستخدمين نادرًا ما بيدوا موافقة واعية.'},
+   {id:'b7w63', en:'opaque', ar:'غامض وغير مفهوم', ipa:'/əʊˈpeɪk/', pos:'adj', ex_en:'The system is opaque even to its designers.', ex_ar:'النظام غامض حتى لمصمميه.'},
+   {id:'b7w64', en:'deploy', ar:'ينشر ويشغّل', ipa:'/dɪˈplɔɪ/', pos:'verb', ex_en:'The city deployed sensors last spring.', ex_ar:'المدينة شغّلت حساسات الربيع اللي فات.'},
+   {id:'b7w65', en:'redundancy', ar:'تسريح من العمل', ipa:'/rɪˈdʌndənsi/', pos:'noun', ex_en:'Two hundred staff faced redundancy.', ex_ar:'ميتين موظف واجهوا التسريح.'},
+   {id:'b7w66', en:'displace', ar:'يزيح من مكانه', ipa:'/dɪsˈpleɪs/', pos:'verb', ex_en:'Machines displaced routine tasks first.', ex_ar:'الماكينات أزاحت المهام الروتينية الأول.'},
+   {id:'b7w67', en:'dataset', ar:'قاعدة بيانات', ipa:'/ˈdeɪtəset/', pos:'noun', ex_en:'The dataset contained few women.', ex_ar:'قاعدة البيانات كان فيها نساء قليلين.'},
+   {id:'b7w68', en:'regulation', ar:'تنظيم وقواعد', ipa:'/ˌreɡjuˈleɪʃn/', pos:'noun', ex_en:'New regulation requires an audit each year.', ex_ar:'التنظيم الجديد بيطلب تدقيق كل سنة.'},
+   {id:'b7w69', en:'autonomous', ar:'ذاتي الحركة', ipa:'/ɔːˈtɒnəməs/', pos:'adj', ex_en:'Autonomous vehicles still need a driver nearby.', ex_ar:'العربيات ذاتية الحركة لسه محتاجة سواق قريب.'},
+   {id:'b7w70', en:'mitigate', ar:'يخفف', ipa:'/ˈmɪtɪɡeɪt/', pos:'verb', ex_en:'Training staff can mitigate the risk.', ex_ar:'تدريب الموظفين بيخفف الخطر.'}
+  ],
+  grammar:{ id:'b7g5', title:'جمل المشتقات (Participle clauses)', note:'بنختصر الجملة بجملة وصفية تبدأ بـ ing أو ed، وده بيقصّر الجملة ويخليها أكثف.',
+   form:'Because it was designed quickly, the model failed. → Designed quickly, the model failed. · The company, facing criticism, paused the trial.',
+   ex:[{en:'Faced with public criticism, the firm paused the trial.', ar:'في مواجهة النقد العام، الشركة وقفت التجربة.'},{en:'Using old data, the system ignored new users.', ar:'باستخدام بيانات قديمة، النظام تجاهل المستخدمين الجدد.'}],
+   ex_q:{q:'___ by rising costs, the team cut the project.', opts:['Driven','Driving','Drive'], a:0} },
+  pron:{ id:'b7p5', title:'أصوات th والحروف الصعبة', note:'صوت th مهم في كلمات زي think و this. لو اتنطق ت أو س، الكلمة بتتلخبط مع كلمة تانية.',
+   eg:'think /θɪŋk/ · this /ðɪs/ · algorithm · ethics /ˈeθɪks/',
+   items:[{w:'ethics',ar:'أخلاق'},{w:'algorithm',ar:'خوارزمية'},{w:'through',ar:'من خلال'}] } }
+];
+
+window.L4_META_A = {
+ b7u1:{skill:'الكتابة + القراءة', task:'Writing Task 2 · opinion essay + Reading · matching headings',
+  taskAr:'مقال رأي، ومطابقة عناوين بفقرات.',
+  canDo:'تناقش العمل عن بعد والاقتصاد الحر، وتقرا نص اقتصادي، وتكتب مقال رأي.'},
+ b7u2:{skill:'الاستماع + الكتابة', task:'Listening Part 4 · note completion + Writing Task 2 · problem and solution',
+  taskAr:'تكميل ملاحظات من محاضرة، ومقال مشكلة وحل.',
+  canDo:'تتكلم عن الضغط النفسي في الشغل، وتفهم محاضرة، وتكتب مقال حل.'},
+ b7u3:{skill:'القراءة + الكتابة', task:'Reading · True/False/Not Given + Writing Task 2 · discuss both views',
+  taskAr:'صح/غلط/غير مذكور، ومقال يناقش رأيين.',
+  canDo:'تحلل الإعلام والتحيّز، وتفهم نص إعلامي، وتكتب مقال مناقشة.'},
+ b7u4:{skill:'الاستماع + المحادثة', task:'Listening Part 3 · matching + Speaking Part 3 · abstract discussion',
+  taskAr:'مطابقة معلومات من مناقشة، ومناقشة مجردة في Part 3.',
+  canDo:'تناقش الهجرة والهوية، وتفهم مناقشة، وتتكلم في موضوع مجرد.'},
+ b7u5:{skill:'الكتابة + القراءة', task:'Writing Task 1 · bar chart + Reading · summary completion',
+  taskAr:'وصف رسم أعمدة، وتكميل ملخص من نص.',
+  canDo:'تناقش أخلاقيات الذكاء الاصطناعي، وتوصف أعمدة، وتفهم نص تقني.'}
+};
+
+</script>
+<script>
+/* ===== مستوى ٧+ — الوحدات ٦–١٠ ===== */
+window.L4_UNITS_B = [
+{ id:'b7u6', lvl:'b7', no:6, title:'سياسات المناخ', en:'Climate policy',
+  goal:'تناقش سياسات الكربون والحلول العملية وتوصف رسم دائري وتكتب مقال حل.',
+  vocab:[
+   {id:'b7w71', en:'emissions', ar:'انبعاثات', ipa:'/ɪˈmɪʃnz/', pos:'noun', ex_en:'Emissions fell by a tenth last year.', ex_ar:'الانبعاثات قلت بعُشر السنة اللي فاتت.'},
+   {id:'b7w72', en:'carbon footprint', ar:'البصمة الكربونية', ipa:'/ˈkɑːbən ˈfʊtprɪnt/', pos:'noun', ex_en:'Flying twice a year doubles her carbon footprint.', ex_ar:'السفر بالطيارة مرتين في السنة بيضاعف بصمتها الكربونية.'},
+   {id:'b7w73', en:'subsidy', ar:'دعم مالي', ipa:'/ˈsʌbsədi/', pos:'noun', ex_en:'The subsidy made solar panels cheaper.', ex_ar:'الدعم خلى الألواح الشمسية أرخص.'},
+   {id:'b7w74', en:'levy', ar:'رسم أو ضريبة', ipa:'/ˈlevi/', pos:'noun', ex_en:'A small levy is added to every ticket.', ex_ar:'رسم صغير بيتضاف على كل تذكرة.'},
+   {id:'b7w75', en:'grid', ar:'شبكة الكهرباء', ipa:'/ɡrɪd/', pos:'noun', ex_en:'The national grid cannot store summer energy.', ex_ar:'شبكة الكهرباء القومية مش بتقدر تخزن طاقة الصيف.'},
+   {id:'b7w76', en:'incentive', ar:'حافز', ipa:'/ɪnˈsentɪv/', pos:'noun', ex_en:'Tax incentives changed how firms build.', ex_ar:'الحوافز الضريبية غيرت طريقة بناء الشركات.'},
+   {id:'b7w77', en:'adaptation', ar:'تكيّف', ipa:'/ˌædæpˈteɪʃn/', pos:'noun', ex_en:'Adaptation costs less than rebuilding after floods.', ex_ar:'التكيّف أرخص من إعادة البناء بعد الفيضانات.'},
+   {id:'b7w78', en:'sustainability', ar:'استدامة', ipa:'/səˌsteɪnəˈbɪləti/', pos:'noun', ex_en:'Sustainability is now part of the tender.', ex_ar:'الاستدامة بقت جزء من المناقصة.'},
+   {id:'b7w79', en:'biodiversity', ar:'تنوع حيوي', ipa:'/ˌbaɪəʊdaɪˈvɜːsəti/', pos:'noun', ex_en:'Biodiversity recovered along the river.', ex_ar:'التنوع الحيوي رجع تاني على طول النهر.'},
+   {id:'b7w80', en:'deforestation', ar:'إزالة الغابات', ipa:'/ˌdiːˌfɒrɪˈsteɪʃn/', pos:'noun', ex_en:'Deforestation slowed after the ban.', ex_ar:'إزالة الغابات قلت بعد الحظر.'},
+   {id:'b7w81', en:'legislation', ar:'تشريع', ipa:'/ˌledʒɪsˈleɪʃn/', pos:'noun', ex_en:'The legislation sets a 2035 target.', ex_ar:'التشريع بيحدد هدف ٢٠٣٥.'},
+   {id:'b7w82', en:'compliance', ar:'التزام بالقواعد', ipa:'/kəmˈplaɪəns/', pos:'noun', ex_en:'Compliance is checked every spring.', ex_ar:'الالتزام بيتفحص كل ربيع.'},
+   {id:'b7w83', en:'threshold', ar:'حد فاصل', ipa:'/ˈθreʃhəʊld/', pos:'noun', ex_en:'Below this threshold no report is needed.', ex_ar:'تحت الحد ده مفيش تقرير مطلوب.'},
+   {id:'b7w84', en:'phase out', ar:'يسحب بالتدريج', ipa:'/feɪz aʊt/', pos:'verb', ex_en:'Coal plants will be phased out by 2035.', ex_ar:'محطات الفحم هتتسحب بالتدريج لحد ٢٠٣٥.'}
+  ],
+  grammar:{ id:'b7g6', title:'الشرط الثالث والشرط المختلط', note:'الشرط التالت بيتكلم عن ماضي مستحيل تغييره، والمختلط بيربط ماضي بنتيجة في الحاضر.',
+   form:'If + past perfect, would have + past participle. · If they had acted in 2010, emissions would be lower today.',
+   ex:[{en:'If the city had invested earlier, the grid would cope now.', ar:'لو المدينة استثمرت بدري، الشبكة كانت هتقدر تستحمل دلوقتي.'},{en:'Had the levy existed, demand would have fallen.', ar:'لو الرسم كان موجود، الطلب كان قل.'}],
+   ex_q:{q:'If the subsidy had continued, the project ___ finished.', opts:['would have been','would be','will be'], a:0} },
+  pron:{ id:'b7p6', title:'الوصل والاختصار في الكلام السريع', note:'في الكلام الطبيعي الأصوات بتوصل والكلمات بتتقصر. لو مش متعوّد عليها، بتحس إن المتحدث أسرع منك.',
+   eg:'want to → wanna · going to → gonna · did you → didja',
+   items:[{w:'phase out',ar:'يسحب بالتدريج'},{w:'would have been',ar:'كان هيبقى'},{w:'threshold',ar:'حد فاصل'}] } },
+{ id:'b7u7', lvl:'b7', no:7, title:'التعلّم مدى الحياة والمهارات', en:'Lifelong learning and skills',
+  goal:'تناقش إعادة التدريب والتعليم المهني وتكتب مقال مناقشة بأمثلة.',
+  vocab:[
+   {id:'b7w85', en:'upskill', ar:'يرفع مهاراته', ipa:'/ˈʌpskɪl/', pos:'verb', ex_en:'Staff were paid to upskill on Fridays.', ex_ar:'الموظفين كانوا بياخدوا فلوس عشان يرفعوا مهاراتهم يوم الجمعة.'},
+   {id:'b7w86', en:'retrain', ar:'يعيد التدريب', ipa:'/ˌriːˈtreɪn/', pos:'verb', ex_en:'The factory retrained half its workers.', ex_ar:'المصنع أعاد تدريب نص عماله.'},
+   {id:'b7w87', en:'vocational', ar:'مهني', ipa:'/vəʊˈkeɪʃənl/', pos:'adj', ex_en:'Vocational courses fill a real gap.', ex_ar:'الكورسات المهنية بتغطي فراغ حقيقي.'},
+   {id:'b7w88', en:'apprenticeship', ar:'تدريب مهني مدفوع', ipa:'/əˈprentɪʃɪp/', pos:'noun', ex_en:'He started an apprenticeship at eighteen.', ex_ar:'بدأ تدريب مهني وهو عنده تمنتاشر.'},
+   {id:'b7w89', en:'literacy', ar:'إلمام بالقراءة والكتابة', ipa:'/ˈlɪtərəsi/', pos:'noun', ex_en:'Digital literacy is now part of the test.', ex_ar:'الإلمام الرقمي بقى جزء من الاختبار.'},
+   {id:'b7w90', en:'numeracy', ar:'إلمام بالحساب', ipa:'/ˈnjuːmərəsi/', pos:'noun', ex_en:'Numeracy classes run twice a week.', ex_ar:'حصص الحساب بتتعمل مرتين في الأسبوع.'},
+   {id:'b7w91', en:'syllabus', ar:'مقرر دراسي', ipa:'/ˈsɪləbəs/', pos:'noun', ex_en:'The syllabus was rewritten this year.', ex_ar:'المقرر اتعاد كتابته السنة دي.'},
+   {id:'b7w92', en:'credential', ar:'شهادة معتمدة', ipa:'/krəˈdenʃl/', pos:'noun', ex_en:'Employers ask for a recognised credential.', ex_ar:'أصحاب العمل بيطلبوا شهادة معتمدة.'},
+   {id:'b7w93', en:'mentor', ar:'مرشد', ipa:'/ˈmentɔː/', pos:'noun', ex_en:'A mentor can shorten the learning curve.', ex_ar:'المرشد بيقدر يقصر منحنى التعلم.'},
+   {id:'b7w94', en:'aptitude', ar:'استعداد وقدرة', ipa:'/ˈæptɪtjuːd/', pos:'noun', ex_en:'The test measures aptitude, not memory.', ex_ar:'الاختبار بيقيس الاستعداد مش الحفظ.'},
+   {id:'b7w95', en:'competence', ar:'كفاءة', ipa:'/ˈkɒmpɪtəns/', pos:'noun', ex_en:'Competence grows with supervised practice.', ex_ar:'الكفاءة بتكبر مع التدريب تحت إشراف.'},
+   {id:'b7w96', en:'formative', ar:'تكويني (تقييم مستمر)', ipa:'/ˈfɔːmətɪv/', pos:'adj', ex_en:'Formative feedback helps more than a final grade.', ex_ar:'التقييم التكويني بيساعد أكتر من الدرجة النهائية.'},
+   {id:'b7w97', en:'employability', ar:'قابلية التوظيف', ipa:'/ɪmˌplɔɪəˈbɪləti/', pos:'noun', ex_en:'Employability depends on soft skills too.', ex_ar:'قابلية التوظيف بتعتمد على المهارات الشخصية كمان.'},
+   {id:'b7w98', en:'dropout', ar:'تسرب من الدراسة', ipa:'/ˈdrɒpaʊt/', pos:'noun', ex_en:'The dropout rate fell after evening classes began.', ex_ar:'نسبة التسرب قلت بعد ما بدأت الحصص المسائية.'}
+  ],
+  grammar:{ id:'b7g7', title:'السبب والنتيجة بأسلوب أكاديمي', note:'بدل because و so، في الكتابة الأكاديمية بنستخدم صيغ أدق زي owing to و hence و consequently.',
+   form:'Owing to the cost, the scheme was delayed. · Training improved quality; consequently, returns rose.',
+   ex:[{en:'Owing to a shortage of tutors, the course was cut.', ar:'بسبب نقص المدرسين، الكورس اتقلل.'},{en:'Employers invested in training; hence productivity grew.', ar:'أصحاب العمل استثمروا في التدريب؛ ونتيجة لكده الإنتاجية زادت.'}],
+   ex_q:{q:'___ to rising demand, a second class was opened.', opts:['Owing','Because','Due'], a:0} },
+  pron:{ id:'b7p7', title:'نبر الكلمات المركبة', note:'الكلمات المركبة النبر بيميل للمقطع الأول، وده اللي بيفرقها عن العبارة العادية.',
+   eg:'GREENhouse (بيت زجاج) ≠ green HOUSE (بيت أخضر) · WHITEboard · WORKshop',
+   items:[{w:'workshop',ar:'ورشة'},{w:'whiteboard',ar:'سبورة بيضاء'},{w:'lifelong',ar:'مدى الحياة'}] } },
+{ id:'b7u8', lvl:'b7', no:8, title:'الإسكان والمدن', en:'Housing and cities',
+  goal:'تناقش الإسكان الميسور والتمدين وتوصف رسم أعمدة وتكتب مقال مشكلة وحل.',
+  vocab:[
+   {id:'b7w99', en:'affordable', ar:'ميسور التكلفة', ipa:'/əˈfɔːdəbl/', pos:'adj', ex_en:'There is little affordable housing near the centre.', ex_ar:'مفيش إسكان ميسور كتير قريب من الوسط.'},
+   {id:'b7w100', en:'gentrification', ar:'ارتفاع مستوى الحي وطرد سكانه', ipa:'/ˌdʒentrɪfɪˈkeɪʃn/', pos:'noun', ex_en:'Gentrification pushed families to the edges.', ex_ar:'ارتفاع مستوى الحي دفع العائلات للحواف.'},
+   {id:'b7w101', en:'sprawl', ar:'تمدين عشوائي', ipa:'/sprɔːl/', pos:'noun', ex_en:'Sprawl makes public transport expensive.', ex_ar:'التمدين العشوائي بيخلي المواصلات العامة غالية.'},
+   {id:'b7w102', en:'tenancy', ar:'إيجار وحيازة', ipa:'/ˈtenənsi/', pos:'noun', ex_en:'A short tenancy gives no security.', ex_ar:'الإيجار القصير مابيديش أمان.'},
+   {id:'b7w103', en:'mortgage', ar:'قرض عقاري', ipa:'/ˈmɔːɡɪdʒ/', pos:'noun', ex_en:'The mortgage takes half their income.', ex_ar:'القرض العقاري بياخد نص دخلهم.'},
+   {id:'b7w104', en:'landlord', ar:'صاحب العقار', ipa:'/ˈlændlɔːd/', pos:'noun', ex_en:'The landlord raised the rent twice.', ex_ar:'صاحب العقار زوّد الإيجار مرتين.'},
+   {id:'b7w105', en:'suburb', ar:'ضاحية', ipa:'/ˈsʌbɜːb/', pos:'noun', ex_en:'They moved to a quiet suburb.', ex_ar:'اتنقلوا لضاحية هادية.'},
+   {id:'b7w106', en:'infrastructure', ar:'بنية تحتية', ipa:'/ˈɪnfrəstrʌktʃə/', pos:'noun', ex_en:'New housing needs roads and schools first.', ex_ar:'الإسكان الجديد محتاج طرق ومدارس الأول.'},
+   {id:'b7w107', en:'congestion', ar:'ازدحام مروري', ipa:'/kənˈdʒestʃən/', pos:'noun', ex_en:'Congestion costs the city millions.', ex_ar:'الازدحام بيكلف المدينة ملايين.'},
+   {id:'b7w108', en:'zoning', ar:'تقسيم استخدام الأراضي', ipa:'/ˈzəʊnɪŋ/', pos:'noun', ex_en:'Zoning rules block small flats.', ex_ar:'قواعد تقسيم الأراضي بتمنع الشقق الصغيرة.'},
+   {id:'b7w109', en:'overcrowding', ar:'تزاحم سكاني', ipa:'/ˌəʊvəˈkraʊdɪŋ/', pos:'noun', ex_en:'Overcrowding damages children s health.', ex_ar:'التزاحم السكني بيضر صحة الأطفال.'},
+   {id:'b7w110', en:'amenity', ar:'مرفق أو خدمة', ipa:'/əˈmiːnəti/', pos:'noun', ex_en:'The area lacks basic amenities.', ex_ar:'المنطقة ناقصها خدمات أساسية.'},
+   {id:'b7w111', en:'regeneration', ar:'إحياء عمراني', ipa:'/rɪˌdʒenəˈreɪʃn/', pos:'noun', ex_en:'Regeneration brought jobs but raised rents.', ex_ar:'الإحياء العمراني جاب وظائف لكن رفع الإيجارات.'},
+   {id:'b7w112', en:'vacancy', ar:'وحدة فاضية', ipa:'/ˈveɪkənsi/', pos:'noun', ex_en:'A quarter of the flats are vacancies.', ex_ar:'ربع الشقق فاضية.'}
+  ],
+  grammar:{ id:'b7g8', title:'الأسماء غير المعدودة والكميات الدقيقة', note:'في الكتابة الأكاديمية بنستخدم تعبيرات دقيقة زي a significant proportion of بدل a lot of.',
+   form:'a significant proportion of · a substantial minority · the vast majority of · a negligible amount of',
+   ex:[{en:'A significant proportion of tenants spend over half their income on rent.', ar:'نسبة معتبرة من المستأجرين بيصرفوا أكتر من نص دخلهم على الإيجار.'},{en:'The vast majority of new homes are unaffordable.', ar:'الغالبية العظمى من البيوت الجديدة مش ميسورة.'}],
+   ex_q:{q:'___ majority of residents supported the plan.', opts:['The vast','A vast','Vast'], a:0} },
+  pron:{ id:'b7p8', title:'نبر الأرقام والنسب', note:'في وصف الرسومات بننطق النسبة والرقم بنبر أوضح، لأن ده أهم جزء في الجملة.',
+   eg:'a THIRD of residents · FORty PERcent · TWICE as many',
+   items:[{w:'a third',ar:'تلت'},{w:'twice as many',ar:'ضعف العدد'},{w:'a minority',ar:'أقلية'}] } },
+{ id:'b7u9', lvl:'b7', no:9, title:'الصحة العامة والعلوم', en:'Public health and science',
+  goal:'تناقش الأدلة العلمية والصحة العامة وتفهم محاضرة وتكتب مقال رأي مدعوم.',
+  vocab:[
+   {id:'b7w113', en:'epidemic', ar:'وباء', ipa:'/ˌepɪˈdemɪk/', pos:'noun', ex_en:'The epidemic peaked in March.', ex_ar:'الوباء وصل ذروته في مارس.'},
+   {id:'b7w114', en:'immunity', ar:'مناعة', ipa:'/ɪˈmjuːnəti/', pos:'noun', ex_en:'Immunity falls after a few years.', ex_ar:'المناعة بتقل بعد كام سنة.'},
+   {id:'b7w115', en:'vaccination', ar:'تطعيم', ipa:'/ˌvæksɪˈneɪʃn/', pos:'noun', ex_en:'Vaccination reduced hospital cases.', ex_ar:'التطعيم قلل حالات المستشفيات.'},
+   {id:'b7w116', en:'screening', ar:'فحص مبكر', ipa:'/ˈskriːnɪŋ/', pos:'noun', ex_en:'Screening finds problems before symptoms.', ex_ar:'الفحص المبكر بيلاقي المشاكل قبل الأعراض.'},
+   {id:'b7w117', en:'prevalence', ar:'معدل الانتشار', ipa:'/ˈprevələns/', pos:'noun', ex_en:'The prevalence of diabetes is rising.', ex_ar:'معدل انتشار السكري بيزيد.'},
+   {id:'b7w118', en:'clinical', ar:'سريري', ipa:'/ˈklɪnɪkl/', pos:'adj', ex_en:'Clinical trials take years.', ex_ar:'التجارب السريرية بتاخد سنين.'},
+   {id:'b7w119', en:'placebo', ar:'دواء وهمي', ipa:'/pləˈsiːbəʊ/', pos:'noun', ex_en:'Half the group received a placebo.', ex_ar:'نص المجموعة خد دواء وهمي.'},
+   {id:'b7w120', en:'peer review', ar:'مراجعة الأقران', ipa:'/pɪə rɪˈvjuː/', pos:'noun', ex_en:'Peer review slows publication but improves it.', ex_ar:'مراجعة الأقران بتبطأ النشر لكن بتحسنه.'},
+   {id:'b7w121', en:'outbreak', ar:'تفشّي', ipa:'/ˈaʊtbreɪk/', pos:'noun', ex_en:'The outbreak began in one school.', ex_ar:'التفشي بدأ في مدرسة واحدة.'},
+   {id:'b7w122', en:'symptom', ar:'عَرَض مرضي', ipa:'/ˈsɪmptəm/', pos:'noun', ex_en:'Some carriers show no symptoms.', ex_ar:'بعض الحاملين مبيظهروش أعراض.'},
+   {id:'b7w123', en:'diagnosis', ar:'تشخيص', ipa:'/ˌdaɪəɡˈnəʊsɪs/', pos:'noun', ex_en:'Early diagnosis doubles survival.', ex_ar:'التشخيص المبكر بيضاعف فرص النجاة.'},
+   {id:'b7w124', en:'contagious', ar:'معدٍ', ipa:'/kənˈteɪdʒəs/', pos:'adj', ex_en:'The illness is contagious before symptoms appear.', ex_ar:'المرض معدٍ قبل ما تظهر الأعراض.'},
+   {id:'b7w125', en:'life expectancy', ar:'متوسط العمر المتوقع', ipa:'/laɪf ɪkˈspektənsi/', pos:'noun', ex_en:'Life expectancy rose by five years.', ex_ar:'متوسط العمر المتوقع زاد خمس سنين.'},
+   {id:'b7w126', en:'funding', ar:'تمويل', ipa:'/ˈfʌndɪŋ/', pos:'noun', ex_en:'Research funding was cut in real terms.', ex_ar:'تمويل البحث اتقل بقيمته الحقيقية.'}
+  ],
+  grammar:{ id:'b7g9', title:'التعبير عن اليقين والاحتمال', note:'لما بتكتب عن العلم، لازم توضح درجة تأكدك. التعبير الخاطئ بيخلي الحكم أقل دقة.',
+   form:'is likely to · may well · is unlikely to · there is little evidence that',
+   ex:[{en:'The treatment is likely to help older patients.', ar:'العلاج غالبًا هيساعد المرضى الكبار.'},{en:'There is little evidence that the app improves sleep.', ar:'فيه أدلة قليلة إن التطبيق بيحسن النوم.'}],
+   ex_q:{q:'There is little ___ that the drug works on children.', opts:['evidence','evidences','an evidence'], a:0} },
+  pron:{ id:'b7p9', title:'نبر الكلمات العلمية', note:'أغلب المصطلحات العلمية النبر فيها قبل المقطع الأخير، والنبر الثانوي مهم عشان الكلمة تتفهم.',
+   eg:'ep-i-DEM-ic · im-MU-ni-ty · di-ag-NO-sis',
+   items:[{w:'epidemic',ar:'وباء'},{w:'immunity',ar:'مناعة'},{w:'diagnosis',ar:'تشخيص'}] } },
+{ id:'b7u10', lvl:'b7', no:10, title:'الفنون والتمويل الثقافي', en:'The arts and cultural funding',
+  goal:'تناقش تمويل الفنون والحقوق الثقافية وتكتب مقال رأي وتوصف رسم خط.',
+  vocab:[
+   {id:'b7w127', en:'patronage', ar:'رعاية فنية', ipa:'/ˈpætrənɪdʒ/', pos:'noun', ex_en:'Private patronage replaced public money.', ex_ar:'الرعاية الخاصة حلت محل الفلوس العامة.'},
+   {id:'b7w128', en:'exhibition', ar:'معرض', ipa:'/ˌeksɪˈbɪʃn/', pos:'noun', ex_en:'The exhibition drew sixty thousand visitors.', ex_ar:'المعرض جذب ستين ألف زائر.'},
+   {id:'b7w129', en:'curator', ar:'أمين متحف', ipa:'/kjʊˈreɪtə/', pos:'noun', ex_en:'The curator chose local artists.', ex_ar:'أمين المتحف اختار فنانين محليين.'},
+   {id:'b7w130', en:'copyright', ar:'حقوق النشر', ipa:'/ˈkɒpiraɪt/', pos:'noun', ex_en:'Copyright protects the work for decades.', ex_ar:'حقوق النشر بتحمي العمل لعقود.'},
+   {id:'b7w131', en:'royalty', ar:'عائد حقوق', ipa:'/ˈrɔɪəlti/', pos:'noun', ex_en:'The writer earns a small royalty per copy.', ex_ar:'الكاتب بياخد عائد صغير على كل نسخة.'},
+   {id:'b7w132', en:'aesthetic', ar:'جمالي', ipa:'/iːsˈθetɪk/', pos:'adj', ex_en:'The choice was aesthetic, not practical.', ex_ar:'الاختيار كان جمالي مش عملي.'},
+   {id:'b7w133', en:'philanthropy', ar:'عمل خيري', ipa:'/fɪˈlænθrəpi/', pos:'noun', ex_en:'Philanthropy cannot replace steady funding.', ex_ar:'العمل الخيري مش بديل عن تمويل ثابت.'},
+   {id:'b7w134', en:'accessibility', ar:'سهولة الوصول', ipa:'/əkˌsesəˈbɪləti/', pos:'noun', ex_en:'Accessibility widened the audience.', ex_ar:'سهولة الوصول وسّعت الجمهور.'},
+   {id:'b7w135', en:'authentic', ar:'أصيل', ipa:'/ɔːˈθentɪk/', pos:'adj', ex_en:'Visitors want an authentic experience.', ex_ar:'الزوار عايزين تجربة أصيلة.'},
+   {id:'b7w136', en:'intangible', ar:'غير مادي', ipa:'/ɪnˈtændʒəbl/', pos:'adj', ex_en:'Intangible heritage includes songs and crafts.', ex_ar:'التراث غير المادي بيشمل الأغاني والحرف.'},
+   {id:'b7w137', en:'preservation', ar:'حفظ وصيانة', ipa:'/ˌprezəˈveɪʃn/', pos:'noun', ex_en:'Preservation costs more than building new.', ex_ar:'الحفظ بيكلف أكتر من البناء الجديد.'},
+   {id:'b7w138', en:'outreach', ar:'تواصل مع المجتمع', ipa:'/ˈaʊtriːtʃ/', pos:'noun', ex_en:'Outreach brings schools into the museum.', ex_ar:'التواصل المجتمعي بيجيب المدارس للمتحف.'},
+   {id:'b7w139', en:'sponsorship', ar:'رعاية تجارية', ipa:'/ˈspɒnsəʃɪp/', pos:'noun', ex_en:'Sponsorship came with conditions.', ex_ar:'الرعاية التجارية جت بشروط.'},
+   {id:'b7w140', en:'audience', ar:'جمهور', ipa:'/ˈɔːdiəns/', pos:'noun', ex_en:'The audience for opera is ageing.', ex_ar:'جمهور الأوبرا بيكبر في السن.'}
+  ],
+  grammar:{ id:'b7g10', title:'الجمل الطويلة المركبة', note:'درجة ٧ بتحتاج جمل مركبة دقيقة: جملة رئيسية + جملة تابعة + عبارة وصفية، من غير ما المعنى يتوه.',
+   form:'Although funding fell, the museum, which opened in 1990, expanded its outreach.',
+   ex:[{en:'Although ticket prices rose, attendance, which had fallen for years, recovered.', ar:'مع إن أسعار التذاكر زادت، الحضور، اللي كان قل لسنين، رجع تاني.'},{en:'While private donors help, public funding remains essential.', ar:'مع إن المتبرعين بيساعدوا، التمويل العام لسه أساسي.'}],
+   ex_q:{q:'Although the grant was small, the project ___ completed on time.', opts:['was','is','has'], a:0} },
+  pron:{ id:'b7p10', title:'النغمة والانطباع', note:'في المحادثة الجزء ٣، النغمة (صعود ونزول الصوت) بتوضح إنك بتناقش مش بتسأل. النغمة المسطحة بتخلي الكلام يبان غير واثق.',
+   eg:'I see your point, but … (نازلة في الآخر) · That depends on … (صاعدة شوية)',
+   items:[{w:'That depends on the funding',ar:'ده بيعتمد على التمويل'},{w:'I see your point',ar:'فاهم وجهة نظرك'},{w:'on the other hand',ar:'من ناحية تانية'}] } }
+];
+
+window.L4_META_B = {
+ b7u6:{skill:'القراءة + الكتابة', task:'Reading · matching headings + Writing Task 1 · pie chart',
+  taskAr:'مطابقة عناوين، ووصف رسم دائري.',
+  canDo:'تناقش سياسات المناخ، وتوصف نسب، وتفهم نص بيئي.'},
+ b7u7:{skill:'الاستماع + الكتابة', task:'Listening Part 2 · multiple choice + Writing Task 2 · discuss both views',
+  taskAr:'اختيار من متعدد من إعلان، ومقال يناقش رأيين.',
+  canDo:'تناقش التعلم مدى الحياة، وتفهم إعلان، وتكتب مقال مناقشة.'},
+ b7u8:{skill:'الكتابة + القراءة', task:'Writing Task 1 · bar chart + Reading · True/False/Not Given',
+  taskAr:'وصف رسم أعمدة، وصح/غلط/غير مذكور.',
+  canDo:'تناقش الإسكان، وتوصف أعمدة، وتفهم نص اجتماعي.'},
+ b7u9:{skill:'الاستماع + الكتابة', task:'Listening Part 4 · note completion + Writing Task 2 · opinion essay',
+  taskAr:'تكميل ملاحظات من محاضرة، ومقال رأي.',
+  canDo:'تناقش الصحة العامة، وتفهم محاضرة علمية، وتكتب مقال رأي.'},
+ b7u10:{skill:'القراءة + الكتابة', task:'Reading · summary completion + Writing Task 1 · line graph',
+  taskAr:'تكميل ملخص، ووصف رسم خط.',
+  canDo:'تناقش تمويل الفنون، وتوصف اتجاه، وتفهم نص ثقافي.'}
+};
+
+</script>
+<script>
+/* ===== مستوى ٧+ — استماع ===== */
+window.L4_LISTENING = [
+{ id:'b7l1', lvl:'b7', part:1, section:1, title:'تسجيل في برنامج عمل مرن', type:'form', typeAr:'ملء نموذج (Form completion)', ph:false,
+  audio:'Good morning, I am calling about the flexible working scheme. Certainly. Could I take your staff number first? Yes, it is S four one seven two. And your department? I work in customer support. How many days a week would you like to work from home? Three, if that is possible. Our policy allows two days in the first year, and three after that. So I would start with two. Fine. You will need a signature from your line manager and a short form describing your home setup. The form must be submitted by the twentieth of this month. After approval, you get a laptop and a headset, but you use your own internet connection.',
+  questions:[
+   {q:'رقم الموظف', type:'gap', a:'S4172'},
+   {q:'القسم', type:'gap', a:'customer support'},
+   {q:'عدد أيام العمل من البيت في السنة الأولى', type:'gap', a:'2'},
+   {q:'آخر موعد لتقديم النموذج', type:'gap', a:'20'},
+   {q:'الشركة بتوفر', type:'mcq', opts:['لابتوب وسماعة','نت منزلي','مكتب في البيت'], a:0},
+   {q:'اتصال الإنترنت', type:'mcq', opts:['على حساب الموظف','على حساب الشركة','مش مطلوب'], a:0}
+  ]},
+{ id:'b7l2', lvl:'b7', part:1, section:1, title:'تجديد بوليصة تأمين صحي', type:'form', typeAr:'ملء نموذج (Form completion)', ph:false,
+  audio:'Hello, this is the health insurance line. I would like to renew my family policy. Can I have the policy number? Yes, H P nine three four, six one. Thank you. The current policy covers two adults and one child. We have a second child now, born in April. Congratulations. Adding a child costs an extra twelve pounds a month. Does the policy include dental? Only emergencies. Full dental is a separate plan at eight pounds. I will add it. Your new monthly total will be one hundred and six pounds, starting on the first of next month.',
+  questions:[
+   {q:'رقم البوليصة', type:'gap', a:'HP93461'},
+   {q:'عدد الأطفال الجديد', type:'gap', a:'2'},
+   {q:'تكلفة إضافة طفل شهريًا', type:'gap', a:'12'},
+   {q:'سعر خطة الأسنان', type:'gap', a:'8'},
+   {q:'الإجمالي الشهري الجديد', type:'gap', a:'106'},
+   {q:'التغطية الحالية للأسنان', type:'mcq', opts:['طوارئ فقط','كاملة','مفيش'], a:0}
+  ]},
+{ id:'b7l3', lvl:'b7', part:1, section:1, title:'حجز قاعة تدريب', type:'form', typeAr:'ملء نموذج (Form completion)', ph:false,
+  audio:'Good afternoon, I would like to book a training room for a workshop on the twelfth of June. How many participants? Twenty two. Our largest room takes twenty, so you would need the two adjoining rooms with the partition open. That works. Is a projector included? Yes, and a screen, but you need your own laptop. The price is ninety pounds for the half day, or one hundred and fifty for the full day. We will need the full day, from nine to four. We also offer coffee at three pounds per person. Please confirm by the fifth of June, otherwise the room is released.',
+  questions:[
+   {q:'تاريخ الورشة', type:'gap', a:'12 June'},
+   {q:'عدد المشاركين', type:'gap', a:'22'},
+   {q:'سعر اليوم الكامل', type:'gap', a:'150'},
+   {q:'سعر القهوة للفرد', type:'gap', a:'3'},
+   {q:'آخر موعد للتأكيد', type:'gap', a:'5 June'},
+   {q:'المشروع مطلوب من العميل', type:'mcq', opts:['لابتوب','بروجيكتور','شاشة'], a:0}
+  ]},
+{ id:'b7l4', lvl:'b7', part:2, section:2, title:'إعلان عن مركز إعادة تدريب', type:'mcq', typeAr:'اختيار من متعدد (Multiple choice)', ph:false,
+  audio:'Welcome to the Riverside Skills Centre. We opened in 2019 with one workshop and now run eleven courses. Our evening classes are designed for people in work, so they start at six thirty and finish at nine. The courses are free for anyone who has lived in the district for more than six months; others pay a small fee of forty pounds. We do not ask for previous qualifications, but we do ask for a short interview, because we want to place you at the right level. Childcare is available on Tuesday and Thursday evenings only. Applications for the autumn term close on the thirtieth of August, and places are given in the order we receive them.',
+  questions:[
+   {q:'ميعاد الحصص المسائية', type:'gap', a:'6:30'},
+   {q:'الكورسات مجانية لمن سكن', type:'gap', a:'6 months'},
+   {q:'الرسوم لغير السكان', type:'gap', a:'40'},
+   {q:'المطلوب قبل القبول', type:'mcq', opts:['مقابلة قصيرة','شهادة سابقة','اختبار كتابي'], a:0},
+   {q:'رعاية الأطفال متاحة', type:'mcq', opts:['الثلاثاء والخميس','كل يوم','السبت'], a:0},
+   {q:'الأماكن بتتوزع حسب', type:'mcq', opts:['ترتيب التقديم','السن','الدرجات'], a:0}
+  ]},
+{ id:'b7l5', lvl:'b7', part:2, section:2, title:'جولة في حي جديد', type:'map', typeAr:'توجيه على خريطة (Map labelling)', ph:false,
+  audio:'We are standing outside the old station. To your left is the library, which moved here in 2021. Walk straight ahead past the library and you reach a small square with a fountain; the market is on the far side of that square. If you turn right at the fountain instead, you will find the health centre, next to the car park. The new housing is behind the health centre, along the river. Finally, the sports ground is at the end of the road, beyond the bridge, and it is open until ten in the evening.',
+  questions:[
+   {q:'على شمالك من المحطة', type:'gap', a:'library'},
+   {q:'في وسط الميدان', type:'gap', a:'fountain'},
+   {q:'السوق في الجهة', type:'mcq', opts:['المقابلة للميدان','الشمال','الجنوب'], a:0},
+   {q:'المركز الصحي جنب', type:'gap', a:'car park'},
+   {q:'الإسكان الجديد خلف', type:'gap', a:'health centre'},
+   {q:'الملعب في آخر الشارع بعد', type:'gap', a:'bridge'}
+  ]},
+{ id:'b7l6', lvl:'b7', part:2, section:2, title:'محاضرة تعريفية عن مكتبة الجامعة', type:'mcq', typeAr:'اختيار من متعدد (Multiple choice)', ph:false,
+  audio:'The main library is open twenty four hours during exam weeks, but in term time it closes at eleven. Undergraduates can borrow twelve books at once; postgraduates can borrow twenty. Renewals are automatic unless another student has reserved the item. The most common problem we see is students leaving work until the last week, so we now run workshops in week three as well as week nine. Printing is charged at five pence a page, and the machines accept cards only, not cash. Group study rooms must be booked online, and a booking is cancelled if the group is more than fifteen minutes late.',
+  questions:[
+   {q:'المكتبة في أسابيع الامتحانات', type:'gap', a:'24 hours'},
+   {q:'عدد كتب طالب البكالوريوس', type:'gap', a:'12'},
+   {q:'سعر الطباعة للصفحة', type:'gap', a:'5 pence'},
+   {q:'حجز غرف المجموعات', type:'mcq', opts:['أونلاين','في الاستقبال','بالتليفون'], a:0},
+   {q:'الحجز بيتلغي بعد', type:'gap', a:'15 minutes'},
+   {q:'ورش العمل بقت في الأسبوع', type:'mcq', opts:['التالت والتاسع','الأول بس','التاسع بس'], a:0}
+  ]},
+{ id:'b7l7', lvl:'b7', part:3, section:3, title:'مناقشة مشروع تخرج', type:'mcq', typeAr:'اختيار من متعدد (Multiple choice)', ph:false,
+  audio:'Tutor: So, how is the survey going? Student: We have two hundred responses, but most are from the city centre. Tutor: That is a problem, because your question is about commuters. Student: I know. I could put posters at the station, but the permission takes two weeks. Tutor: What about asking the bus company to share the link? Student: That is quicker. Tutor: Yes, do that. And your literature review is strong, but the section on costs is thin. Student: I found three reports but two are behind a paywall. Tutor: Use the council figures instead; they are public and recent. Student: Good. Should I keep the interviews in? Tutor: Keep four of them, not twelve. Depth matters more than number here.',
+  questions:[
+   {q:'مشكلة العينة الحالية', type:'gap', a:'city centre'},
+   {q:'الحل المقترح أولاً', type:'mcq', opts:['ملصقات في المحطة','رابط مع شركة الأتوبيس','إعلان في الجامعة'], a:1},
+   {q:'الجزء الضعيف في المراجعة', type:'gap', a:'costs'},
+   {q:'المصدر البديل للأرقام', type:'gap', a:'council'},
+   {q:'عدد المقابلات المطلوب', type:'gap', a:'4'},
+   {q:'رأي المشرف في العدد', type:'mcq', opts:['العمق أهم من العدد','العدد أهم','مش مهم'], a:0}
+  ]},
+{ id:'b7l8', lvl:'b7', part:3, section:3, title:'مناقشة بين طالبين عن التدريب', type:'match', typeAr:'مطابقة (Matching)', ph:false,
+  audio:'A: Have you found a placement yet? B: Two offers. One is a design studio, unpaid, but they teach a lot. A: And the other? B: A bank, paid, but the work is mostly spreadsheets. A: Which one fits your course? B: The studio, because my final project is about branding. A: Then take the studio if you can afford it. B: I would need to keep my weekend job. A: That is what I did last year, and it worked, but I was tired by March. B: I could ask the studio for two paid days a month. A: They might agree, they did for a friend of mine. B: I will ask before I accept.',
+  questions:[
+   {q:'عرض الاستوديو', type:'mcq', opts:['بدون أجر لكنه بيعلّم كتير','مدفوع','عن بعد'], a:0},
+   {q:'عمل البنك أساسًا', type:'gap', a:'spreadsheets'},
+   {q:'سبب اختيار الاستوديو', type:'gap', a:'branding'},
+   {q:'خطة الطالب للمصروف', type:'mcq', opts:['شغل نهاية الأسبوع','قرض','مساعدة الأسرة'], a:0},
+   {q:'تجربة الطالب الأول', type:'mcq', opts:['نجحت لكنه تعب','فشلت','مش جرب'], a:0},
+   {q:'الطلب اللي هيتقدم', type:'gap', a:'two paid days'}
+  ]},
+{ id:'b7l9', lvl:'b7', part:3, section:3, title:'مناقشة فريق عن ميزانية التدريب', type:'mcq', typeAr:'اختيار من متعدد (Multiple choice)', ph:false,
+  audio:'Manager: We have five thousand pounds for training this year. Employee: The software course costs two thousand for eight people. Manager: That is a lot for one skill. Employee: But it is the skill we use every day, and the errors cost us more than that. Manager: Fair point. What else? Employee: Communication training, but that can wait until next year. Manager: Agreed. I would also like something for new managers. Employee: There is a short course at nine hundred pounds. Manager: Book it. That leaves about two thousand. Employee: Could we keep it for individual requests? Manager: Yes, with a written case from the line manager.',
+  questions:[
+   {q:'الميزانية الكلية', type:'gap', a:'5000'},
+   {q:'تكلفة كورس البرامج', type:'gap', a:'2000'},
+   {q:'كورس التواصل', type:'mcq', opts:['يتأجل للسنة الجاية','يتلغي','يتقدم'], a:0},
+   {q:'سعر كورس المديرين الجدد', type:'gap', a:'900'},
+   {q:'المتبقي يتحفظ لـ', type:'mcq', opts:['طلبات فردية','رحلة','أجهزة'], a:0},
+   {q:'شرط الطلب الفردي', type:'gap', a:'written case'}
+  ]},
+{ id:'b7l10', lvl:'b7', part:4, section:4, title:'محاضرة عن اقتصاد العمل الحر', type:'notes', typeAr:'تكميل ملاحظات (Note completion)', ph:false,
+  audio:'Today I want to look at the growth of freelance work. In the last decade, the share of workers who describe themselves as self-employed has risen from nine to fifteen percent in many European countries. The reasons are usually given as flexibility and technology, but the evidence is more mixed. Studies find that freelancers report higher satisfaction with their hours and lower satisfaction with their income security. Two thirds have no pension arrangement. The most interesting finding concerns skills: freelancers learn faster, because each client demands something slightly different, but they also lose access to formal training, which employers used to provide. Policy responses have focused on portable benefits, that is, benefits that follow the worker rather than the job.',
+  questions:[
+   {q:'نسبة العاملين لحسابهم ارتفعت من ٩٪ إلى', type:'gap', a:'15'},
+   {q:'سببان شائعان: المرونة و', type:'gap', a:'technology'},
+   {q:'رضا أعلى عن الساعات وأقل عن', type:'gap', a:'income security'},
+   {q:'نسبة من ليس لديهم ترتيب معاش', type:'gap', a:'two thirds'},
+   {q:'العمال المستقلون بيتعلموا أسرع لأن كل عميل', type:'gap', a:'different'},
+   {q:'الحل السياسي المقترح', type:'mcq', opts:['مزايا قابلة للنقل','دعم نقدي مباشر','منع العمل الحر'], a:0}
+  ]},
+{ id:'b7l11', lvl:'b7', part:4, section:4, title:'محاضرة عن النوم والصحة', type:'notes', typeAr:'تكميل ملاحظات (Note completion)', ph:false,
+  audio:'Sleep research has moved a long way since the nineteen eighties. We now know that adults need between seven and nine hours, but that regularity matters as much as length. A study tracking ten thousand people found that those who slept at the same time each night had better outcomes than those who slept longer but irregularly. The mechanism appears to involve the body clock, which controls hormones, temperature and appetite. Short sleep raises the hormone that makes us hungry and lowers the one that signals fullness, which explains the link with weight gain. Importantly, the effect of one bad night is small; it is the pattern over months that matters. Interventions that work best are not supplements but light exposure in the morning and a fixed wake time.',
+  questions:[
+   {q:'عدد ساعات النوم للبالغين', type:'gap', a:'7 to 9'},
+   {q:'المهم زي المدة', type:'gap', a:'regularity'},
+   {q:'عدد الناس في الدراسة', type:'gap', a:'10000'},
+   {q:'الساعة الحيوية بتتحكم في الهرمونات والحرارة و', type:'gap', a:'appetite'},
+   {q:'النوم القصير بيزود هرمون', type:'gap', a:'hunger'},
+   {q:'أفضل تدخل', type:'mcq', opts:['ضوء الصبح وميعاد ثابت للصحو','مكملات','نوم أطول بس'], a:0}
+  ]},
+{ id:'b7l12', lvl:'b7', part:4, section:4, title:'محاضرة عن المدن والحرارة', type:'notes', typeAr:'تكميل ملاحظات (Note completion)', ph:false,
+  audio:'Cities are usually warmer than the countryside around them, sometimes by four or five degrees at night. This urban heat island effect has three main causes: dark surfaces that absorb heat, buildings that trap it, and the loss of vegetation. The effect is not evenly spread; the poorest districts are often the hottest, because they have fewer trees and more traffic. Three responses are well evidenced. First, planting trees along streets cools the air by two degrees within a decade. Second, painting roofs white reduces indoor temperatures without using energy. Third, opening school grounds as shaded public spaces helps during heatwaves. Air conditioning, by contrast, cools the building but warms the street, so it shifts the problem rather than solving it.',
+  questions:[
+   {q:'فرق الحرارة بالليل', type:'gap', a:'4 or 5 degrees'},
+   {q:'سبب: أسطح غامقة و', type:'gap', a:'buildings'},
+   {q:'أحر الأحياء عادة', type:'gap', a:'poorest'},
+   {q:'زراعة الشجر بتبرد الهوا بدرجتين في', type:'gap', a:'a decade'},
+   {q:'طلاء الأسطح بلون', type:'gap', a:'white'},
+   {q:'التكييف', type:'mcq', opts:['بينقل المشكلة للشارع','بيحلها','مش بيأثر'], a:0}
+  ]}
+];
+
+/* ===== مستوى ٧+ — قراءة ===== */
+window.L4_READING = [
+{ id:'b7r1', lvl:'b7', title:'Why remote work did not empty the office', typeAr:'TFNG + ملء فراغات', ph:false,
+  passage_en:'When offices reopened in 2022, many analysts expected staff to stay at home. The opposite happened: attendance settled at about sixty percent of pre-2020 levels, and it has stayed there. The reason is not that workers dislike home, but that the two days in the office are used differently. Meetings fell by a third, while informal conversations rose. A study of one firm found that the people who came in twice a week were promoted as often as those who came in five times, which surprised the authors. What did change is the commute: employees who moved further from the office were more likely to leave within two years. The report concludes that the office has become a place for coordination rather than supervision.',
+  passage_ar:'لما المكاتب رجعت تفتح سنة ٢٠٢٢، محللين كتير توقعوا إن الموظفين هيفضلوا في البيت. اللي حصل العكس: الحضور استقر على حوالي ستين في المية من مستواه قبل ٢٠٢٠، وفضل كده. السبب مش إن الموظفين مش بيحبوا البيت، لكن إن اليومين في المكتب بيتستخدموا بطريقة مختلفة. الاجتماعات قلت بالتلت، والكلام غير الرسمي زاد. دراسة على شركة واحدة لقيت إن اللي بيحضروا مرتين في الأسبوع اترقّوا بنفس معدل اللي بيحضروا خمس مرات، وده فاجأ الباحثين. اللي اتغير فعلاً هو الطريق: الموظفين اللي اتنقلوا بعيد عن المكتب كانوا أكتر عرضة للاستقالة في خلال سنتين. التقرير بيستنتج إن المكتب بقى مكان للتنسيق مش للإشراف.',
+  questions:[
+   {q:'الحضور رجع لمستوى ما قبل ٢٠٢٠ كامل.', type:'tfng', a:'False'},
+   {q:'الاجتماعات قلت بحوالي التلت.', type:'tfng', a:'True'},
+   {q:'اللي حضروا يومين اترقّوا أقل من غيرهم.', type:'tfng', a:'False'},
+   {q:'نسبة الحضور الحالية', type:'gap', a:'60'},
+   {q:'اللي بيزيد في المكتب', type:'mcq', opts:['الكلام غير الرسمي','الاجتماعات','ساعات العمل'], a:0},
+   {q:'سبب الاستقالة الأكثر ارتباطًا', type:'mcq', opts:['بعد المسافة عن المكتب','قلة الراتب','نوع الشغل'], a:0}
+  ]},
+{ id:'b7r2', lvl:'b7', title:'The quiet cost of always being available', typeAr:'TFNG + اختيار من متعدد', ph:false,
+  passage_en:'Companies that expect instant replies believe they are improving service. A survey of four thousand employees found the opposite: response speed rose, but the number of errors rose with it. The mechanism is interruption. Each time a worker switches task, the report estimates, it takes over twenty minutes to return to full concentration. Workers compensate by starting earlier or finishing later, which is why the survey found no rise in measured output. The authors distinguish between availability and responsiveness. Availability, meaning colleagues can see when you are free, caused no harm. Responsiveness, meaning a reply is expected within minutes, was linked to exhaustion. Their recommendation is simple: set two windows a day for messages and protect the rest.',
+  passage_ar:'الشركات اللي بتتوقع رد فوري فاكرة إنها بتحسن الخدمة. استبيان على أربعة آلاف موظف لقى العكس: سرعة الرد زادت، لكن عدد الأخطاء زاد معاها. الميكانيزم هو المقاطعة. كل مرة الموظف يغيّر مهمة، التقرير بيقدّر إنه بياخد أكتر من عشرين دقيقة عشان يرجع لتركيز كامل. الموظفين بيعوّضوا بإنهم يبدأوا بدري أو يخلصوا متأخر، وعشان كده الاستبيان ملقاش زيادة في الإنتاج المقاس. الكاتبان بيفرقوا بين التوفر والاستجابة. التوفر، يعني الزمايل يشوفوا إنت فاضي إمتى، ماعملش ضرر. الاستجابة، يعني رد متوقع في دقايق، ارتبطت بالإنهاك. توصيتهم بسيطة: حدد فترتين في اليوم للرسايل واحمي الباقي.',
+  questions:[
+   {q:'سرعة الرد العالية قللت الأخطاء.', type:'tfng', a:'False'},
+   {q:'الاستبيان لقى زيادة في الإنتاج المقاس.', type:'tfng', a:'False'},
+   {q:'التوفر بدون توقع رد سريع ماضرش.', type:'tfng', a:'True'},
+   {q:'عدد الموظفين في الاستبيان', type:'gap', a:'4000'},
+   {q:'الوقت المطلوب للرجوع للتركيز', type:'gap', a:'20 minutes'},
+   {q:'توصية الكاتبين', type:'mcq', opts:['فترتين للرسايل في اليوم','منع الرسايل','رد أسرع'], a:0}
+  ]},
+{ id:'b7r3', lvl:'b7', title:'Who pays for the news', typeAr:'مطابقة عناوين + TFNG', ph:false,
+  passage_en:'For most of the twentieth century, advertising paid for journalism. When advertising moved online, the link between readers and revenue broke, and newsrooms shrank. Three models have since emerged. The first is the paywall, which works for specialist publications but excludes poorer readers. The second is membership, where readers pay because they value the mission rather than the product. The third is public funding, which protects independence from owners but exposes editors to political pressure. None of the three is stable on its own. The most resilient outlets combine at least two, and the evidence suggests that mixed funding also produces more varied coverage. What has not worked is the assumption that free news can be sustained by scale alone.',
+  passage_ar:'في أغلب القرن العشرين، الإعلانات كانت بتدفع تكاليف الصحافة. لما الإعلانات انتقلت أونلاين، الرابط بين القراء والإيراد اتقطع، وغرف الأخبار صغرت. بعد كده ظهرت تلات نماذج. الأول الجدار المدفوع، وده بينفع مع المطبوعات المتخصصة لكنه بيستبعد القراء الأقل قدرة. التاني العضوية، يعني القراء بيدفعوا لأنهم بيقدّروا الرسالة مش المنتج. التالت التمويل العام، وده بيحمي الاستقلال من المالكين لكنه بيعرّض المحررين لضغط سياسي. مفيش واحد من التلاتة مستقر لوحده. أكتر المنصات صمودًا بتجمع اتنين على الأقل، والأدلة بتشير إن التمويل المختلط بينتج تغطية أكثر تنوعًا. اللي ماشتغلش هو افتراض إن الأخبار المجانية تقدر تعيش بالحجم لوحده.',
+  questions:[
+   {q:'الجدار المدفوع بيستبعد القراء الأقل قدرة.', type:'tfng', a:'True'},
+   {q:'التمويل العام بيحمي من الضغط السياسي.', type:'tfng', a:'False'},
+   {q:'نموذج واحد مستقر لوحده.', type:'tfng', a:'False'},
+   {q:'عدد النماذج اللي ظهرت', type:'gap', a:'3'},
+   {q:'المنصات الأكثر صمودًا بتجمع', type:'gap', a:'2'},
+   {q:'اللي ماشتغلش', type:'mcq', opts:['افتراض إن المجاني يعيش بالحجم','العضوية','التمويل العام'], a:0}
+  ]},
+{ id:'b7r4', lvl:'b7', title:'Second-generation belonging', typeAr:'ملء فراغات + TFNG', ph:false,
+  passage_en:'Researchers used to ask whether migrants were integrated. A newer body of work asks a different question: how people describe themselves. In a survey of five thousand adults born to migrant parents, three quarters said they felt at home in the country they grew up in, but only a third said they felt fully accepted by its institutions. Language was the strongest predictor of belonging, stronger than income or neighbourhood. Notably, those who spoke both languages fluently reported the highest wellbeing, while those who lost the parental language reported the lowest. The authors argue that integration is not a one-way process: acceptance by the majority matters as much as adaptation by the newcomer.',
+  passage_ar:'الباحثين كانوا بيسألوا إذا كان المهاجرين اندمجوا. مجموعة أبحاث أحدث بتسأل سؤال مختلف: الناس بتوصف نفسها إزاي. في استبيان على خمسة آلاف بالغ اتولدو لمهاجرين، تلات أرباع قالوا إنهم حاسين إنهم في بيتهم في البلد اللي اتربوا فيه، لكن التلت بس قالوا إنهم مقبولين بالكامل في مؤسساتها. اللغة كانت أقوى مؤشر على الانتماء، أقوى من الدخل أو الحي. والملاحظ إن اللي بيتكلموا اللغتين بطلاقة سجّلوا أعلى رفاهية، واللي فقدوا لغة الأهل سجّلوا أقلها. الكاتبان بيقولوا إن الاندماج مش عملية اتجاه واحد: قبول الأغلبية مهم زي تكيّف القادم الجديد.',
+  questions:[
+   {q:'تلات أرباع حسّوا إنهم في بيتهم.', type:'tfng', a:'True'},
+   {q:'الدخل كان أقوى مؤشر من اللغة.', type:'tfng', a:'False'},
+   {q:'اللي فقدوا لغة الأهل سجّلوا أقل رفاهية.', type:'tfng', a:'True'},
+   {q:'عدد الناس في الاستبيان', type:'gap', a:'5000'},
+   {q:'نسبة اللي حسّوا بقبول كامل', type:'gap', a:'a third'},
+   {q:'أقوى مؤشر على الانتماء', type:'gap', a:'language'}
+  ]},
+{ id:'b7r5', lvl:'b7', title:'The audit problem', typeAr:'TFNG + اختيار من متعدد', ph:false,
+  passage_en:'When a computer system makes a decision about a person, the person is usually told the outcome but not the reason. Several cities have passed laws requiring an audit of such systems before use. In practice, audits are difficult. A model trained on historical data inherits historical patterns, including patterns of exclusion, and removing one variable rarely removes the pattern. Auditors also face a confidentiality problem: the company owns the model, and the public has an interest in the decision. One compromise is to publish outcomes by group rather than the model itself. A review of eleven audits found that this approach caught obvious failures but missed subtler ones, particularly where groups were small.',
+  passage_ar:'لما نظام كمبيوتر ياخد قرار عن شخص، الشخص عادة بيتبلغ بالنتيجة مش بالسبب. مدن كتير سنّت قوانين بتطلب تدقيق في الأنظمة دي قبل الاستخدام. عمليًا، التدقيق صعب. الموديل اللي اتدرب على بيانات تاريخية بيورث أنماط تاريخية، ومنها أنماط الإقصاء، وشيل متغير واحد نادرًا ما بيشيل النمط. المدققين كمان بيواجهوا مشكلة سرية: الشركة بتملك الموديل، والجمهور ليه مصلحة في القرار. حل وسط هو نشر النتائج حسب المجموعة بدل الموديل نفسه. مراجعة لإحداشر تدقيق لقيت إن الطريقة دي كشفت الأخطاء الواضحة لكن فاتتها الأخطاء الأدق، خصوصًا لما تكون المجموعات صغيرة.',
+  questions:[
+   {q:'الشخص بيتبلغ بالسبب مش النتيجة.', type:'tfng', a:'False'},
+   {q:'شيل متغير واحد بيشيل النمط عادة.', type:'tfng', a:'False'},
+   {q:'نشر النتائج حسب المجموعة كشف كل الأخطاء.', type:'tfng', a:'False'},
+   {q:'عدد المدن اللي سنّت قوانين', type:'gap', a:'several'},
+   {q:'عدد التدقيقات في المراجعة', type:'gap', a:'11'},
+   {q:'نقطة الضعف الأساسية', type:'mcq', opts:['المجموعات الصغيرة','الشركات الكبيرة','القوانين'], a:0}
+  ]},
+{ id:'b7r6', lvl:'b7', title:'Carbon border taxes explained', typeAr:'مطابقة عناوين + ملء فراغات', ph:false,
+  passage_en:'A carbon border tax is designed to stop production moving to countries with weaker climate rules. Importers pay a charge equal to the carbon price the goods would have faced at home. Economists generally agree that the tax reduces this movement of emissions, which is known as leakage. They disagree about the side effects. Exporters in poorer countries argue that the charge falls on them even though they contributed little to historical emissions. Administrative costs are also significant: proving how a product was made requires data that many suppliers do not keep. A pilot scheme covering steel and cement showed that compliance took firms around six months to set up, which small producers found harder than large ones.',
+  passage_ar:'ضريبة الكربون على الحدود معمولة عشان تمنع الإنتاج إنه ينتقل لبلاد قواعدها البيئية أضعف. المستوردين بيدفعوا رسم يساوي سعر الكربون اللي كانت البضاعة هتدفعه في بلدها. الاقتصاديين متفقين غالبًا إن الضريبة بتقلل انتقال الانبعاثات، والمعروف بـ«التسرب». بيختلفوا على الآثار الجانبية. المصدرين في البلاد الأفقر بيقولوا إن الرسم بيقع عليهم رغم إنهم ساهموا قليل في الانبعاثات التاريخية. تكاليف التنفيذ كمان كبيرة: إثبات إزاي المنتج اتعمل محتاج بيانات كتير من الموردين مش بيحتفظوا بيها. تجربة على الحديد والأسمنت وضّحت إن الالتزام خد من الشركات حوالي ست شهور عشان يتظبط، وصغار المنتجين لقوا ده أصعب من الكبار.',
+  questions:[
+   {q:'الضريبة بتقلل انتقال الانبعاثات.', type:'tfng', a:'True'},
+   {q:'المصدرين في البلاد الأفقر بيستفيدوا منها.', type:'tfng', a:'False'},
+   {q:'صغار المنتجين لقوا الالتزام أسهل.', type:'tfng', a:'False'},
+   {q:'اسم انتقال الانبعاثات', type:'gap', a:'leakage'},
+   {q:'القطاعان في التجربة', type:'gap', a:'steel and cement'},
+   {q:'مدة الإعداد', type:'gap', a:'six months'}
+  ]},
+{ id:'b7r7', lvl:'b7', title:'Learning after school', typeAr:'TFNG + اختيار من متعدد', ph:false,
+  passage_en:'Employers say they cannot find people with the right skills, yet they spend less on training than they did twenty years ago. One explanation is that trained workers leave, so the firm that pays does not always gain. Economists call this the poaching problem, and it explains why training is often too general to be useful. Where training does work, three conditions appear: it is tied to a specific task, it is supervised, and it is recognised outside the firm. Recognition matters because it changes who is willing to pay. A levy on employers, collected and redistributed by a public body, has raised training volumes in several countries, but evaluations find the effect on wages is small.',
+  passage_ar:'أصحاب العمل بيقولوا إنهم مش لاقيين ناس بالمهارات المطلوبة، ومع كده بيصرفوا على التدريب أقل من عشرين سنة فاتت. تفسير واحد إن الموظفين المتدربين بيمشوا، فالشركة اللي دفعت مش دايمًا بتكسب. الاقتصاديين بيسمّوا ده مشكلة «الاصطياد»، وده بيفسر ليه التدريب بيفضل عام جدًا عشان يبقى مفيد. لما التدريب بينفع، بتظهر تلات شروط: مرتبط بمهمة محددة، وفيه إشراف، ومعترف بيه بره الشركة. الاعتراف مهم لأنه بيغير مين مستعد يدفع. رسم على أصحاب العمل، بيتحصل ويتوزع من جهة عامة، رفع حجم التدريب في بلاد كتير، لكن التقييمات بتلاقي تأثيره على الأجور صغير.',
+  questions:[
+   {q:'الشركات بتصرف على التدريب أكتر من الأول.', type:'tfng', a:'False'},
+   {q:'الاعتراف الخارجي بيغير مين مستعد يدفع.', type:'tfng', a:'True'},
+   {q:'الرسم على أصحاب العمل رفع الأجور بشكل كبير.', type:'tfng', a:'False'},
+   {q:'اسم المشكلة الاقتصادية', type:'gap', a:'poaching'},
+   {q:'عدد شروط نجاح التدريب', type:'gap', a:'3'},
+   {q:'تأثير الرسم على الأجور', type:'mcq', opts:['صغير','كبير','مفيش'], a:0}
+  ]},
+{ id:'b7r8', lvl:'b7', title:'The housing ladder that stopped', typeAr:'ملء فراغات + اختيار من متعدد', ph:false,
+  passage_en:'In 1990, a household on an average income could buy an average home with three years of earnings. Today the figure is closer to nine in many cities. Three factors explain most of the change: house prices rose faster than wages, the number of new homes built each year fell, and lending rules became stricter after 2008. The result is a shift in who owns property. In one survey, the share of thirty year olds who owned their home fell from fifty five to thirty percent in twenty years. Economists disagree about which remedy works. Building more homes helps in growing cities, but takes a decade. Rent controls protect existing tenants and reduce new building. Subsidies for first buyers raise prices if supply does not move.',
+  passage_ar:'سنة ١٩٩٠، أسرة بدخل متوسط كانت تقدر تشتري بيت متوسط بتلات سنين من دخلها. النهاردة الرقم أقرب لتسع سنين في مدن كتير. تلات عوامل بتفسر أغلب التغيير: أسعار البيوت زادت أسرع من الأجور، وعدد البيوت الجديدة اللي بتتبني كل سنة قل، وقواعد الإقراض بقت أصعب بعد ٢٠٠٨. النتيجة تحول في مين بيملك العقار. في استبيان، نسبة اللي عندهم تلاتين سنة وملكوا بيوتهم قلت من خمسة وخمسين لـتلاتين في المية في عشرين سنة. الاقتصاديين بيختلفوا على الحل. بناء بيوت أكتر بيساعد في المدن اللي بتكبر، لكن بياخد عشر سنين. التحكم في الإيجار بيحمي المستأجرين الحاليين وبيقلل البناء الجديد. دعم المشترين الأوائل بيرفع الأسعار لو العرض مابتحركش.',
+  questions:[
+   {q:'عدد سنوات الدخل لشراء بيت سنة ١٩٩٠', type:'gap', a:'3'},
+   {q:'الرقم الحالي في مدن كتير', type:'gap', a:'9'},
+   {q:'نسبة ملاك البيوت من سن التلاتين حاليًا', type:'gap', a:'30'},
+   {q:'قواعد الإقراض بقت أصعب بعد', type:'gap', a:'2008'},
+   {q:'التحكم في الإيجار بيقلل', type:'mcq', opts:['البناء الجديد','عدد المستأجرين','الأسعار'], a:0},
+   {q:'بناء بيوت أكتر بياخد', type:'mcq', opts:['عشر سنين','سنة','شهر'], a:0}
+  ]},
+{ id:'b7r9', lvl:'b7', title:'Reading a trial', typeAr:'TFNG + اختيار من متعدد', ph:false,
+  passage_en:'A news report said a new drug cut the risk of illness by half. The trial behind it had two thousand participants, half of whom received a placebo. In the treated group, two percent became ill; in the placebo group, four percent did. The relative reduction is indeed fifty percent, but the absolute reduction is two percentage points. Both figures are correct, and they lead readers to very different conclusions. Good reporting gives the absolute figure first and explains who was excluded from the trial: in this case, people over seventy and pregnant women. The drug may still be valuable, but the decision to prescribe it depends on costs and side effects that the report did not mention.',
+  passage_ar:'تقرير إخباري قال إن دواء جديد قلل خطر المرض للنص. التجربة اللي وراه كان فيها ألفين مشارك، نصهم خد دواء وهمي. في المجموعة المعالجة، اتنين في المية مرضوا؛ وفي مجموعة الدواء الوهمي، أربعة في المية. الانخفاض النسبي فعلاً خمسين في المية، لكن الانخفاض المطلق نقطتين مئويتين. الرقمين صح، وبيوصلوا القارئ لاستنتاجات مختلفة جدًا. التغطية الكويسة بتدي الرقم المطلق الأول وبتوضح مين اتستبعد من التجربة: في الحالة دي الناس فوق السبعين والحوامل. الدواء ممكن يكون مفيد، لكن قرار وصفه بيعتمد على تكاليف وآثار جانبية التقرير مذكرهمش.',
+  questions:[
+   {q:'الانخفاض المطلق كان خمسين في المية.', type:'tfng', a:'False'},
+   {q:'الحوامل اتستبعدوا من التجربة.', type:'tfng', a:'True'},
+   {q:'التقرير ذكر التكاليف والآثار الجانبية.', type:'tfng', a:'False'},
+   {q:'عدد المشاركين', type:'gap', a:'2000'},
+   {q:'الانخفاض المطلق', type:'gap', a:'2 percentage points'},
+   {q:'التغطية الكويسة بتبدأ بـ', type:'mcq', opts:['الرقم المطلق','الرقم النسبي','اسم الشركة'], a:0}
+  ]},
+{ id:'b7r10', lvl:'b7', title:'Who should pay for the museum', typeAr:'مطابقة عناوين + TFNG', ph:false,
+  passage_en:'Free entry to national museums rose sharply after 2001 and then flattened. Visitor numbers increased by about a third, but the increase came mostly from people who already visited museums elsewhere. Surveys found little change in the share of visitors from the lowest income groups. Meanwhile, the money that used to come from tickets was replaced by public funding, which has since fallen in real terms. Museums responded by charging for temporary exhibitions, which are now the fastest growing part of their income. Critics say this creates two museums: a free permanent collection that changes slowly, and a paid programme that attracts attention and sponsors.',
+  passage_ar:'الدخول المجاني للمتاحف القومية زاد بشكل حاد بعد ٢٠٠١ وبعدين استقر. عدد الزوار زاد بحوالي التلت، لكن الزيادة جت أساسًا من ناس كانوا بيروحوا متاحف تانية. الاستبيانات لقيت تغيير قليل في نسبة الزوار من أقل فئات الدخل. في نفس الوقت، الفلوس اللي كانت بتيجي من التذاكر اتحولت لتمويل عام، واللي قل بقيمته الحقيقية من بعدها. المتاحف ردّت بإنها تاخد فلوس على المعارض المؤقتة، واللي بقت أسرع جزء في إيرادها بينمو. النقاد بيقولوا إن ده بيعمل متحفين: مجموعة دائمة مجانية بتتغير ببطء، وبرنامج مدفوع بيجذب الاهتمام والرعاة.',
+  questions:[
+   {q:'الزيادة في الزوار جت من فئات جديدة.', type:'tfng', a:'False'},
+   {q:'التمويل العام قل بقيمته الحقيقية.', type:'tfng', a:'True'},
+   {q:'المعارض المؤقتة بقت أسرع جزء نموًا في الإيراد.', type:'tfng', a:'True'},
+   {q:'الزيادة في عدد الزوار', type:'gap', a:'a third'},
+   {q:'الدخول المجاني بدأ سنة', type:'gap', a:'2001'},
+   {q:'انتقاد النقاد', type:'mcq', opts:['بقى فيه متحفين منفصلين','المعارض غالية','الزوار قلوا'], a:0}
+  ]},
+{ id:'b7r11', lvl:'b7', title:'Measuring what a city breathes', typeAr:'TFNG + ملء فراغات', ph:false,
+  passage_en:'Air quality is usually reported as an average, which hides the hours that matter. A network of cheap sensors in one city showed that pollution peaked twice a day: at seven in the morning near schools, and at six in the evening near main roads. The averages for the two districts looked similar, but the peaks differed by a factor of three. Officials had planned one monitoring station per district. The sensor data suggested that stations near schools would be more useful than stations in parks, where readings are low and unrepresentative. The researchers caution that cheap sensors drift over time and need regular calibration against a reference instrument.',
+  passage_ar:'جودة الهوا عادة بتُبلغ كمتوسط، وده بيخفي الساعات اللي بتفرق. شبكة حساسات رخيصة في مدينة واحدة وضّحت إن التلوث بيوصل قمته مرتين في اليوم: السابعة صباحًا قريب من المدارس، والستة مساءً قريب من الطرق الرئيسية. المتوسطات في الحيين كانت متشابهة، لكن القمم اختلفت بتلات أضعاف. المسؤولين كانوا مخططين لمحطة رصد واحدة لكل حي. بيانات الحساسات اقترحت إن المحطات قريب من المدارس أنفع من اللي في الجنائن، اللي قراءاتها منخفضة ومش ممثلة. الباحثين بيحذروا إن الحساسات الرخيصة بتنحرف مع الوقت ومحتاجة معايرة منتظمة بمقياس مرجعي.',
+  questions:[
+   {q:'المتوسطات بتوضح الساعات المهمة.', type:'tfng', a:'False'},
+   {q:'قمم التلوث اختلفت بتلات أضعاف بين الحيين.', type:'tfng', a:'True'},
+   {q:'الحساسات الرخيصة مش محتاجة معايرة.', type:'tfng', a:'False'},
+   {q:'وقت القمة الصباحية', type:'gap', a:'7 am'},
+   {q:'وقت القمة المسائية', type:'gap', a:'6 pm'},
+   {q:'المحطات الأنفع قريب من', type:'gap', a:'schools'}
+  ]},
+{ id:'b7r12', lvl:'b7', title:'The price of a free concert', typeAr:'ملء فراغات + اختيار من متعدد', ph:false,
+  passage_en:'A city offered free classical concerts in parks for three summers. Attendance was high, and surveys showed that a third of the audience had never been to a concert hall. The organisers hoped this would lead to paid attendance. It did not: ticket sales at the hall rose by less than two percent. Interviews suggested why. The park concert was a social event, with picnics and children, while the hall required silence, formal clothes and a two hour commitment. The barrier was not price but format. A follow-up scheme offered short lunchtime concerts with free entry and no dress code; a quarter of those attenders later bought tickets. The lesson is that access is about the shape of the event, not only the cost.',
+  passage_ar:'مدينة قدمت حفلات كلاسيكية مجانية في الجنائن لتلات صيف. الحضور كان عالي، والاستبيانات وضّحت إن تلت الجمهور عمرهم ما راحوا قاعة حفلات. المنظمين كانوا بيأملوا إن ده يوصل لدفع تذاكر. ماحصلش: مبيعات التذاكر في القاعة زادت أقل من اتنين في المية. المقابلات اقترحت السبب. حفلة الجنين كانت حدث اجتماعي، فيه أكل وأطفال، بينما القاعة بتطلب سكوت ولبس رسمي والتزام ساعتين. الحاجز مش السعر لكن الشكل. مشروع تالي قدم حفلات قصيرة وقت الغدا بدخول مجاني ومن غير قواعد لبس؛ ربع الحاضرين اشتروا تذاكر بعدها. الدرس إن الوصول بيتعلق بشكل الحدث مش بس تكلفته.',
+  questions:[
+   {q:'نسبة الجمهور اللي عمره ما راح قاعة', type:'gap', a:'a third'},
+   {q:'زيادة مبيعات القاعة', type:'gap', a:'2 percent'},
+   {q:'الحاجز الأساسي', type:'mcq', opts:['شكل الحدث','السعر','المواصلات'], a:0},
+   {q:'مدة حفل القاعة', type:'gap', a:'two hours'},
+   {q:'نسبة اللي اشتروا تذاكر بعد حفلات الغدا', type:'gap', a:'a quarter'},
+   {q:'عدد الصيف اللي اتعملت فيه الحفلات', type:'gap', a:'3'}
+  ]}
+];
+
+</script>
+<script>
+/* ===== مستوى ٧+ — كتابة ومحادثة ===== */
+window.L4_WRITING = [
+{ id:'b7w1', lvl:'b7', task:2, title:'رأي: العمل عن بعد', ph:false,
+  prompt_en:'Some people believe that working from home reduces productivity and damages teamwork. To what extent do you agree or disagree?',
+  prompt_ar:'بعض الناس شايفين إن الشغل من البيت بيقلل الإنتاجية وبيضر العمل الجماعي. توافق ولا تختلف، ولأي درجة؟',
+  minWords:250,
+  guide:['مقدمة فيها موقفك بوضوح من غير سرد','فقرة أولى: حجة الطرف التاني وردك عليها','فقرة تانية: دليل على موقفك (أرقام أو مثال محدد)','خاتمة تعيد موقفك بلا تكرار'],
+  criteria:['الرد على المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b7w2', lvl:'b7', task:2, title:'مشكلة وحل: الاحتراق الوظيفي', ph:false,
+  prompt_en:'Burnout among employees is increasing in many countries. What are the main causes of this problem and what measures could be taken to address it?',
+  prompt_ar:'الاحتراق الوظيفي بين الموظفين بيزيد في بلاد كتير. إيه أهم أسباب المشكلة، وإيه الإجراءات اللي ممكن تتاخد لمعالجتها؟',
+  minWords:250,
+  guide:['مقدمة تحدد المشكلة ونطاقها','سببان واضحان لكل واحد شرح قصير','حلان مرتبطان بالسببين','خاتمة بحكم واقعي مش وعود'],
+  criteria:['الرد على المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b7w3', lvl:'b7', task:2, title:'مناقشة رأيين: الإعلام', ph:false,
+  prompt_en:'Some people think that the media should be free of any government control. Others believe that some regulation is necessary to protect the public. Discuss both views and give your own opinion.',
+  prompt_ar:'بعض الناس شايفين إن الإعلام لازم يكون حر من أي سيطرة حكومية. غيرهم شايفين إن شوية تنظيم ضروري لحماية الجمهور. ناقش الرأيين وادّي رأيك.',
+  minWords:250,
+  guide:['مقدمة بلا رأي مبكر','فقرة للرأي الأول بأقوى حجته','فقرة للرأي التاني بأقوى حجته','فقرة رأيك مع سبب واضح'],
+  criteria:['الرد على المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b7w4', lvl:'b7', task:2, title:'رأي: اندماج المهاجرين', ph:false,
+  prompt_en:'Some people argue that migrants should adopt the customs of their new country completely. Others say they should keep their own traditions. What is your opinion?',
+  prompt_ar:'بعض الناس بيقولوا إن المهاجرين لازم يتبنّوا عادات البلد الجديد بالكامل. غيرهم بيقولوا لازم يحافظوا على تقاليدهم. رأيك إيه؟',
+  minWords:250,
+  guide:['مقدمة تحدد موقفك','حجة أولى: التماسك الاجتماعي','حجة تانية: قيمة التنوع بشرط','مثال محدد من بلد أو مدينة','خاتمة بموقف متوازن'],
+  criteria:['الرد على المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b7w5', lvl:'b7', task:1, title:'رسم أعمدة: استخدام أدوات الذكاء الاصطناعي', ph:false,
+  prompt_en:'The bar chart below shows the percentage of companies using artificial intelligence tools in four sectors in 2018 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  prompt_ar:'الرسم بالأعمدة تحت بيوضح نسبة الشركات اللي بتستخدم أدوات ذكاء اصطناعي في أربع قطاعات سنة ٢٠١٨ و٢٠٢٤. لخص المعلومات باختيار وذكر أهم الملامح، واعمل مقارنات.',
+  data:{head:['Sector','2018 (%)','2024 (%)'], rows:[['Finance','32','78'],['Retail','18','61'],['Manufacturing','24','55'],['Construction','9','29']]},
+  minWords:150,
+  guide:['مقدمة بإعادة صياغة','جملة عامة: زيادة في كل القطاعات','تفاصيل أعلى وأقل رقم','مقارنة القطاع اللي زاد أقل'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b7w6', lvl:'b7', task:1, title:'دائري: مزيج الكهرباء', ph:false,
+  prompt_en:'The pie charts below show the sources of electricity in one country in 2005 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  prompt_ar:'الرسوم الدائرية تحت بتوضح مصادر الكهربا في بلد واحد سنة ٢٠٠٥ و٢٠٢٤. لخص المعلومات باختيار وذكر أهم الملامح، واعمل مقارنات.',
+  data:{head:['Source','2005 (%)','2024 (%)'], rows:[['Coal','46','19'],['Gas','28','31'],['Nuclear','14','16'],['Renewables','12','34']]},
+  minWords:150,
+  guide:['مقدمة','جملة عامة: الفحم قل والمتجددة زادت','تفاصيل النسب المتغيرة','مقارنة الحجم النهائي'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b7w7', lvl:'b7', task:2, title:'مناقشة رأيين: التعلّم مدى الحياة', ph:false,
+  prompt_en:'Some people believe that adults should continue studying throughout their lives. Others think that education should end when formal schooling finishes. Discuss both views and give your own opinion.',
+  prompt_ar:'بعض الناس شايفين إن الكبار لازم يفضلوا يتعلموا طول حياتهم. غيرهم شايفين إن التعليم لازم يخلص لما الدراسة الرسمية تخلص. ناقش الرأيين وادّي رأيك.',
+  minWords:250,
+  guide:['مقدمة','فقرة رأي التعليم المستمر','فقرة رأي التوقف بعد الدراسة','رأيك مع مثال واقعي'],
+  criteria:['الرد على المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b7w8', lvl:'b7', task:1, title:'أعمدة: الإسكان الميسور', ph:false,
+  prompt_en:'The bar chart below shows the average rent for a two-bedroom flat in four districts of one city in 2015 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  prompt_ar:'الرسم بالأعمدة تحت بيوضح متوسط إيجار شقة غرفتين في أربع مناطق في مدينة واحدة سنة ٢٠١٥ و٢٠٢٤. لخص المعلومات باختيار وذكر أهم الملامح، واعمل مقارنات.',
+  data:{head:['District','2015 (£)','2024 (£)'], rows:[['Centre','950','1650'],['Riverside','780','1240'],['North','620','980'],['East','540','760']]},
+  minWords:150,
+  guide:['مقدمة','جملة عامة: الزيادة في كل المناطق','تفاصيل أعلى زيادة','مقارنة الفجوة بين المناطق'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b7w9', lvl:'b7', task:2, title:'رأي: تمويل الصحة العامة', ph:false,
+  prompt_en:'Some people think that governments should spend more on preventive healthcare than on treating illness. To what extent do you agree or disagree?',
+  prompt_ar:'بعض الناس شايفين إن الحكومات لازم تصرف على الرعاية الوقائية أكتر من علاج المرض. توافق ولا تختلف، ولأي درجة؟',
+  minWords:250,
+  guide:['مقدمة بموقف واضح','حجة أولى: التكلفة على المدى الطويل','حجة تانية: حدود الوقاية','مثال من نظام صحي تعرفه','خاتمة'],
+  criteria:['الرد على المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b7w10', lvl:'b7', task:1, title:'خط: حضور الفعاليات الثقافية', ph:false,
+  prompt_en:'The line graph below shows attendance at three types of cultural events in one city between 2010 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  prompt_ar:'الرسم الخطي تحت بيوضح الحضور في تلات أنواع من الفعاليات الثقافية في مدينة واحدة بين ٢٠١٠ و٢٠٢٤. لخص المعلومات باختيار وذكر أهم الملامح، واعمل مقارنات.',
+  data:{head:['Year','Museums (thousands)','Theatres (thousands)','Concerts (thousands)'], rows:[['2010','420','260','180'],['2014','470','240','230'],['2018','510','215','310'],['2021','230','120','90'],['2024','480','205','380']]},
+  minWords:150,
+  guide:['مقدمة','جملة عامة: هبوط ٢٠٢١ ثم تعافي','تفاصيل أكبر انخفاض وأسرع تعافي','مقارنة المسارح بالباقي'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b7w11', lvl:'b7', task:1, title:'عملية: إعادة تدوير مية المدينة', ph:false,
+  prompt_en:'The diagram below shows the stages in recycling water in a city. Summarise the information by selecting and reporting the main features.',
+  prompt_ar:'الرسم تحت بيوضح مراحل إعادة تدوير المية في مدينة. لخص المعلومات باختيار وذكر أهم الملامح.',
+  data:{head:['Stage','What happens','Output'], rows:[['1','Used water collected from homes','Wastewater'],['2','Large objects removed by screens','Screened water'],['3','Bacteria break down waste','Treated water'],['4','Passed through membrane filters','Clear water'],['5','Disinfected with ultraviolet light','Safe water'],['6','Returned to the river or reused','Recycled water']]},
+  minWords:150,
+  guide:['مقدمة','جملة عامة عن عدد المراحل والاتجاه','وصف المراحل الأولى','وصف المراحل الأخيرة والناتج'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b7w12', lvl:'b7', task:1, title:'جدول: المهارات المطلوبة حسب السن', ph:false,
+  prompt_en:'The table below shows the percentage of workers who reported using three skills daily, by age group, in one country in 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  prompt_ar:'الجدول تحت بيوضح نسبة الموظفين اللي قالوا إنهم بيستخدموا تلات مهارات يوميًا، حسب الفئة العمرية، في بلد واحد سنة ٢٠٢٤. لخص المعلومات باختيار وذكر أهم الملامح، واعمل مقارنات.',
+  data:{head:['Age group','Digital tools (%)','Writing (%)','Manual work (%)'], rows:[['18–29','94','41','22'],['30–44','88','56','29'],['45–59','71','63','38'],['60+','48','52','44']]},
+  minWords:150,
+  guide:['مقدمة','جملة عامة: الأدوات الرقمية بتقل مع السن والعمل اليدوي بيزيد','تفاصيل أعلى وأقل رقم','مقارنة الكتابة الثابتة نسبيًا'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] }
+];
+
+window.L4_SPEAKING = [
+{ id:'b7s1', lvl:'b7', part:1, title:'Part 1 — العمل والدراسة', ph:false,
+  questions:[{en:'Do you work, study, or both?', ar:'بتشتغل ولا بتدرس ولا الاتنين؟'},{en:'What part of it do you enjoy most?', ar:'أكتر جزء بتحبه فيه إيه؟'},{en:'Has the way you work changed recently?', ar:'طريقة شغلك اتغيرت قريب؟'},{en:'Would you like to do the same thing in ten years?', ar:'تحب تعمل نفس الحاجة بعد عشر سنين؟'}] },
+{ id:'b7s2', lvl:'b7', part:1, title:'Part 1 — الأخبار', ph:false,
+  questions:[{en:'How do you usually get the news?', ar:'بتجيب الأخبار منين عادة؟'},{en:'How often do you check it?', ar:'بتتابعها قد إيه؟'},{en:'Do you trust what you read?', ar:'بتثق في اللي بتقراه؟'},{en:'Did your family discuss the news when you were young?', ar:'عيلتك كانت بتتكلم في الأخبار وأنت صغير؟'}] },
+{ id:'b7s3', lvl:'b7', part:1, title:'Part 1 — البيت والحي', ph:false,
+  questions:[{en:'Do you live in a house or a flat?', ar:'بتسكن في بيت ولا شقة؟'},{en:'What would you change about it?', ar:'هتغير فيه إيه؟'},{en:'Is your area getting more expensive?', ar:'منطقتك بقت أغلى؟'},{en:'Do you know your neighbours well?', ar:'تعرف جيرانك كويس؟'}] },
+{ id:'b7s4', lvl:'b7', part:1, title:'Part 1 — الصحة والرياضة', ph:false,
+  questions:[{en:'What do you do to stay healthy?', ar:'بتعمل إيه عشان تفضل صحيح؟'},{en:'Do you sleep enough?', ar:'بتنام كفاية؟'},{en:'Has your routine changed in the last few years?', ar:'روتينك اتغير في كام سنة الأخيرة؟'},{en:'Is exercise easy where you live?', ar:'الرياضة سهلة في المكان اللي بتسكن فيه؟'}] },
+{ id:'b7s5', lvl:'b7', part:2, title:'Part 2 — قرار صعب', ph:false,
+  cue:{en:'Describe a difficult decision you made recently. You should say: what the decision was, what the options were, who you spoke to about it, and explain why it was difficult.', ar:'اوصف قرار صعب خدته قريب. قول: القرار كان إيه، الخيارات كانت إيه، كلمت مين فيه، واشرح ليه كان صعب.'},
+  questions:[{en:'Do people need advice before big decisions?', ar:'الناس محتاجة نصيحة قبل القرارات الكبيرة؟'}] },
+{ id:'b7s6', lvl:'b7', part:2, title:'Part 2 — مكان بيتعلم فيه الناس', ph:false,
+  cue:{en:'Describe a place where people go to learn something new. You should say: where it is, what people learn there, who teaches them, and explain why it is useful.', ar:'اوصف مكان الناس بتروحه عشان تتعلم حاجة جديدة. قول: هو فين، الناس بتتعلم فيه إيه، مين بيدرّس، واشرح ليه مفيد.'},
+  questions:[{en:'Can online learning replace such places?', ar:'التعلم أونلاين يقدر يستغنى عن الأماكن دي؟'}] },
+{ id:'b7s7', lvl:'b7', part:2, title:'Part 2 — عادة بتحاول تغيرها', ph:false,
+  cue:{en:'Describe a habit you are trying to change. You should say: what the habit is, how long you have had it, what you have tried, and explain how it is going.', ar:'اوصف عادة بتحاول تغيرها. قول: العادة إيه، عندك من إمتى، جربت إيه، واشرح الأمور ماشية إزاي.'},
+  questions:[{en:'Why are habits hard to break?', ar:'ليه العادات صعب تتغير؟'}] },
+{ id:'b7s8', lvl:'b7', part:2, title:'Part 2 — حدث ثقافي حضرته', ph:false,
+  cue:{en:'Describe a cultural event you attended. You should say: what the event was, when and where it took place, who you went with, and explain what you thought of it.', ar:'اوصف حدث ثقافي حضرته. قول: الحدث كان إيه، امتى وفين، رحت مع مين، واشرح رأيك فيه.'},
+  questions:[{en:'Should such events be free?', ar:'الأحداث دي لازم تكون مجانية؟'}] },
+{ id:'b7s9', lvl:'b7', part:3, title:'Part 3 — الشغل والمجتمع', ph:false,
+  questions:[{en:'Why do some countries work longer hours than others?', ar:'ليه بلاد بتشتغل ساعات أطول من غيرها؟'},{en:'Should there be a legal limit on working hours?', ar:'لازم يكون فيه حد قانوني لساعات العمل؟'},{en:'Is job security more important than a high salary?', ar:'الأمان الوظيفي أهم من الراتب العالي؟'},{en:'How might automation change the meaning of work?', ar:'الأتمتة ممكن تغير معنى الشغل إزاي؟'}] },
+{ id:'b7s10', lvl:'b7', part:3, title:'Part 3 — الإعلام والثقة', ph:false,
+  questions:[{en:'Why is trust in the media falling?', ar:'ليه الثقة في الإعلام بتقل؟'},{en:'Should governments regulate social platforms?', ar:'لازم الحكومات تنظم منصات التواصل؟'},{en:'Can readers detect bias themselves?', ar:'القراء يقدروا يلاحظوا التحيّز لوحدهم؟'},{en:'What would improve the quality of public debate?', ar:'إيه اللي يحسّن جودة النقاش العام؟'}] },
+{ id:'b7s11', lvl:'b7', part:3, title:'Part 3 — المدن والإسكان', ph:false,
+  questions:[{en:'Why are young people unable to buy homes?', ar:'ليه الشباب مش قادرين يشتروا بيوت؟'},{en:'Is renting for life a reasonable option?', ar:'الإيجار طول العمر خيار معقول؟'},{en:'Should cities limit foreign investment in housing?', ar:'المدن لازم تحدّد استثمار الأجانب في العقار؟'},{en:'What makes a neighbourhood good for families?', ar:'إيه اللي يخلي الحي كويس للعائلات؟'}] },
+{ id:'b7s12', lvl:'b7', part:3, title:'Part 3 — العلم والقرار العام', ph:false,
+  questions:[{en:'Should the public fund research that has no obvious use?', ar:'الجمهور لازم يمول بحث مفيش له استخدام واضح؟'},{en:'How should governments use uncertain evidence?', ar:'الحكومات تستخدم الأدلة غير المؤكدة إزاي؟'},{en:'Why do people distrust expert advice?', ar:'ليه الناس مش واثقة في نصيحة الخبراء؟'},{en:'Is it possible to separate science from politics?', ar:'ممكن نفصل العلم عن السياسة؟'}] }
+];
+
+</script>
+<script>
 /* ===== المحاكاة الكاملة — أربع مهارات بشكل آيلتس ===== */
 window.MOCKS = [
 { id:'mk-listening', skill:'listening', title:'محاكاة كاملة — استماع', minutes:30,
@@ -2757,15 +3430,17 @@ window.MOCKS = [
 
 (function(){
   var D = window.DATA;
-  D.units = (window.L3_UNITS||[]).concat(window.L2_UNITS_A||[]).concat(window.L2_UNITS_B||[]).concat(window.L1_UNITS||[]).concat(D.units.filter(function(u){ return u.lvl!=='fnd' && u.lvl!=='b5' && u.lvl!=='b6'; }));
+  D.units = (window.L4_UNITS_A||[]).concat(window.L4_UNITS_B||[]).concat(window.L3_UNITS||[]).concat(window.L2_UNITS_A||[]).concat(window.L2_UNITS_B||[]).concat(window.L1_UNITS||[]).concat(D.units.filter(function(u){ return u.lvl!=='fnd' && u.lvl!=='b5' && u.lvl!=='b6' && u.lvl!=='b7'; }));
+  if(window.L4_META_A){ D.units.forEach(function(u){ if(window.L4_META_A[u.id]){ var m=window.L4_META_A[u.id]; u.skill=m.skill; u.task=m.task; u.taskAr=m.taskAr; u.canDo=m.canDo; u.ph=false; } }); }
+  if(window.L4_META_B){ D.units.forEach(function(u){ if(window.L4_META_B[u.id]){ var m=window.L4_META_B[u.id]; u.skill=m.skill; u.task=m.task; u.taskAr=m.taskAr; u.canDo=m.canDo; u.ph=false; } }); }
   if(window.L3_META){ D.units.forEach(function(u){ if(window.L3_META[u.id]){ var m=window.L3_META[u.id]; u.skill=m.skill; u.task=m.task; u.taskAr=m.taskAr; u.canDo=m.canDo; u.ph=false; } }); }
   if(window.L2_META_B){ D.units.forEach(function(u){ if(window.L2_META_B[u.id]){ var m=window.L2_META_B[u.id]; u.skill=m.skill; u.task=m.task; u.taskAr=m.taskAr; u.canDo=m.canDo; u.ph=false; } }); }
   if(window.L2_META){ D.units.forEach(function(u){ if(window.L2_META[u.id]){ var m=window.L2_META[u.id]; u.skill=m.skill; u.task=m.task; u.taskAr=m.taskAr; u.canDo=m.canDo; u.ph=false; } }); }
   if(window.L1_META){ D.units.forEach(function(u){ if(window.L1_META[u.id]){ var m=window.L1_META[u.id]; u.skill=m.skill; u.task=m.task; u.taskAr=m.taskAr; u.canDo=m.canDo; u.ph=false; } }); }
-  D.listening = (window.L3_LISTENING||[]).concat(window.L2_LISTENING||[]).concat(window.L1_LISTENING||[]).concat(D.listening.filter(function(x){ return x.lvl!=='fnd' && x.lvl!=='b5' && x.lvl!=='b6'; }));
-  D.reading = (window.L3_READING||[]).concat(window.L2_READING||[]).concat(window.L1_READING||[]).concat(D.reading.filter(function(x){ return x.lvl!=='fnd' && x.lvl!=='b5' && x.lvl!=='b6'; }));
-  D.writing = (window.L3_WRITING||[]).concat(window.L2_WRITING||[]).concat(window.L1_WRITING||[]).concat(D.writing.filter(function(x){ return x.lvl!=='fnd' && x.lvl!=='b5' && x.lvl!=='b6'; }));
-  D.speaking = (window.L3_SPEAKING||[]).concat(window.L2_SPEAKING||[]).concat(window.L1_SPEAKING||[]).concat(D.speaking.filter(function(x){ return x.lvl!=='fnd' && x.lvl!=='b5' && x.lvl!=='b6'; }));
+  D.listening = (window.L4_LISTENING||[]).concat(window.L3_LISTENING||[]).concat(window.L2_LISTENING||[]).concat(window.L1_LISTENING||[]).concat(D.listening.filter(function(x){ return x.lvl!=='fnd' && x.lvl!=='b5' && x.lvl!=='b6' && x.lvl!=='b7'; }));
+  D.reading = (window.L4_READING||[]).concat(window.L3_READING||[]).concat(window.L2_READING||[]).concat(window.L1_READING||[]).concat(D.reading.filter(function(x){ return x.lvl!=='fnd' && x.lvl!=='b5' && x.lvl!=='b6' && x.lvl!=='b7'; }));
+  D.writing = (window.L4_WRITING||[]).concat(window.L3_WRITING||[]).concat(window.L2_WRITING||[]).concat(window.L1_WRITING||[]).concat(D.writing.filter(function(x){ return x.lvl!=='fnd' && x.lvl!=='b5' && x.lvl!=='b6' && x.lvl!=='b7'; }));
+  D.speaking = (window.L4_SPEAKING||[]).concat(window.L3_SPEAKING||[]).concat(window.L2_SPEAKING||[]).concat(window.L1_SPEAKING||[]).concat(D.speaking.filter(function(x){ return x.lvl!=='fnd' && x.lvl!=='b5' && x.lvl!=='b6' && x.lvl!=='b7'; }));
   D.ref = window.IELTS_REF || null;
 })();
 
@@ -2810,7 +3485,14 @@ window.MOCKS = [
     min = Math.floor(lo/st)*st;
     max = min + st*4;
     if(max < hi) max = min + st*5;
-    var W=360,H=230, L=38, R=12, T=16, B=46;
+    var lnames = series.map(function(se){
+      var raw=String(se.name);
+      return (raw.length>18 ? raw.replace(/\s*\([^)]*\)/g,'') : raw).slice(0,20);
+    });
+    var lmax = lnames.reduce(function(a,n){ return Math.max(a, n.length); }, 0);
+    var perRow = (series.length<=3 && lmax<=12) ? series.length : (series.length>2 ? 2 : series.length);
+    var lrows = Math.ceil(series.length/perRow);
+    var W=360,H=230+(lrows-1)*15, L=38, R=12, T=16, B=46+(lrows-1)*15;
     var iw=W-L-R, ih=H-T-B;
     function X(i){ return L + (rows.length===1?iw/2:(i*iw/(rows.length-1))); }
     function Y(v){ return T + ih - ((v-min)/(max-min||1))*ih; }
@@ -2838,9 +3520,10 @@ window.MOCKS = [
     s += '<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="#B8AD98" stroke-width="1.2"/>';
     // legend
     series.forEach(function(se,i){
-      var lx=L+i*Math.min(110,(W-L-R)/series.length), ly=H-14;
+      var row=Math.floor(i/perRow), col=i%perRow, colW=(W-L-R)/perRow;
+      var lx=L+col*colW, ly=H-14-(lrows-1-row)*15;
       s += '<rect x="'+lx+'" y="'+(ly-8)+'" width="10" height="10" fill="'+se.color+'" rx="2"/>';
-      s += '<text x="'+(lx+14)+'" y="'+ly+'" font-size="10" fill="#5B5346">'+se.name+'</text>';
+      s += '<text x="'+(lx+14)+'" y="'+ly+'" font-size="10" fill="#5B5346">'+lnames[i]+'</text>';
     });
     return s+'</svg>';
   }
@@ -2983,6 +3666,187 @@ window.MOCKS = [
     if(t==='process') return process(data);
     return table(data);
   };
+})();
+
+</script>
+<script>
+/* ===== التقدير التقديري بالباند (مش تصحيح رسمي) ===== */
+(function(){
+  var LINKS = ['however','moreover','furthermore','therefore','consequently','nevertheless','nonetheless','although','though','whereas','while','in addition','for example','for instance','on the other hand','in contrast','by contrast','as a result','because','since','despite','in spite of','firstly','secondly','thirdly','finally','overall','in conclusion','to conclude','such as','in terms of','not only','in other words','that is why','this means','as well as','rather than','instead of','apart from','given that','in order to','so that'];
+  var SUBORD = ['which','that','who','whose','where','because','although','while','whereas','if','unless','since','after','before','when','once','as','even though','so that','whom'];
+  var HEDGE = ['may','might','could','would','appears','suggest','argue','likely','tend','seems','indicate'];
+  var POSITION = ['i believe','in my view','i would argue','i think','in my opinion','i agree','i disagree','this essay'];
+
+  function words(t){ return (String(t||'').match(/[A-Za-z][A-Za-z'’-]*/g)||[]); }
+  function lower(t){ return String(t||'').toLowerCase(); }
+  function countPhrases(t, list){
+    var s = lower(t), n = 0;
+    list.forEach(function(p){
+      var re = new RegExp('(^|[^a-z])'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)','g');
+      var m = s.match(re); if(m) n += m.length;
+    });
+    return n;
+  }
+  function round5(x){ return Math.round(x*2)/2; }
+  function clamp(x,a,b){ return Math.max(a, Math.min(b, x)); }
+
+  function analyse(text){
+    var raw = String(text||'').trim();
+    var ws = words(raw);
+    var wc = (raw.match(/\S+/g)||[]).length;
+    var low = ws.map(function(w){ return w.toLowerCase(); });
+    var uniq = {}; low.forEach(function(w){ uniq[w]=1; });
+    var ucount = Object.keys(uniq).length;
+    var ttr = wc ? ucount/wc : 0;
+    var advanced = low.filter(function(w){ return w.length>=8; });
+    var advUniq = Object.keys(advanced.reduce(function(a,w){ a[w]=1; return a; },{})).length;
+    var paras = raw.split(/\n\s*\n|\r\n\s*\r\n/).filter(function(p){ return words(p).length>8; });
+    var sents = raw.split(/[.!?]+/).filter(function(s){ return words(s).length>2; });
+    var avgLen = sents.length ? wc/sents.length : wc;
+    var links = countPhrases(raw, LINKS);
+    var complex = countPhrases(raw, SUBORD);
+    var hedges = countPhrases(raw, HEDGE);
+    var numbers = (raw.match(/\d+([.,]\d+)?/g)||[]).length;
+    var tenses = 0;
+    if(/\b(was|were|had|did|went|came|said|found|rose|fell|grew|showed)\b/i.test(raw)) tenses++;
+    if(/\b(is|are|am|do|does|has|have|shows|remains)\b/i.test(raw)) tenses++;
+    if(/\b(have|has)\s+\w+(ed|en|own|ade)\b/i.test(raw)) tenses++;
+    if(/\b(will|would|going to|is likely to)\b/i.test(raw)) tenses++;
+    if(/\b(if|unless|provided that)\b/i.test(raw)) tenses++;
+    if(/\b(was|were|is|are|been)\s+\w+(ed|en)\b/i.test(raw)) tenses++;
+    return {wc:wc, ucount:ucount, ttr:ttr, adv:advUniq, paras:paras.length, sents:sents.length,
+            avgLen:Math.round(avgLen*10)/10, links:links, complex:complex, hedges:hedges,
+            numbers:numbers, tenses:Math.min(tenses,5)};
+  }
+
+  function taskBand(m, minWords, task){
+    var ratio = minWords ? m.wc/minWords : 1;
+    var b;
+    if(m.wc < 30) b = 3.0;
+    else if(ratio >= 1.15) b = 7.5;
+    else if(ratio >= 1.0) b = 7.0;
+    else if(ratio >= 0.85) b = 6.5;
+    else if(ratio >= 0.7) b = 6.0;
+    else if(ratio >= 0.55) b = 5.5;
+    else if(ratio >= 0.4) b = 5.0;
+    else b = 4.5;
+    if(task===1 && m.numbers >= 4 && b < 8) b += 0.5;
+    if(task===2 && m.hedges >= 2 && b < 8) b += 0.5;
+    var why = 'كتبت '+m.wc+' كلمة'+(minWords?(' من '+minWords+' مطلوبة'):'')+'، وده '+
+      (ratio>=1?'يغطي المطلوب':(ratio>=0.7?'أقل من المطلوب شوية':'أقل بكتير من المطلوب'))+
+      (task===1 ? ('، وفيه '+m.numbers+' رقم أو نسبة مستخدمة في الوصف') : ('، وفيه '+m.hedges+' تعبير تحفّظ أكاديمي'));
+    return {band:clamp(round5(b),3,8), why:why};
+  }
+
+  function lexicalBand(m){
+    var b;
+    if(m.wc < 25) b = 4.0;
+    else if(m.ttr >= 0.62 && m.adv >= 14) b = 7.5;
+    else if(m.ttr >= 0.55 && m.adv >= 10) b = 7.0;
+    else if(m.ttr >= 0.5 && m.adv >= 7) b = 6.5;
+    else if(m.ttr >= 0.46 && m.adv >= 5) b = 6.0;
+    else if(m.ttr >= 0.42) b = 5.5;
+    else if(m.ttr >= 0.36) b = 5.0;
+    else b = 4.5;
+    if(m.wc < 80) b = Math.min(b, 5.5);
+    else if(m.wc < 140) b = Math.min(b, 6.5);
+    var why = 'استخدمت '+m.ucount+' كلمة مختلفة من '+m.wc+' ('+Math.round(m.ttr*100)+'% تنوع)، ومنها '+
+      m.adv+' كلمة طويلة أو متخصصة. '+(m.ttr>=0.5?'التنوع كويس.':'التنوع قليل، فيه تكرار.');
+    return {band:clamp(round5(b),3,8), why:why};
+  }
+
+  function coherenceBand(m, minWords){
+    var needParas = (minWords||250) >= 250 ? 4 : 3;
+    var b;
+    if(m.links >= 10 && m.paras >= needParas) b = 7.5;
+    else if(m.links >= 8 && m.paras >= 3) b = 7.0;
+    else if(m.links >= 6 && m.paras >= 3) b = 6.5;
+    else if(m.links >= 4 && m.paras >= 2) b = 6.0;
+    else if(m.links >= 3) b = 5.5;
+    else if(m.links >= 2) b = 5.0;
+    else b = 4.5;
+    if(m.wc < 80) b = Math.min(b, 5.0);
+    var why = 'عندك '+m.paras+' فقرة و'+m.links+' رابط منطقي. '+
+      (m.paras >= needParas ? 'التقسيم مناسب.' : 'المطلوب '+needParas+' فقرات على الأقل عشان التقسيم يبان.');
+    return {band:clamp(round5(b),3,8), why:why};
+  }
+
+  function grammarBand(m){
+    var b;
+    if(m.wc < 25) b = 4.0;
+    else if(m.avgLen >= 14 && m.avgLen <= 26 && m.complex >= 8 && m.tenses >= 4) b = 7.5;
+    else if(m.avgLen >= 12 && m.avgLen <= 26 && m.complex >= 6 && m.tenses >= 3) b = 7.0;
+    else if(m.complex >= 4 && m.tenses >= 2) b = 6.5;
+    else if(m.complex >= 3) b = 6.0;
+    else if(m.complex >= 2) b = 5.5;
+    else b = 5.0;
+    if(m.avgLen < 8 && m.wc > 40) b = Math.min(b, 5.0);
+    if(m.wc < 80) b = Math.min(b, 6.0);
+    var why = m.sents+' جملة، متوسط طول الجملة '+m.avgLen+' كلمة، و'+m.complex+' تركيب تابع (which, although, whereas…)، و'+
+      m.tenses+' نمط زمني مختلف. '+(m.avgLen<8 ? 'جمل قصيرة جدًا، تحتاج جمل أطول.' : (m.avgLen>28 ? 'جمل طويلة ممكن يتوه المعنى.' : 'الطول مناسب.'));
+    return {band:clamp(round5(b),3,8), why:why};
+  }
+
+  function fluencyBand(m){
+    var b;
+    if(m.wc < 25) b = 4.0;
+    else if(m.links >= 8 && m.complex >= 6 && m.wc >= 160) b = 7.5;
+    else if(m.links >= 6 && m.complex >= 4 && m.wc >= 120) b = 7.0;
+    else if(m.links >= 4 && m.wc >= 90) b = 6.5;
+    else if(m.links >= 3 && m.wc >= 60) b = 6.0;
+    else if(m.wc >= 45) b = 5.5;
+    else b = 5.0;
+    var why = 'كتبت '+m.wc+' كلمة في '+m.sents+' جملة، ومعاها '+m.links+' رابط و'+m.complex+' تركيب تابع. '+
+      (m.wc>=120 ? 'الطول كافي لموضوع كامل.' : 'الطول قليل لمحادثة كاملة (الأفضل ١٢٠ كلمة+ للجزء التاني).');
+    return {band:clamp(round5(b),3,8), why:why};
+  }
+
+  function estimate(text, opts){
+    opts = opts || {};
+    var kind = opts.kind || 'writing';
+    var minWords = opts.minWords || 250;
+    var task = opts.task || 2;
+    var m = analyse(text);
+    var rows = [];
+    if(kind === 'writing'){
+      rows.push({name:'إنجاز المهمة / Task Achievement', band:0, why:''});
+      var t = taskBand(m, minWords, task);
+      rows[0].band = t.band; rows[0].why = t.why;
+      var l = lexicalBand(m); rows.push({name:'الثروة اللغوية / Lexical Resource', band:l.band, why:l.why});
+      var c = coherenceBand(m, minWords); rows.push({name:'الترابط والتماسك / Coherence and Cohesion', band:c.band, why:c.why});
+      var g = grammarBand(m); rows.push({name:'مدى القواعد ودقتها / Grammatical Range', band:g.band, why:g.why});
+    } else {
+      var f = fluencyBand(m); rows.push({name:'الطلاقة والترابط / Fluency and Coherence', band:f.band, why:f.why});
+      var l2 = lexicalBand(m); rows.push({name:'الثروة اللغوية / Lexical Resource', band:l2.band, why:l2.why});
+      var g2 = grammarBand(m); rows.push({name:'مدى القواعد ودقتها / Grammatical Range', band:g2.band, why:g2.why});
+      rows.push({name:'النطق / Pronunciation', band:null, why:'النطق مش بيتقاس من نص مكتوب. لازم حد يسمعك أو تسجل نفسك وتقارن بالنموذج.'});
+    }
+    var scored = rows.filter(function(r){ return r.band != null; });
+    var avg = scored.reduce(function(a,r){ return a + r.band; }, 0) / scored.length;
+    var overall = round5(avg);
+    if(kind === 'writing'){
+      if(m.wc < 0.5*minWords) overall = Math.min(overall, 5.0);
+      else if(m.wc < 0.8*minWords) overall = Math.min(overall, 6.0);
+    }
+    return {overall:clamp(overall,3,8), rows:rows, m:m, kind:kind,
+      caveat:'ده تقدير آلي من نص إجابتك (الطول، تنوع المفردات، الروابط، التنظيم، الأزمنة). مش تصحيح رسمي ومش بديل عن مصحح آيلتس.'};
+  }
+
+  function card(res){
+    var h = '<div class="card" style="border-color:var(--gold-1)">';
+    h += '<div class="row"><div class="grow"><b>تقدير بالباند</b><div class="small muted">تقدير مش تصحيح رسمي</div></div>'+
+      '<div style="font-size:26px;font-weight:700;color:var(--gold-2)">'+res.overall.toFixed(1)+'</div></div>';
+    h += '<div class="small muted" style="margin-top:8px;line-height:1.8">'+res.caveat+'</div>';
+    h += '</div>';
+    res.rows.forEach(function(r){
+      h += '<div class="card flat"><div class="row"><div class="grow"><b class="small">'+r.name+'</b></div>'+
+        (r.band!=null ? '<span class="badge">'+r.band.toFixed(1)+'</span>' : '<span class="badge">مش مقيس</span>')+'</div>'+
+        '<div class="small muted" style="margin-top:6px;line-height:1.8">'+r.why+'</div></div>';
+    });
+    return h;
+  }
+
+  window.BAND = {estimate:estimate, card:card, analyse:analyse};
 })();
 
 </script>
@@ -3408,7 +4272,7 @@ SCREENS.home = function(){
   '</div>';
 
   /* المستويات */
-  h += '<div class="sec"><h2>المستويات</h2><span class="more">مستويين</span></div>';
+  h += '<div class="sec"><h2>المستويات</h2><span class="more">أربع مستويات</span></div>';
   h += '<div class="lv-grid">';
   D.levels.forEach(function(L){
     var p = DB.levelProgress(L.id);
@@ -3483,7 +4347,7 @@ SCREENS.lessons = function(){
       '<span class="val">'+(p.done?'✓':p.pct+'%')+'</span></a>';
   });
   h += '</div>';
-  h += '<div class="small muted" style="margin-top:12px;line-height:1.8">الهيكل: ١٢ وحدة في التأسيس و١٠ وحدات في مستوى ٥–٥٫٥، وكل وحدة فيها مفردات وقواعد ونطق وتمرين.</div>';
+  h += '<div class="small muted" style="margin-top:12px;line-height:1.8">الهيكل: ١٢ وحدة في التأسيس، و١٠ وحدات في كل مستوى من ٥–٥٫٥ و٦–٦٫٥ و٧+، وكل وحدة فيها مفردات وقواعد ونطق وتمرين.</div>';
   h += '</div>';
   return h;
 };
@@ -3685,6 +4549,9 @@ SCREENS.task = function(R){
     h += '</div>';
     h += '<div class="sec"><h2>اكتب هنا</h2><span class="more" id="wcount">0 كلمة</span></div>';
     h += '<textarea class="inp" id="wtext" placeholder="Start writing…" oninput="WCOUNT()" style="direction:ltr;text-align:left"></textarea>';
+    window._bandOpts = {kind:'writing', minWords:t.minWords, task:t.task};
+    h += '<div id="bandout"></div>';
+    h += '<button class="btn ghost" style="margin-top:10px" onclick="BAND_SHOW_W()">قدّر إجابتي بالباند</button>';
     h += '<div class="sec"><h2>معايير التصحيح</h2><span class="more">رسمية</span></div>';
     h += '<div class="list">';
     (t.criteria||[]).forEach(function(c){ h += '<div class="li"><span class="tx"><b style="font-weight:600">'+esc(c)+'</b></span></div>'; });
@@ -3801,6 +4668,14 @@ window.WCOUNT = function(){
   var n = (t.value.trim().match(/\S+/g)||[]).length;
   var c = document.getElementById('wcount'); if(c) c.textContent = n+' كلمة';
 };
+window.BAND_SHOW_W = function(){
+  var t = document.getElementById('wtext'), out = document.getElementById('bandout');
+  if(!t || !out) return;
+  var n = (t.value.trim().match(/\S+/g)||[]).length;
+  if(n < 25){ toast('اكتب ٢٥ كلمة على الأقل عشان التقدير يبان'); return; }
+  var o = window._bandOpts || {kind:'writing', minWords:250, task:2};
+  out.innerHTML = window.BAND.card(window.BAND.estimate(t.value, o));
+};
 window.SAVE_WRITING = function(id){
   var t = document.getElementById('wtext');
   var n = t ? (t.value.trim().match(/\S+/g)||[]).length : 0;
@@ -3863,7 +4738,7 @@ window.ALL_WORDS = allWords;
 
 /* ---------- القاموس ---------- */
 SCREENS.dict = function(){
-  var h = window.TOPBAR('القاموس','كل كلمات المستويين',true);
+  var h = window.TOPBAR('القاموس','كل كلمات المستويات',true);
   h += '<div class="page">';
   h += '<input class="inp" id="dq" placeholder="اكتب كلمة عربي أو إنجليزي" oninput="DICT_FILTER()" style="margin-bottom:12px">';
   h += '<div class="chips" style="margin-bottom:12px">';
@@ -4025,7 +4900,7 @@ SCREENS.test = function(){
   var h = window.TOPBAR('الاختبار','محاكاة آيلتس',true);
   h += '<div class="page">';
   if(!TST.on){
-    h += '<div class="hero"><h1>محاكاة سريعة</h1><div class="sub">١٠ أسئلة من مفردات المستويين · ١٠ دقايق</div></div>';
+    h += '<div class="hero"><h1>محاكاة سريعة</h1><div class="sub">١٠ أسئلة من مفردات المستويات · ١٠ دقايق</div></div>';
     h += '<div class="sec"><h2>أقسام الامتحان الحقيقي</h2><span class="more">Academic</span></div>';
     h += '<div class="list">';
     [['Listening','٤ أقسام · ٤٠ سؤال · ٣٠ دقيقة'],['Reading','٣ نصوص · ٤٠ سؤال · ٦٠ دقيقة'],['Writing','Task 1 + Task 2 · ٦٠ دقيقة'],['Speaking','٣ أجزاء · ١١–١٤ دقيقة']].forEach(function(r,i){
@@ -4382,6 +5257,12 @@ window.addEventListener('load', function(){
             h += '<div class="card flat"><div class="row"><div class="grow"><b style="direction:ltr;display:block;text-align:right;font-size:16px">'+esc(q.en)+'</b><span class="small muted">'+esc(q.ar)+'</span></div>'+window.UI.playBtn(q.en,q.en,q.ar)+'</div></div>';
           });
         });
+        m.parts.forEach(function(p){
+          var key = 'p'+p.part, val = ((st.text||{})[key]||'');
+          h += '<div class="card"><div class="small muted">Part '+p.part+' — اكتب اللي قلته بالإنجليزي</div>'+
+            '<textarea class="inp" style="margin-top:8px;min-height:110px;direction:ltr;text-align:left" placeholder="Type what you said" oninput="MK_TEXT(\''+key+'\',this.value)">'+esc(val)+'</textarea>'+
+            '<div class="small muted" style="margin-top:6px">عدد الكلمات: '+(val.trim().split(/\s+/).filter(Boolean).length)+'</div></div>';
+        });
         h += '<div class="card flat"><div class="small muted">سجّل صوتك بموبايلك وأنت بتتكلم، وسمّع نفسك بعدين. مفيش تسجيل جوه التطبيق.</div></div>';
       }
       h += '<button class="btn" style="margin:16px 0" onclick="MK_SUBMIT()">سلّم المحاكاة</button>';
@@ -4402,6 +5283,21 @@ window.addEventListener('load', function(){
       }
     }
     if(skill==='writing'||skill==='speaking'){
+      if(skill==='writing'){
+        m.tasks.forEach(function(t){
+          var txt = ((st.text||{})['t'+t.task]||'').trim();
+          if(txt.split(/\s+/).filter(Boolean).length >= 25){
+            h += '<div class="sec"><h2>تقدير Task '+t.task+'</h2><span class="more">بالذكاء الآلي</span></div>';
+            h += window.BAND.card(window.BAND.estimate(txt, {kind:'writing', minWords:t.minWords, task:t.task}));
+          }
+        });
+      } else {
+        var sp = m.parts.map(function(p){ return ((st.text||{})['p'+p.part]||'').trim(); }).filter(Boolean).join(' ');
+        if(sp.split(/\s+/).filter(Boolean).length >= 25){
+          h += '<div class="sec"><h2>تقدير المحادثة</h2><span class="more">بالذكاء الآلي</span></div>';
+          h += window.BAND.card(window.BAND.estimate(sp, {kind:'speaking', minWords:120, task:2}));
+        }
+      }
       h += '<div class="sec"><h2>الإجابة النموذجية</h2><span class="more">نموذج</span></div>';
       if(skill==='writing'){
         m.tasks.forEach(function(t){
@@ -4434,7 +5330,7 @@ window.addEventListener('load', function(){
 
   window.MK_START = function(){
     var m = mockById(MK.id); var st = store(MK.id);
-    st.ans = {}; st.done = false; st.score = null; st.wrong = [];
+    st.ans = {}; st.done = false; st.score = null; st.wrong = []; st.text = {}; st.chk = {};
     MK.left = (m.minutes||30)*60; MK.run = true;
     if(MK.t) clearInterval(MK.t);
     MK.t = setInterval(MK_TICK, 1000);
