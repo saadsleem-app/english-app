@@ -3410,10 +3410,10 @@ window.addEventListener('load', function(){
 
   function fmt(s){ var m=Math.floor(s/60), r=s%60; return m+':'+String(r).padStart(2,'0'); }
 
-  function mkQ(q, key){
+  function mkQ(q, key, num){
     var st = store(MK.id).ans;
     var cur = st[key];
-    var h = '<div class="card"><div class="small muted">سؤال '+key+'</div>'+
+    var h = '<div class="card"><div class="small muted">سؤال '+(num||'')+'</div>'+
       '<div style="margin-top:6px;font-size:16px">'+esc(q.q)+'</div>';
     if(q.type==='gap'){
       h += '<input class="inp" style="margin-top:10px;direction:ltr;text-align:left" value="'+esc(cur||'')+'" placeholder="اكتب الإجابة" oninput="MK_TYPE(\''+key+'\',this.value)">';
@@ -3466,19 +3466,20 @@ window.addEventListener('load', function(){
 
     if(!st.done && MK.run){
       h += '<div class="card flat"><div class="row"><div class="grow small muted">الوقت الباقي</div><span class="timer" id="mkclock">'+fmt(MK.left)+'</span></div></div>';
+      var n = 0;
       if(skill==='listening'){
         m.sections.forEach(function(s,si){
           h += '<div class="sec"><h2>القسم '+(si+1)+'</h2><span class="more">Part '+s.part+'</span></div>';
           h += '<div class="card"><div class="row"><div class="grow"><b class="small">'+esc(s.title)+'</b><div class="small muted">'+esc(s.typeAr)+'</div></div>'+
             window.UI.playBtn(s.audio,'استماع · '+s.title,'Part '+s.part,'solid')+'</div></div>';
-          s.questions.forEach(function(q,qi){ h += mkQ(q, 's'+(si+1)+'q'+(qi+1)); });
+          s.questions.forEach(function(q,qi){ n++; h += mkQ(q, 's'+(si+1)+'q'+(qi+1), n); });
         });
       }
       if(skill==='reading'){
         m.passages.forEach(function(p,pi){
           h += '<div class="sec"><h2>النص '+(pi+1)+'</h2><span class="more">'+p.questions.length+' سؤال</span></div>';
           h += '<div class="passage"><div class="en">'+esc(p.passage_en)+'</div><div class="ar">'+esc(p.passage_ar)+'</div></div>';
-          p.questions.forEach(function(q,qi){ h += mkQ(q, 'p'+(pi+1)+'q'+(qi+1)); });
+          p.questions.forEach(function(q,qi){ n++; h += mkQ(q, 'p'+(pi+1)+'q'+(qi+1), n); });
         });
       }
       if(skill==='writing'){
