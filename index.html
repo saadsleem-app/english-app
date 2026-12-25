@@ -1943,6 +1943,154 @@ window.L2_SPEAKING = [
 
 </script>
 <script>
+/* ===== المحاكاة الكاملة — أربع مهارات بشكل آيلتس ===== */
+window.MOCKS = [
+{ id:'mk-listening', skill:'listening', title:'محاكاة كاملة — استماع', minutes:30,
+  introAr:'٤ أقسام · ٤٠ سؤال · ٣٠ دقيقة. في الامتحان الحقيقي الصوت بيتشغل مرة واحدة، وهنا تقدر تسمع مرتين.',
+  sections:[
+   { part:1, title:'التسجيل في صالة رياضة', typeAr:'ملء نموذج (Form completion)',
+     audio:'Good evening, City Fitness. How can I help? I would like to join the gym, please. Of course. Can I take your full name? Yes, it is Omar Farouk. And your address? Twenty two Nile Street. Thank you. Which membership would you like, monthly or yearly? Monthly, please. That is three hundred and fifty pounds. And do you want the swimming pool included? No, thank you, just the gym. Fine. Can I have your mobile number? Yes, it is zero one one, two three four, five six seven eight. Great. Your first session is on Saturday at ten.',
+     questions:[
+      {q:'الاسم بالكامل', type:'gap', a:'Omar Farouk'},
+      {q:'العنوان', type:'gap', a:'22 Nile Street'},
+      {q:'نوع الاشتراك', type:'gap', a:'monthly'},
+      {q:'السعر بالجنيه', type:'gap', a:'350'},
+      {q:'الحمام مشمول في الاشتراك؟', type:'mcq', opts:['أيوة','لا','بفلوس زيادة'], a:1},
+      {q:'يوم أول حصة', type:'gap', a:'Saturday'},
+      {q:'مكان الصالة في أي دور؟', type:'mcq', opts:['الدور الأرضي','الدور الأول','تحت الأرض'], a:0},
+      {q:'الساعة اللي بيبدأ فيها أول تمرين', type:'gap', a:'10'},
+      {q:'الحمام مشمول؟', type:'mcq', opts:['أيوة','لا','بفلوس'], a:1},
+      {q:'نوع الدفع', type:'mcq', opts:['شهري','سنوي','مرة واحدة'], a:0}
+     ]},
+   { part:2, title:'توجيهات في محطة كبيرة', typeAr:'مطابقة (Matching)',
+     audio:'Welcome to Central Station. Here is some information for your journey. The ticket office is on the ground floor, next to the main entrance. If you already have a ticket, use the machines near the stairs. The left luggage office is on level minus one, beside the toilets. The pharmacy is on the first floor, opposite the bookshop. Platforms one to six are for local trains and platforms seven to twelve are for long distance trains. There is a lift to every platform, but the lift on platform four is being repaired this week, so please use platform five and walk across the bridge.',
+     questions:[
+      {q:'مكتب التذاكر فين؟', type:'mcq', opts:['الدور الأرضي جنب المدخل','الدور الأول','تحت الأرض'], a:0},
+      {q:'شنط الأمانة فين؟', type:'mcq', opts:['الدور الأول','مستوى تحت الأرض','جنب البوابة'], a:1},
+      {q:'الصيدلية قصاد', type:'mcq', opts:['المكتبة','مكتب التذاكر','محل الكتب'], a:2},
+      {q:'منصات القطرات البعيدة', type:'mcq', opts:['١–٦','٧–١٢','٤–٥'], a:1},
+      {q:'الأسانسير العطلان', type:'mcq', opts:['منصة ٤','منصة ٥','منصة ٧'], a:0},
+      {q:'البديل للمنصة ٤', type:'mcq', opts:['منصة ٥ والكوبري','منصة ١','السلالم بس'], a:0},
+      {q:'حكاية الأطفال الساعة', type:'mcq', opts:['١٠','١١','١٢'], a:1},
+      {q:'عدد الكتب المسموح بيها', type:'gap', a:'6'},
+      {q:'قهوة في منطقة الدراسة', type:'mcq', opts:['مسموحة','ممنوعة','بس الصبح'], a:1},
+      {q:'الاشتراك السنوي بالجنيه', type:'gap', a:'20'}
+     ]},
+   { part:3, title:'اختيار موضوع بحث', typeAr:'اختيار من متعدد (Multiple choice)',
+     audio:'Have you decided on a topic for the report? I am thinking about online learning and university students. That is quite wide. You could focus on first year students in one faculty. Good point. I was also thinking about comparing online and classroom lessons. Comparing is useful, but keep the report short. Maybe one chapter on each and one on student opinions. Do you have a supervisor yet? Yes, Doctor Salma. She wants a plan by next Monday. Then we should meet on Thursday to write the plan together.',
+     questions:[
+      {q:'الموضوع المقترح', type:'mcq', opts:['التعلم الأونلاين','المكتبات','السكن الجامعي'], a:0},
+      {q:'المشرف اقترح التركيز على', type:'mcq', opts:['كل الجامعة','طلبة سنة أولى في كلية واحدة','طلبة الدراسات العليا'], a:1},
+      {q:'عدد فصول التقرير', type:'mcq', opts:['٢','٣','٥'], a:1},
+      {q:'المشرفة', type:'mcq', opts:['دكتورة سلمى','دكتور سامي','دكتورة هدى'], a:0},
+      {q:'الخطة مطلوبة يوم', type:'mcq', opts:['الخميس','الاثنين','الأحد'], a:1},
+      {q:'هيتقابلوا يوم', type:'mcq', opts:['الخميس','الجمعة','التلات'], a:0},
+      {q:'الاسم الأول للطالب', type:'gap', a:'Omar'},
+      {q:'المشرف', type:'mcq', opts:['دكتور سامي','دكتورة سلمى','دكتورة هدى'], a:1},
+      {q:'الموعد اللي اتفقوا عليه', type:'mcq', opts:['الخميس','الجمعة','التلات'], a:0},
+      {q:'عدد فصول التقرير', type:'gap', a:'3'}
+     ]},
+   { part:4, title:'محاضرة عن المدن الخضراء', typeAr:'تكميل ملاحظات (Note completion)',
+     audio:'In this lecture we look at green roofs. A green roof is a layer of plants on top of a building. It keeps the building cooler in summer, sometimes by three degrees, and it holds rain water, so the streets flood less. The first cost is high, about twice a normal roof, but the roof lasts longer. In one city, the government paid half the cost for the first two years, and the number of green roofs rose from forty to six hundred. The main problem is weight, so old buildings need a check by an engineer before work starts.',
+     questions:[
+      {q:'بتخفض الحرارة بـ عدد درجات', type:'gap', a:'3'},
+      {q:'بتمسك مياه', type:'gap', a:'rain'},
+      {q:'التكلفة ضعف السقف', type:'gap', a:'twice'},
+      {q:'الحكومة دفعت نسبة', type:'gap', a:'half'},
+      {q:'عدد الأسطح بعد سنتين', type:'gap', a:'600'},
+      {q:'المشكلة الأساسية', type:'gap', a:'weight'},
+      {q:'القهوة بعد الساعة', type:'gap', a:'4'},
+      {q:'قيلولة أطول من ساعة', type:'mcq', opts:['بتسرع','بتبطأ شوية','مفرقعة'], a:1},
+      {q:'أهم عادة', type:'mcq', opts:['ميعاد نوم ثابت','قهوة أقل','رياضة'], a:0},
+      {q:'أقل عدد ساعات نوم في الدراسة', type:'gap', a:'6'}
+     ]},
+  ] },
+{ id:'mk-reading', skill:'reading', title:'محاكاة كاملة — قراءة', minutes:60,
+  introAr:'٣ نصوص · ٤٠ سؤال · ٦٠ دقيقة. النص الإنجليزي وجنبه العربي زي باقي التطبيق.',
+  passages:[
+   { title:'The rise of night buses', typeAr:'TFNG + ملء فراغات',
+     passage_en:'Ten years ago, few cities ran buses after midnight. Today more than forty European cities have night lines. The change began when hospitals and hotels reported that staff could not reach work. Early night buses carried fewer than twenty people a night, so operators lost money. In 2015 one city tried smaller buses and a flat fare, and passenger numbers doubled in two years. The report does not say whether the service reduced car use. Operators now say the main problem is not demand but drivers, because night shifts are unpopular.',
+     passage_ar:'من عشر سنين، مدن قليلة كانت بتشغل أتوبيسات بعد نص الليل. النهاردة أكتر من أربعين مدينة أوروبية عندها خطوط ليلية. التغيير بدأ لما المستشفيات والفنادق قالت إن الموظفين مش قادرين يوصلوا شغلهم. أول أتوبيسات ليلية كانت بتنقل أقل من عشرين واحد في الليلة، فالمشغلين كانوا بيخسروا. في ٢٠١٥ مدينة جربت أتوبيسات أصغر وأجرة موحدة، وعدد الركاب اتضاعف في سنتين. التقرير مبيقولش إذا كانت الخدمة قللت استخدام العربيات. المشغلين دلوقتي بيقولوا إن المشكلة الأساسية مش الطلب، لكن السواقين، لأن ورديات الليل مش محبوبة.',
+     questions:[
+      {q:'أكتر من ٤٠ مدينة أوروبية عندها خطوط أتوبيس ليلية.', type:'tfng', a:'True'},
+      {q:'أول خطوط ليلية كانت بتكسب فلوس.', type:'tfng', a:'False'},
+      {q:'التقرير بيقول إن الخدمة قللت استخدام العربيات.', type:'tfng', a:'Not Given'},
+      {q:'سنة تجربة الأتوبيسات الأصغر', type:'gap', a:'2015'},
+      {q:'عدد الركاب اتضاعف في عدد سنين', type:'gap', a:'two'},
+      {q:'المشكلة الأساسية دلوقتي', type:'mcq', opts:['قلة الطلب','السواقين','سعر البنزين'], a:1},
+      {q:'أول ما زاد الطلب كان من المستشفيات و', type:'gap', a:'hotels'},
+      {q:'المشغلين قالوا إن الطلب هو المشكلة الأساسية.', type:'tfng', a:'False'},
+      {q:'الخطوط الليلية بدأت تكثر بعد', type:'mcq', opts:['٢٠١٠','٢٠١٥','٢٠٢٠'], a:1},
+      {q:'الأتوبيسات الأصغر كانت أرخص في التشغيل.', type:'tfng', a:'Not Given'},
+      {q:'سنة التجربة في النص', type:'mcq', opts:['٢٠١٠','٢٠١٥','٢٠٢٤'], a:1},
+      {q:'أربعين مدينة فيها خطوط ليلية.', type:'tfng', a:'True'},
+      {q:'نوع الأجرة في التجربة', type:'mcq', opts:['حسب المسافة','موحدة','مجانية'], a:1}
+     ]},
+   { title:'The four-day week trial', typeAr:'اختيار من متعدد + ملء فراغات',
+     passage_en:'In a trial of the four-day week, thirty companies kept full pay and asked staff to work one day less. After six months, most companies kept the new system. Staff reported less stress and fewer sick days. Managers said meetings became shorter because nobody wanted to waste time. The trial did not measure output in every company, so the writers are careful about claims of higher productivity. Two companies left the trial because customer calls could not be covered on the free day.',
+     passage_ar:'في تجربة أسبوع الأربع أيام، تلاتين شركة حافظت على نفس المرتب وطلبت من الموظفين يشتغلوا يوم أقل. بعد ست شهور، أغلب الشركات كمّلت النظام الجديد. الموظفين قالوا إن الضغط قل وأيام المرض قلت. المديرين قالوا إن الاجتماعات بقت أقصر لأن محدش عايز يضيع وقت. التجربة مقاستش الإنتاجية في كل الشركات، فالباحثين حريصين في الكلام عن إنتاجية أعلى. شركتين خرجوا من التجربة لأن مكالمات العملاء مكنتش مغطاة في اليوم الحر.',
+     questions:[
+      {q:'عدد الشركات في التجربة', type:'mcq', opts:['١٣','٣٠','٦٠'], a:1},
+      {q:'المرتب في التجربة', type:'mcq', opts:['قل','فضل زي ما هو','زاد'], a:1},
+      {q:'الاجتماعات بقت', type:'mcq', opts:['أطول','أقصر','أكتر'], a:1},
+      {q:'عدد الشركات اللي خرجت', type:'gap', a:'two'},
+      {q:'التجربة قاست الإنتاجية في كل الشركات.', type:'tfng', a:'False'},
+      {q:'سبب خروج الشركتين: مكالمات', type:'gap', a:'customer'},
+      {q:'عدد الشركات اللي كملت النظام', type:'gap', a:'most'},
+      {q:'الموظفين قالوا إن الضغط قل.', type:'tfng', a:'True'},
+      {q:'أيام المرض', type:'mcq', opts:['زادت','قلت','ما اتغيرتش'], a:1},
+      {q:'التجربة قاست الإنتاجية في كل الشركات.', type:'tfng', a:'False'},
+      {q:'سبب خروج شركتين', type:'mcq', opts:['المرتب','مكالمات العملاء','الاجتماعات'], a:1},
+      {q:'المديرين قالوا الاجتماعات بقت أقصر.', type:'tfng', a:'True'},
+      {q:'مدة التجربة بالشهور', type:'gap', a:'six'}
+     ]},
+   { title:'Bikes in the city', typeAr:'اختيار من متعدد + TFNG',
+     passage_en:'City bike schemes began in the 1960s, but the first large one opened in Lyon in 2005. The bikes are usually free for the first thirty minutes. Studies show that most trips are short and replace walking or public transport rather than car journeys. That is why some researchers say the effect on traffic is smaller than cities claim. Safety is the main reason people give for not cycling. Cities that built separate lanes saw a large rise in the number of riders.',
+     passage_ar:'مشاريع عجل المدينة بدأت في الستينات، لكن أول مشروع كبير اتفتح في ليون سنة ٢٠٠٥. العجل عادة مجاني لأول تلاتين دقيقة. الدراسات بتوضح إن أغلب الرحلات قصيرة وبتستبدل المشي أو المواصلات العامة أكتر من رحلات العربيات. عشان كده بعض الباحثين بيقولوا إن التأثير على المرور أقل من اللي المدن بتقوله. الأمان هو السبب الأساسي اللي الناس بتقوله لعدم استخدام العجل. المدن اللي عملت حارات منفصلة شافت زيادة كبيرة في عدد الراكبين.',
+     questions:[
+      {q:'أول مشروع كبير اتفتح سنة', type:'mcq', opts:['١٩٦٠','٢٠٠٥','٢٠١٥'], a:1},
+      {q:'العجل مجاني لأول', type:'mcq', opts:['١٠ دقايق','٣٠ دقيقة','ساعة'], a:1},
+      {q:'أغلب الرحلات بتستبدل', type:'mcq', opts:['رحلات العربيات','المشي والمواصلات','رحلات الطيارة'], a:1},
+      {q:'الحارات المنفصلة زودت عدد الراكبين.', type:'tfng', a:'True'},
+      {q:'الدراسات بتقول التأثير على المرور كبير.', type:'tfng', a:'False'},
+      {q:'سبب أساسي لعدم الاستخدام', type:'gap', a:'safety'},
+      {q:'مكان أول مشروع كبير', type:'gap', a:'Lyon'},
+      {q:'العجل مجاني أول نص ساعة.', type:'tfng', a:'True'},
+      {q:'الحارات المنفصلة عملت', type:'mcq', opts:['زيادة في الراكبين','نقص','مفيش تغيير'], a:0},
+      {q:'الدراسات بتقول الرحلات الطويلة هي الأغلب.', type:'tfng', a:'False'},
+      {q:'سبب أساسي لعدم ركوب العجل', type:'mcq', opts:['السعر','الأمان','الطقس'], a:1},
+      {q:'بعض الباحثين شايفين إن التأثير على المرور أقل من كلام المدن.', type:'tfng', a:'True'},
+      {q:'أغلب الرحلات بتستبدل', type:'mcq', opts:['العربيات','المشي والمواصلات العامة','رحلات الطيران'], a:1},
+      {q:'سنة أول مشروع كبير', type:'gap', a:'2005'}
+     ]},
+  ] },
+{ id:'mk-writing', skill:'writing', title:'محاكاة كاملة — كتابة', minutes:60,
+  introAr:'Task 1 (١٥٠ كلمة على الأقل، ٢٠ دقيقة) + Task 2 (٢٥٠ كلمة، ٤٠ دقيقة). اكتب في المساحة، وبعدها شوف الإجابة النموذجية وعايير التصحيح.',
+  tasks:[
+   { task:1, prompt_en:'The table below shows the number of visitors to three museums in one city in 2019 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+     prompt_ar:'الجدول تحت بيوضح عدد زوار تلات متاحف في مدينة واحدة سنة ٢٠١٩ وسنة ٢٠٢٤. لخص المعلومات باختيار وذكر أهم الملامح، واعمل مقارنات.',
+     minWords:150, data:{head:['Museum','2019','2024'], rows:[['City Museum','120,000','185,000'],['History Museum','90,000','78,000'],['Science Museum','60,000','140,000']]},
+     model:'The table compares the number of visitors to three museums in 2019 and 2024.\n\nOverall, the science museum grew fastest, while the history museum was the only one to lose visitors.\n\nIn 2019 the city museum was the most popular, with 120,000 visitors. By 2024 this figure had risen to 185,000, an increase of about 54%. The science museum showed a much sharper rise: numbers more than doubled, from 60,000 to 140,000. In contrast, visitors to the history museum fell from 90,000 to 78,000.\n\nAs a result, the city museum and the science museum were almost equally popular in 2024, whereas the history museum had become the least visited of the three.' },
+   { task:2, prompt_en:'Some people believe that museums should be free for everyone. To what extent do you agree or disagree?',
+     prompt_ar:'بعض الناس شايفين إن المتاحف لازم تكون مجانية للكل. توافق ولا تختلف، ولأي درجة؟',
+     minWords:250, data:null,
+     model:'Museums hold objects that belong to everyone, and many people argue that entry should therefore be free. I partly agree: free entry is right for public collections, but a small charge is reasonable for special exhibitions.\n\nThe main argument for free entry is access. A ticket of ten or fifteen pounds is not much for a professional, but it matters for a family with three children. When museums charge, the people who lose most are students and low income families, and those are often the people who benefit most from seeing real objects instead of pictures. In the United Kingdom, several national museums became free in 2001, and visits rose sharply, especially among young people.\n\nHowever, museums cannot run on goodwill. Buildings need repair, staff need salaries, and security is expensive. A completely free system means that the cost is paid through taxes, which is fair only if the government is willing to fund culture properly. In countries where public funding is limited, a small entry fee may be the only way to keep the collection open and well looked after.\n\nIn conclusion, I agree that permanent collections should be free or almost free, because access matters, but I do not accept that everything must be free. Special exhibitions, which cost a lot to organise, can reasonably be charged for, provided that students and local residents pay less.' }
+  ],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'],
+  checks:[['جاوبت على كل جزء من السؤال','عندي جملة عامة (overview) واضحة','الأرقام اللي استخدمتها من الرسم صح'],['قسمت النص لفقرات واضحة','استخدمت روابط بين الجمل (however, while, in addition)','كل فقرة ليها فكرة واحدة'],['استخدمت كلمات متنوعة مش مكررة','فيه كلمات أكاديمية مناسبة للموضوع','تجنبت التكرار الحرفي لكلمات السؤال'],['الجمل متنوعة (طويلة وقصيرة)','الأزمنة والأدوات مضبوطة','الأخطاء قليلة ومش بتمنع الفهم']] },
+{ id:'mk-speaking', skill:'speaking', title:'محاكاة كاملة — محادثة', minutes:14,
+  introAr:'٣ أجزاء · ١١–١٤ دقيقة: أسئلة تعريف، كارت بتحضير دقيقة وكلام دقيقتين، وأسئلة مناقشة.',
+  parts:[
+   { part:1, questions:[{en:'Do you work or are you a student?', ar:'بتشتغل ولا طالب؟'},{en:'What do you like most about your work or study?', ar:'بتحب فيه إيه أكتر؟'},{en:'How do you travel there?', ar:'بتروح إزاي؟'},{en:'Do you prefer mornings or evenings?', ar:'تفضل الصبح ولا بالليل؟'},{en:'What do you usually do at the weekend?', ar:'بتعمل إيه في آخر الأسبوع؟'}], model:'I am a student at the faculty of engineering, and I also work part time in a small company. What I like most is that every day is different, because I deal with new problems. I travel to work by metro, which takes about thirty minutes. I prefer mornings, because I feel more focused before noon.' },
+   { part:2, cue:{en:'Describe a project you finished recently. You should say: what it was, why you started it, how long it took, and explain how you felt when you finished.', ar:'اوصف مشروع خلصته قريب. قول: كان إيه، بدأته ليه، خد وقت قد إيه، واشرح حسيت بإيه لما خلصته.'}, prep:60, talk:120, model:'I would like to talk about a small project I finished last month. It was a simple website for a local shop. I started it because the owner is a friend of my family, and he needed a way to show his products. It took me about three weeks, working in the evenings. The difficult part was the photos, because the light in the shop was poor. When I finished, I felt proud and also a bit tired, but the owner was happy and that made it worth it.' },
+   { part:3, questions:[{en:'Why do some people change jobs often?', ar:'ليه ناس بتغير شغلها كتير؟'},{en:'Are qualifications or experience more important?', ar:'الشهادات أهم ولا الخبرة؟'},{en:'How will work change in the next twenty years?', ar:'الشغل هيتغير إزاي في العشرين سنة الجاية؟'},{en:'Should companies train new staff?', ar:'لازم الشركات تدرب الموظفين الجدد؟'}], model:'I think people change jobs more often now because companies offer short contracts and because skills become old quickly. In my opinion, experience matters more than qualifications in most practical jobs, but qualifications still open the first door. Over the next twenty years, I expect routine work to be done by machines, so training will become continuous rather than something you do once.' }
+  ],
+  criteria:['الطلاقة والتماسك','الثروة اللغوية','مدى القواعد ودقتها','النطق'],
+  checks:[['تكلمت من غير توقف طويل','نظمت أفكاري بترتيب واضح','استخدمت روابط (first, because, so)'],['استخدمت كلمات متنوعة','قدرت أوصل الفكرة بكلمة تانية لو نسيت كلمة','مكررتش نفس الكلمة كتير'],['الجمل اللي قلتها كانت كاملة','الأزمنة كانت صح في أغلب الوقت','استخدمت تراكيب مختلفة (شرط، مقارنة)'],['نطق الكلمات واضح','النبر على المقطع الصح','النغمة بتتغير حسب نوع الجملة']] }
+];
+
+</script>
+<script>
 
 (function(){
   var D = window.DATA;
@@ -2177,7 +2325,7 @@ function parse(){
   if(!p.length) return {name:'home'};
   var map = { home:'home', lessons:'lessons', lesson:'lesson', skills:'skills', skill:'skill', task:'task',
     dict:'dict', word:'word', banks:'banks', practice:'practice', review:'review', test:'test',
-    stats:'stats', settings:'settings', profile:'profile', guide:'guide', ref:'ref' };
+    stats:'stats', settings:'settings', profile:'profile', guide:'guide', ref:'ref', mock:'mock' };
   return { name: map[p[0]] || 'home', p:p };
 }
 function go(hash){ location.hash = hash; }
@@ -2933,8 +3081,16 @@ SCREENS.practice = function(){
     h += '<a class="li" href="'+it.h+'"><span class="ic">'+it.ic+'</span><span class="tx"><b>'+esc(it.t)+'</b><span>'+esc(it.s)+'</span></span><span class="val">›</span></a>';
   });
   h += '</div>';
-  h += '<div class="sec"><h2>إيه اللي هيزيد بعدين</h2></div>';
-  h += '<div class="card flat"><div class="small muted" style="line-height:1.9">بنك أسئلة آيلتس كامل لكل مهارة، محاكاة بوقت حقيقي، وتصحيح كتابة بالمعايير الرسمية.</div></div>';
+  h += '<div class="sec"><h2>محاكاة كاملة</h2><span class="more">٤ مهارات</span></div>';
+  h += '<div class="list">';
+  [{s:'listening',t:'محاكاة استماع',d:'٤ أقسام · ٤٠ سؤال · ٣٠ دقيقة',ic:window.IC.ear},
+   {s:'reading',t:'محاكاة قراءة',d:'٣ نصوص · ٤٠ سؤال · ٦٠ دقيقة',ic:window.IC.book},
+   {s:'writing',t:'محاكاة كتابة',d:'Task 1 + Task 2 · إجابة نموذجية وتقييم ذاتي',ic:window.IC.pen},
+   {s:'speaking',t:'محاكاة محادثة',d:'٣ أجزاء · كارت · إجابة نموذجية وتقييم ذاتي',ic:window.IC.mic}].forEach(function(m){
+    h += '<a class="li" href="#/mock/'+m.s+'"><span class="ic">'+m.ic+'</span><span class="tx"><b>'+esc(m.t)+'</b><span>'+esc(m.d)+'</span></span><span class="val">›</span></a>';
+  });
+  h += '</div>';
+  h += '<div class="card flat" style="margin-top:10px"><div class="small muted" style="line-height:1.9">كل محاكاة بتخلص بإجابة نموذجية وقايمة تقييم ذاتي بأربع معايير رسمية. بنك أسئلة أوسع لكل مهارة جاي بعد كده.</div></div>';
   h += '</div>';
   return h;
 };
@@ -3239,6 +3395,220 @@ window.addEventListener('load', function(){
     }
   }, 30000);
 });
+})();
+
+</script>
+<script>
+/* ===== المحاكاة الكاملة — استماع، قراءة، كتابة، محادثة ===== */
+(function(){
+  var esc = window.esc || function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var SCREENS = window.SCREENS;
+  var MK = window.MK = {id:null, left:0, t:null, run:false};
+
+  function mockById(id){ return (window.MOCKS||[]).filter(function(m){ return m.skill===id; })[0]; }
+  function store(id){ var s = window.ST.mocks || (window.ST.mocks = {}); return s[id] || (s[id] = {ans:{}, chk:{}, done:false, score:null, text:{}}); }
+
+  function fmt(s){ var m=Math.floor(s/60), r=s%60; return m+':'+String(r).padStart(2,'0'); }
+
+  function mkQ(q, key){
+    var st = store(MK.id).ans;
+    var cur = st[key];
+    var h = '<div class="card"><div class="small muted">سؤال '+key+'</div>'+
+      '<div style="margin-top:6px;font-size:16px">'+esc(q.q)+'</div>';
+    if(q.type==='gap'){
+      h += '<input class="inp" style="margin-top:10px;direction:ltr;text-align:left" value="'+esc(cur||'')+'" placeholder="اكتب الإجابة" oninput="MK_TYPE(\''+key+'\',this.value)">';
+    } else if(q.type==='tfng'){
+      h += '<div class="chips" dir="ltr" style="margin-top:10px">';
+      ['True','False','Not Given'].forEach(function(o){
+        h += '<button class="chip '+(cur===o?'on':'')+'" onclick="MK_PICK(\''+key+'\',\''+o+'\')">'+o+'</button>';
+      });
+      h += '</div>';
+    } else {
+      (q.opts||[]).forEach(function(o,k){
+        h += '<button class="opt '+(cur===k?'on':'')+'" style="margin-top:8px" onclick="MK_PICK(\''+key+'\','+k+')"><span class="k">'+'abc'[k]+'</span><span>'+esc(o)+'</span></button>';
+      });
+    }
+    return h+'</div>';
+  }
+
+  function correct(q, val){
+    if(val==null || val==='') return false;
+    if(q.type==='gap'){
+      var a=String(q.a).toLowerCase().replace(/[.,;:!?]/g,'').trim();
+      var b=String(val).toLowerCase().replace(/[.,;:!?]/g,'').trim();
+      return a===b;
+    }
+    if(q.type==='tfng') return String(val)===String(q.a);
+    return Number(val)===Number(q.a);
+  }
+
+  SCREENS.mock = function(R){
+    var skill = R.p[1] || 'listening';
+    var m = mockById(skill);
+    if(!m) return window.TOPBAR('المحاكاة','',true)+'<div class="page"><div class="card">المحاكاة مش موجودة</div></div>';
+    MK.id = skill;
+    var st = store(skill);
+    var h = window.TOPBAR('محاكاة كاملة', m.title.replace('محاكاة كاملة — ',''), true);
+    h += '<div class="page">';
+
+    if(!st.done && !MK.run){
+      h += '<div class="hero"><h1 style="font-size:20px">'+esc(m.title)+'</h1><div class="sub">آيلتس أكاديمي · '+m.minutes+' دقيقة</div></div>';
+      h += '<div class="card" style="margin-top:12px"><div class="small" style="line-height:1.9">'+esc(m.introAr)+'</div></div>';
+      if(skill==='writing'||skill==='speaking'){
+        h += '<div class="card flat"><div class="small muted">بعد ما تخلص، هيظهرلك إجابة نموذجية وقايمة تقييم ذاتي بأربع معايير رسمية، تقيس نفسك بيها.</div></div>';
+      } else {
+        h += '<div class="card flat"><div class="small muted">التصحيح بعد التسليم زي الامتحان: مفيش تصحيح فوري لكل سؤال.</div></div>';
+      }
+      h += '<button class="btn" style="margin-top:14px" onclick="MK_START()">ابدأ المحاكاة</button>';
+      h += '</div>';
+      return h;
+    }
+
+    if(!st.done && MK.run){
+      h += '<div class="card flat"><div class="row"><div class="grow small muted">الوقت الباقي</div><span class="timer" id="mkclock">'+fmt(MK.left)+'</span></div></div>';
+      if(skill==='listening'){
+        m.sections.forEach(function(s,si){
+          h += '<div class="sec"><h2>القسم '+(si+1)+'</h2><span class="more">Part '+s.part+'</span></div>';
+          h += '<div class="card"><div class="row"><div class="grow"><b class="small">'+esc(s.title)+'</b><div class="small muted">'+esc(s.typeAr)+'</div></div>'+
+            window.UI.playBtn(s.audio,'استماع · '+s.title,'Part '+s.part,'solid')+'</div></div>';
+          s.questions.forEach(function(q,qi){ h += mkQ(q, 's'+(si+1)+'q'+(qi+1)); });
+        });
+      }
+      if(skill==='reading'){
+        m.passages.forEach(function(p,pi){
+          h += '<div class="sec"><h2>النص '+(pi+1)+'</h2><span class="more">'+p.questions.length+' سؤال</span></div>';
+          h += '<div class="passage"><div class="en">'+esc(p.passage_en)+'</div><div class="ar">'+esc(p.passage_ar)+'</div></div>';
+          p.questions.forEach(function(q,qi){ h += mkQ(q, 'p'+(pi+1)+'q'+(qi+1)); });
+        });
+      }
+      if(skill==='writing'){
+        m.tasks.forEach(function(t,ti){
+          h += '<div class="sec"><h2>Task '+t.task+'</h2><span class="more">'+t.minWords+' كلمة+</span></div>';
+          h += '<div class="card"><div class="ex">'+esc(t.prompt_en)+'<span class="ar">'+esc(t.prompt_ar)+'</span></div>';
+          if(t.data){
+            h += '<div class="tbl" dir="ltr" style="margin-top:10px"><table><thead><tr>';
+            t.data.head.forEach(function(c){ h += '<th>'+esc(c)+'</th>'; });
+            h += '</tr></thead><tbody>';
+            t.data.rows.forEach(function(r){ h += '<tr>'+r.map(function(c){ return '<td>'+esc(c)+'</td>'; }).join('')+'</tr>'; });
+            h += '</tbody></table></div>';
+          }
+          h += '<textarea class="inp" style="margin-top:10px;min-height:150px;direction:ltr;text-align:left" placeholder="Write your answer here" oninput="MK_TEXT(\'t'+t.task+'\',this.value)">'+esc((st.text||{})['t'+t.task]||'')+'</textarea>';
+          h += '<div class="small muted" style="margin-top:6px">عدد الكلمات: '+((st.text||{})['t'+t.task]||'').trim().split(/\s+/).filter(Boolean).length+'</div></div>';
+        });
+      }
+      if(skill==='speaking'){
+        m.parts.forEach(function(p){
+          h += '<div class="sec"><h2>Part '+p.part+'</h2><span class="more">'+(p.part===2?'كارت':'أسئلة')+'</span></div>';
+          if(p.cue){
+            h += '<div class="card"><div class="ex">'+esc(p.cue.en)+'<span class="ar">'+esc(p.cue.ar)+'</span></div>'+
+              '<div class="row" style="margin-top:10px"><span class="badge">تحضير '+(p.prep||60)+' ث</span><span class="badge">كلام '+(p.talk||120)+' ث</span></div></div>';
+          }
+          (p.questions||[]).forEach(function(q){
+            h += '<div class="card flat"><div class="row"><div class="grow"><b style="direction:ltr;display:block;text-align:right;font-size:16px">'+esc(q.en)+'</b><span class="small muted">'+esc(q.ar)+'</span></div>'+window.UI.playBtn(q.en,q.en,q.ar)+'</div></div>';
+          });
+        });
+        h += '<div class="card flat"><div class="small muted">سجّل صوتك بموبايلك وأنت بتتكلم، وسمّع نفسك بعدين. مفيش تسجيل جوه التطبيق.</div></div>';
+      }
+      h += '<button class="btn" style="margin:16px 0" onclick="MK_SUBMIT()">سلّم المحاكاة</button>';
+      h += '</div>';
+      if(!MK.t){ MK.t = setInterval(function(){ MK_TICK(); }, 1000); }
+      return h;
+    }
+
+    /* نتيجة */
+    h += '<div class="hero"><h1 style="font-size:19px">'+esc(m.title)+'</h1><div class="sub">خلصت</div></div>';
+    if(st.score!=null){
+      h += '<div class="card"><div class="row"><div class="grow"><b>النتيجة</b><div class="small muted">'+st.score.c+' من '+st.score.t+'</div></div><div style="font-size:26px;font-weight:700;color:var(--gold-2)">'+Math.round(st.score.c/st.score.t*100)+'%</div></div></div>';
+      if(st.wrong && st.wrong.length){
+        h += '<div class="sec"><h2>اللي محتاج مراجعة</h2><span class="more">'+st.wrong.length+'</span></div>';
+        st.wrong.forEach(function(w){
+          h += '<div class="card flat"><div class="small muted">'+esc(w.q)+'</div><div class="small" style="margin-top:4px">الإجابة الصح: <b style="direction:ltr;display:inline-block">'+esc(w.a)+'</b></div></div>';
+        });
+      }
+    }
+    if(skill==='writing'||skill==='speaking'){
+      h += '<div class="sec"><h2>الإجابة النموذجية</h2><span class="more">نموذج</span></div>';
+      if(skill==='writing'){
+        m.tasks.forEach(function(t){
+          h += '<div class="card"><div class="small muted">Task '+t.task+'</div><div class="ex" style="margin-top:6px">'+esc(t.model)+'</div></div>';
+        });
+      } else {
+        m.parts.forEach(function(p){
+          h += '<div class="card"><div class="small muted">Part '+p.part+'</div><div class="ex" style="margin-top:6px">'+esc(p.model)+'</div></div>';
+        });
+      }
+      h += '<div class="sec"><h2>قيّم نفسك</h2><span class="more">٤ معايير</span></div>';
+      h += '<div class="card flat"><div class="small muted">المعايير دي هي نفس معايير التصحيح الرسمية في آيلتس. علّم على اللي قدرت تعمله فعلاً.</div></div>';
+      m.criteria.forEach(function(c,ci){
+        var row = (m.checks||[])[ci]||[];
+        h += '<div class="card"><b class="small">'+esc(c)+'</b>';
+        row.forEach(function(s,si){
+          var key = ci+'-'+si, on = st.chk[key];
+          h += '<button class="opt '+(on?'on':'')+'" style="margin-top:8px" onclick="MK_CHK(\''+key+'\')"><span class="k">'+(on?'✓':'')+'</span><span>'+esc(s)+'</span></button>';
+        });
+        h += '</div>';
+      });
+      var total=0, got=0;
+      m.criteria.forEach(function(c,ci){ ((m.checks||[])[ci]||[]).forEach(function(s,si){ total++; if(st.chk[ci+'-'+si]) got++; }); });
+      h += '<div class="card"><div class="row"><div class="grow small muted">اللي قدرت تعمله</div><b style="color:var(--gold-2)">'+got+' / '+total+'</b></div><div style="margin-top:8px">'+window.UI.bar(total?got/total*100:0)+'</div></div>';
+    }
+    h += '<button class="btn" style="margin:16px 0" onclick="MK_RESET()">أعد المحاكاة</button>';
+    h += '</div>';
+    return h;
+  };
+
+  window.MK_START = function(){
+    var m = mockById(MK.id); var st = store(MK.id);
+    st.ans = {}; st.done = false; st.score = null; st.wrong = [];
+    MK.left = (m.minutes||30)*60; MK.run = true;
+    if(MK.t) clearInterval(MK.t);
+    MK.t = setInterval(MK_TICK, 1000);
+    window.RENDER();
+  };
+  window.MK_TICK = function(){
+    MK.left--;
+    var c = document.getElementById('mkclock'); if(c) c.textContent = fmt(Math.max(0,MK.left));
+    if(MK.left<=0){ clearInterval(MK.t); MK.t=null; MK_SUBMIT(); }
+  };
+  window.MK_TYPE = function(k,v){ store(MK.id).ans[k]=v; };
+  window.MK_TEXT = function(k,v){ var st=store(MK.id); st.text[k]=v; window.SAVE(); };
+  window.MK_PICK = function(k,v){ store(MK.id).ans[k]=v; window.RENDER(); };
+  window.MK_CHK = function(k){ var st=store(MK.id); st.chk[k]=!st.chk[k]; window.SAVE(); window.RENDER(); };
+  window.MK_SUBMIT = function(){
+    var m = mockById(MK.id), st = store(MK.id);
+    if(MK.t){ clearInterval(MK.t); MK.t=null; }
+    MK.run = false;
+    var all=[], score=0, wrong=[];
+    function walk(list, pref){
+      list.forEach(function(item, i){
+        (item.questions||[]).forEach(function(q, qi){
+          var key = pref+(i+1)+'q'+(qi+1);
+          all.push({key:key,q:q});
+        });
+      });
+    }
+    if(MK.id==='listening') walk(m.sections,'s');
+    if(MK.id==='reading') walk(m.passages,'p');
+    if(all.length){
+      all.forEach(function(it){
+        var v = st.ans[it.key];
+        if(correct(it.q, v)) score++;
+        else wrong.push({q:it.q.q, a:(it.q.type==='mcq'? (it.q.opts||[])[it.q.a] : it.q.a)});
+      });
+      st.score = {c:score, t:all.length};
+      st.wrong = wrong.slice(0,40);
+      var prev = (window.ST.scores||{})[MK.id];
+      if(!prev || score>prev.c) window.ST.scores[MK.id] = {c:score, t:all.length, at:Date.now()};
+    }
+    st.done = true; window.SAVE(); window.COUNT_DAY && window.COUNT_DAY();
+    if(typeof window.toast==='function') window.toast('تم التسليم');
+    window.RENDER();
+  };
+  window.MK_RESET = function(){
+    var st = store(MK.id);
+    st.done=false; st.score=null; st.wrong=[]; st.chk={}; st.ans={}; st.text={};
+    MK.run=false; window.SAVE(); window.RENDER();
+  };
 })();
 
 </script>
