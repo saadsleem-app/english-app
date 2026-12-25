@@ -321,7 +321,7 @@ window.DATA = {
     { id:'fnd', code:'F1', name:'تأسيس آيلتس', en:'IELTS Foundation', note:'الأساس: مفردات وقواعد ونطق', band:'A2 → B1 · هدف ٤٫٠–٤٫٥', units:12 },
     { id:'b5',  code:'B5', name:'آيلتس ٥ – ٥٫٥', en:'IELTS 5.0–5.5', note:'تدريب آيلتس حقيقي', band:'B1 → B2 · هدف ٥٫٠–٥٫٥', units:10 },
     { id:'b6',  code:'B6', name:'آيلتس ٦ – ٦٫٥', en:'IELTS 6.0–6.5', note:'تثبيت مستوى الجامعات', band:'B2 · هدف ٦٫٠–٦٫٥', units:10 },
-    { id:'b7',  code:'B7', name:'آيلتس ٧+', en:'IELTS 7.0+', note:'مستوى متقدم وأكاديمي', band:'C1 · هدف ٧٫٠+', units:10 }
+    { id:'b7',  code:'B7', name:'آيلتس ٧ وطالع', en:'IELTS 7.0+', note:'مستوى متقدم وأكاديمي', band:'C1 · هدف ٧٫٠ وطالع', units:10 }
   ],
 
   units: [
@@ -3507,7 +3507,8 @@ window.MOCKS = [
     rows.forEach(function(r,i){
       var anc = rows.length>1 ? (i===0?'start':(i===rows.length-1?'end':'middle')) : 'middle';
       var lx = i===0 ? L : (i===rows.length-1 ? (W-R) : X(i));
-      s += '<text x="'+lx.toFixed(1)+'" y="'+(T+ih+16)+'" font-size="9.5" fill="#6B6152" text-anchor="'+anc+'">'+String(r[0]).slice(0,13)+'</text>';
+      var perL = Math.max(9, Math.floor((iw/rows.length)/4.9));
+      s += '<text x="'+lx.toFixed(1)+'" y="'+(T+ih+16)+'" font-size="9" fill="#6B6152" text-anchor="'+anc+'">'+String(r[0]).slice(0,perL)+'</text>';
     });
     // lines
     series.forEach(function(se){
@@ -3553,7 +3554,8 @@ window.MOCKS = [
         var bh=(v/max)*ih, x=gx-(series.length*barW)/2+j*barW, y=T+ih-bh;
         s += '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="'+se.color+'" rx="2"/>';
       });
-      s += '<text x="'+gx.toFixed(1)+'" y="'+(T+ih+16)+'" font-size="9.5" fill="#6B6152" text-anchor="middle">'+String(r[0]).slice(0,12)+'</text>';
+      var perB = Math.max(9, Math.floor(groupW/4.9));
+      s += '<text x="'+gx.toFixed(1)+'" y="'+(T+ih+16)+'" font-size="9" fill="#6B6152" text-anchor="middle">'+String(r[0]).slice(0,perB)+'</text>';
     });
     s += '<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="#B8AD98" stroke-width="1.2"/>';
     series.forEach(function(se,i){
@@ -4309,7 +4311,7 @@ SCREENS.home = function(){
     {t:'وحدة جديدة', s:esc(firstUnit? firstUnit.title : ''), h:'#/lesson/'+(firstUnit?firstUnit.id:''), ok:false},
     {t:'تمرين مهارة', s:'استماع أو قراءة', h:'#/practice', ok:false}
   ];
-  h += '<div class="sec"><h2>خطة النهاردة</h2><span class="more">'+todayN+'/'+goal+'</span></div>';
+  h += '<div class="sec"><h2>خطة النهاردة</h2><span class="more">'+todayN+' من '+goal+'</span></div>';
   h += '<div class="list">';
   plan.forEach(function(p,i){
     h += '<a class="li" href="'+p.h+'"><span class="ic">'+(i+1)+'</span><span class="tx"><b>'+p.t+'</b><span>'+p.s+'</span></span>'+
@@ -4347,7 +4349,7 @@ SCREENS.lessons = function(){
       '<span class="val">'+(p.done?'✓':p.pct+'%')+'</span></a>';
   });
   h += '</div>';
-  h += '<div class="small muted" style="margin-top:12px;line-height:1.8">الهيكل: ١٢ وحدة في التأسيس، و١٠ وحدات في كل مستوى من ٥–٥٫٥ و٦–٦٫٥ و٧+، وكل وحدة فيها مفردات وقواعد ونطق وتمرين.</div>';
+  h += '<div class="small muted" style="margin-top:12px;line-height:1.8">الهيكل: ١٢ وحدة في التأسيس، و١٠ وحدات في كل مستوى من المستويات التلاتة اللي بعده، وكل وحدة فيها مفردات وقواعد ونطق وتمرين.</div>';
   h += '</div>';
   return h;
 };
