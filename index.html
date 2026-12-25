@@ -1417,16 +1417,543 @@ window.L2_META = {
 
 </script>
 <script>
+window.L2_UNITS_B = [
+{ id:'b5u6', lvl:'b5', no:6, title:'السفر والسياحة', en:'Travel and tourism',
+  goal:'تحجز رحلة وتفهم إعلان فندق وتحكي عن رحلة حصلت لك.',
+  vocab:[
+   {id:'b5w71', en:'book', ar:'يحجز', ipa:'/bʊk/', pos:'verb', ex_en:'I booked the hotel two weeks ago.', ex_ar:'حجزت الفندق من أسبوعين.'},
+   {id:'b5w72', en:'flight', ar:'رحلة جوية', ipa:'/flaɪt/', pos:'noun', ex_en:'My flight leaves at seven in the morning.', ex_ar:'رحلتي بتطلع الساعة سبعة الصبح.'},
+   {id:'b5w73', en:'luggage', ar:'شنط السفر', ipa:'/ˈlʌɡɪdʒ/', pos:'noun', ex_en:'My luggage was too heavy.', ex_ar:'شنطتي كانت تقيلة أوي.'},
+   {id:'b5w74', en:'boarding pass', ar:'تصريح صعود الطيارة', ipa:'/ˈbɔːdɪŋ pɑːs/', pos:'noun', ex_en:'Show your boarding pass at the gate.', ex_ar:'وريهم تصريح الصعود عند البوابة.'},
+   {id:'b5w75', en:'delay', ar:'تأخير', ipa:'/dɪˈleɪ/', pos:'noun', ex_en:'There was a two-hour delay.', ex_ar:'كان فيه تأخير ساعتين.'},
+   {id:'b5w76', en:'refund', ar:'استرداد الفلوس', ipa:'/ˈriːfʌnd/', pos:'noun', ex_en:'I asked for a refund for the cancelled tour.', ex_ar:'طلبت استرداد فلوس الرحلة اللي اتلغت.'},
+   {id:'b5w77', en:'sightseeing', ar:'زيارة المعالم', ipa:'/ˈsaɪtsiːɪŋ/', pos:'noun', ex_en:'We went sightseeing in the old town.', ex_ar:'رحنا نزور معالم البلد القديمة.'},
+   {id:'b5w78', en:'guidebook', ar:'كتاب دليل', ipa:'/ˈɡaɪdbʊk/', pos:'noun', ex_en:'The guidebook lists the best museums.', ex_ar:'كتاب الدليل فيه أحسن المتاحف.'},
+   {id:'b5w79', en:'view', ar:'منظر', ipa:'/vjuː/', pos:'noun', ex_en:'The room has a view of the sea.', ex_ar:'الأوضة منظرها على البحر.'},
+   {id:'b5w80', en:'crowded', ar:'مزدحم', ipa:'/ˈkraʊdɪd/', pos:'adj', ex_en:'The beach was crowded in August.', ex_ar:'الشاطئ كان مزدحم في أغسطس.'},
+   {id:'b5w81', en:'affordable', ar:'في متناول الإيد', ipa:'/əˈfɔːdəbl/', pos:'adj', ex_en:'We found an affordable hotel near the station.', ex_ar:'لقينا فندق سعره معقول جنب المحطة.'},
+   {id:'b5w82', en:'itinerary', ar:'برنامج الرحلة', ipa:'/aɪˈtɪnərəri/', pos:'noun', ex_en:'The itinerary includes three cities.', ex_ar:'برنامج الرحلة فيه تلات مدن.'},
+   {id:'b5w83', en:'destination', ar:'مكان الوصول', ipa:'/ˌdestɪˈneɪʃn/', pos:'noun', ex_en:'Our final destination was Aswan.', ex_ar:'آخر مكان وصلناه كان أسوان.'},
+   {id:'b5w84', en:'accommodation', ar:'مكان الإقامة', ipa:'/əˌkɒməˈdeɪʃn/', pos:'noun', ex_en:'The price includes accommodation and breakfast.', ex_ar:'السعر شامل الإقامة والفطار.'}
+  ],
+  grammar:{ id:'b5g6', title:'التعبير عن عادة قديمة', note:'للعادة اللي كانت موجودة زمان وبقت خلاص، بنستخدم صيغة خاصة، وللأفعال اللي مش بتستمر معاها بنستخدم كلمة تانية.',
+   form:'used to + infinitive (habits/states) · would + infinitive (repeated actions only)',
+   ex:[{en:'I used to travel by bus every summer.', ar:'كنت بسافر بالأتوبيس كل صيف.'},{en:'She would visit her grandmother every Friday.', ar:'كانت بتزور جدتها كل جمعة.'}],
+   ex_q:{q:'He ___ play football when he was young.', opts:['used to','use to','is used to'], a:0} },
+  pron:{ id:'b5p6', title:'الأصوات الضعيفة', note:'في الكلام السريع فيه كلمات بتتقصر لصوت واحد خفيف، وده اللي بيخلي الإنجليزي مسموع بسرعة.', eg:'can /kən/ · could /kəd/ · to /tə/ · and /ən/',
+   items:[{w:'can',ar:'يقدر'},{w:'could',ar:'كان يقدر'},{w:'and',ar:'و'}] } },
+{ id:'b5u7', lvl:'b5', no:7, title:'الإعلام والأخبار', en:'Media and news',
+  goal:'تفهم خبر وتناقش فكرة إعلامية وتكتب مقال عن مميزات وعيوب.',
+  vocab:[
+   {id:'b5w85', en:'headline', ar:'عنوان الخبر', ipa:'/ˈhedlaɪn/', pos:'noun', ex_en:'The headline was on every website.', ex_ar:'الخبر كان عنوانه على كل المواقع.'},
+   {id:'b5w86', en:'broadcast', ar:'بث / يبث', ipa:'/ˈbrɔːdkɑːst/', pos:'noun', ex_en:'The broadcast started at nine.', ex_ar:'البث بدأ الساعة تسعة.'},
+   {id:'b5w87', en:'journalist', ar:'صحفي', ipa:'/ˈdʒɜːnəlɪst/', pos:'noun', ex_en:'A journalist interviewed the mayor.', ex_ar:'صحفي عمل مقابلة مع المحافظ.'},
+   {id:'b5w88', en:'source', ar:'مصدر', ipa:'/sɔːs/', pos:'noun', ex_en:'Check the source before you share the story.', ex_ar:'اتأكد من المصدر قبل ما تنشر الخبر.'},
+   {id:'b5w89', en:'reliable', ar:'موثوق', ipa:'/rɪˈlaɪəbl/', pos:'adj', ex_en:'This website is not reliable.', ex_ar:'الموقع ده مش موثوق.'},
+   {id:'b5w90', en:'bias', ar:'تحيز', ipa:'/ˈbaɪəs/', pos:'noun', ex_en:'The report shows a clear bias.', ex_ar:'التقرير فيه تحيز واضح.'},
+   {id:'b5w91', en:'advertise', ar:'يعلن / يعلن عن', ipa:'/ˈædvətaɪz/', pos:'verb', ex_en:'They advertise on social media.', ex_ar:'هما بيعلنوا على السوشيال ميديا.'},
+   {id:'b5w92', en:'audience', ar:'الجمهور', ipa:'/ˈɔːdiəns/', pos:'noun', ex_en:'The programme has a young audience.', ex_ar:'البرنامج جمهوره شباب.'},
+   {id:'b5w93', en:'update', ar:'تحديث', ipa:'/ˈʌpdeɪt/', pos:'noun', ex_en:'We get a news update every hour.', ex_ar:'بيوصلنا تحديث أخبار كل ساعة.'},
+   {id:'b5w94', en:'influence', ar:'يأثر في', ipa:'/ˈɪnfluəns/', pos:'verb', ex_en:'Adverts influence what people buy.', ex_ar:'الإعلانات بتأثر في اللي الناس بتشتريه.'},
+   {id:'b5w95', en:'misleading', ar:'مضلل', ipa:'/ˌmɪsˈliːdɪŋ/', pos:'adj', ex_en:'The photo was misleading.', ex_ar:'الصورة كانت مضللة.'},
+   {id:'b5w96', en:'press', ar:'الصحافة', ipa:'/pres/', pos:'noun', ex_en:'The press waited outside the court.', ex_ar:'الصحافة استنت بره المحكمة.'},
+   {id:'b5w97', en:'subscribe', ar:'يشترك', ipa:'/səbˈskraɪb/', pos:'verb', ex_en:'I subscribe to two newspapers.', ex_ar:'مشترك في جريدتين.'},
+   {id:'b5w98', en:'coverage', ar:'تغطية', ipa:'/ˈkʌvərɪdʒ/', pos:'noun', ex_en:'The coverage of the match was excellent.', ex_ar:'تغطية الماتش كانت ممتازة.'}
+  ],
+  grammar:{ id:'b5g7', title:'الكلام المنقول', note:'لما تحكي كلام حد قاله، الفعل بيرجع خطوة للورا، والضمائر بتتغير حسب اللي بيحكي.',
+   form:'He said (that) he was tired. · She told me she had finished.',
+   ex:[{en:'He said he would call later.', ar:'قال إنه هيتصل بعدين.'},{en:'She told me she had seen the film.', ar:'قالتلي إنها شافت الفيلم.'}],
+   ex_q:{q:'He said he ___ busy that day.', opts:['was','is','be'], a:0} },
+  pron:{ id:'b5p7', title:'النبر للتأكيد', note:'لما تحب تأكد على كلمة معينة، بتضرب عليها نبر أقوى، والمعنى بيتغير حسب الكلمة اللي اتأكدت.', eg:'I said THAT book (not this one) · I SAID that book (I did not write it)',
+   items:[{w:'I said that book',ar:'أنا قلت الكتاب ده'},{w:'not this one',ar:'مش ده'}] } },
+{ id:'b5u8', lvl:'b5', no:8, title:'المدن والمواصلات', en:'Cities and transport',
+  goal:'تتكلم عن مواصلات مدينتك وتفهم جدول وتوصف أرقام في Task 1.',
+  vocab:[
+   {id:'b5w99', en:'commute', ar:'رحلة الرواح والجيئة', ipa:'/kəˈmjuːt/', pos:'verb', ex_en:'I commute by metro every day.', ex_ar:'بروح وأجي بالمترو كل يوم.'},
+   {id:'b5w100', en:'congestion', ar:'زحمة مرورية', ipa:'/kənˈdʒestʃən/', pos:'noun', ex_en:'Congestion is worst at eight in the morning.', ex_ar:'الزحمة أسوأ الساعة تمانية الصبح.'},
+   {id:'b5w101', en:'pedestrian', ar:'مارة', ipa:'/pəˈdestriən/', pos:'noun', ex_en:'The street is closed to pedestrians.', ex_ar:'الشارع مقفول على المارة.'},
+   {id:'b5w102', en:'fare', ar:'أجرة', ipa:'/feə/', pos:'noun', ex_en:'The bus fare went up last month.', ex_ar:'أجرة الأتوبيس غليت الشهر اللي فات.'},
+   {id:'b5w103', en:'route', ar:'خط سير', ipa:'/ruːt/', pos:'noun', ex_en:'This route is faster in the evening.', ex_ar:'خط السير ده أسرع بالليل.'},
+   {id:'b5w104', en:'cycle lane', ar:'حارة عجل', ipa:'/ˈsaɪkl leɪn/', pos:'noun', ex_en:'The city added a new cycle lane.', ex_ar:'المدينة عملت حارة عجل جديدة.'},
+   {id:'b5w105', en:'suburb', ar:'ضاحية', ipa:'/ˈsʌbɜːb/', pos:'noun', ex_en:'They live in a quiet suburb.', ex_ar:'ساكنين في ضاحية هادية.'},
+   {id:'b5w106', en:'crowded', ar:'زحمة (ناس)', ipa:'/ˈkraʊdɪd/', pos:'adj', ex_en:'The metro is crowded at six.', ex_ar:'المترو زحمة الساعة ستة.'},
+   {id:'b5w107', en:'punctual', ar:'ملتزم بالمواعيد', ipa:'/ˈpʌŋktʃuəl/', pos:'adj', ex_en:'The trains are usually punctual.', ex_ar:'القطارات عادة بتيجي في ميعادها.'},
+   {id:'b5w108', en:'lane', ar:'حارة', ipa:'/leɪn/', pos:'noun', ex_en:'Stay in the right lane.', ex_ar:'خليك في الحارة اليمين.'},
+   {id:'b5w109', en:'terminal', ar:'محطة النهاية', ipa:'/ˈtɜːmɪnl/', pos:'noun', ex_en:'The bus terminal is near the market.', ex_ar:'محطة الأتوبيس جنب السوق.'},
+   {id:'b5w110', en:'network', ar:'شبكة', ipa:'/ˈnetwɜːk/', pos:'noun', ex_en:'The metro network covers the whole city.', ex_ar:'شبكة المترو بتغطي المدينة كلها.'},
+   {id:'b5w111', en:'reduce', ar:'يقلل', ipa:'/rɪˈdjuːs/', pos:'verb', ex_en:'New buses reduce waiting time.', ex_ar:'الأتوبيسات الجديدة بتقلل وقت الانتظار.'},
+   {id:'b5w112', en:'infrastructure', ar:'بنية تحتية', ipa:'/ˈɪnfrəstrʌktʃə/', pos:'noun', ex_en:'The government spends a lot on infrastructure.', ex_ar:'الحكومة بتصرف كتير على البنية التحتية.'}
+  ],
+  grammar:{ id:'b5g8', title:'الجمل الواصلة', note:'بنوصل معلومة عن الاسم بجملة تانية، والكلمة اللي بتربط بتتغير حسب الاسم: عاقل أو غير عاقل أو ملكية.',
+   form:'who (people) · which (things) · whose (possession) · where (places)',
+   ex:[{en:'The man who drives the bus is my uncle.', ar:'الراجل اللي بيسوق الأتوبيس عمي.'},{en:'The station which opened last year is very clean.', ar:'المحطة اللي اتفتحت السنة اللي فاتت نضيفة جدًا.'}],
+   ex_q:{q:'The woman ___ car was stolen called the police.', opts:['whose','who','which'], a:0} },
+  pron:{ id:'b5p8', title:'صوتان متشابهان', note:'صوت بيطلع بشفايف مدورة شوية، وصوت تاني أقرب للتاء والشين مع بعض.', eg:'ship /ʃ/ · chip /tʃ/ · share /ʃ/ · chair /tʃ/',
+   items:[{w:'ship',ar:'سفينة'},{w:'chip',ar:'شيبسي / شريحة'},{w:'share',ar:'يشارك'}] } },
+{ id:'b5u9', lvl:'b5', no:9, title:'العمل الحر والمشاريع', en:'Freelancing and business',
+  goal:'تتكلم عن شغلك الحر وتفهم عميل وتكتب مقال عن مشكلة وحل.',
+  vocab:[
+   {id:'b5w113', en:'freelance', ar:'عمل حر', ipa:'/ˈfriːlɑːns/', pos:'adj', ex_en:'She works as a freelance designer.', ex_ar:'هي بتشتغل مصممة عمل حر.'},
+   {id:'b5w114', en:'client', ar:'عميل', ipa:'/ˈklaɪənt/', pos:'noun', ex_en:'The client asked for two more changes.', ex_ar:'العميل طلب تعديلين كمان.'},
+   {id:'b5w115', en:'invoice', ar:'فاتورة', ipa:'/ˈɪnvɔɪs/', pos:'noun', ex_en:'Send the invoice after you finish the job.', ex_ar:'ابعت الفاتورة بعد ما تخلص الشغل.'},
+   {id:'b5w116', en:'deadline', ar:'آخر ميعاد', ipa:'/ˈdedlaɪn/', pos:'noun', ex_en:'The deadline is Friday at noon.', ex_ar:'آخر ميعاد يوم الجمعة الضهر.'},
+   {id:'b5w117', en:'negotiate', ar:'يتفاوض', ipa:'/nɪˈɡəʊʃieɪt/', pos:'verb', ex_en:'We negotiated a better price.', ex_ar:'تفاوضنا على سعر أحسن.'},
+   {id:'b5w118', en:'portfolio', ar:'ملف أعمال', ipa:'/pɔːtˈfəʊliəʊ/', pos:'noun', ex_en:'My portfolio has five projects.', ex_ar:'ملف أعمالي فيه خمس مشاريع.'},
+   {id:'b5w119', en:'income', ar:'دخل', ipa:'/ˈɪnkʌm/', pos:'noun', ex_en:'His income changes every month.', ex_ar:'دخله بيتغير كل شهر.'},
+   {id:'b5w120', en:'expenses', ar:'مصاريف', ipa:'/ɪkˈspensɪz/', pos:'noun', ex_en:'Keep a record of your expenses.', ex_ar:'سجل مصاريفك.'},
+   {id:'b5w121', en:'contract', ar:'عقد', ipa:'/ˈkɒntrækt/', pos:'noun', ex_en:'Read the contract before you sign.', ex_ar:'اقرا العقد قبل ما تمضي.'},
+   {id:'b5w122', en:'reliable', ar:'بيعتمد عليه', ipa:'/rɪˈlaɪəbl/', pos:'adj', ex_en:'Clients want reliable people.', ex_ar:'العملاء عايزين ناس يتعتمد عليها.'},
+   {id:'b5w123', en:'skill', ar:'مهارة', ipa:'/skɪl/', pos:'noun', ex_en:'Writing is a skill you can learn.', ex_ar:'الكتابة مهارة تقدر تتعلمها.'},
+   {id:'b5w124', en:'market', ar:'سوق', ipa:'/ˈmɑːkɪt/', pos:'noun', ex_en:'The market for online lessons is big.', ex_ar:'سوق الدروس الأونلاين كبير.'},
+   {id:'b5w125', en:'profit', ar:'ربح', ipa:'/ˈprɒfɪt/', pos:'noun', ex_en:'The project made a small profit.', ex_ar:'المشروع عمل ربح صغير.'},
+   {id:'b5w126', en:'refer', ar:'يرشح / يحيل', ipa:'/rɪˈfɜː/', pos:'verb', ex_en:'A friend referred me to this client.', ex_ar:'صاحبي رشحني للعميل ده.'}
+  ],
+  grammar:{ id:'b5g9', title:'الاحتمال والاحتمال البعيد', note:'لما مش متأكد من حاجة بنستخدم أفعال مساعدة بتخفف التأكيد، وكل واحد فيهم درجة تأكيد مختلفة.',
+   form:'may (about 50%) · might (less sure) · could (possible) · must (almost certain)',
+   ex:[{en:'He may accept the offer.', ar:'يمكن يقبل العرض.'},{en:'It might rain tomorrow, so take an umbrella.', ar:'يمكن تمطر بكرة، فخد شمسية.'}],
+   ex_q:{q:'She ___ be at home now, but I am not sure.', opts:['might','must','is'], a:0} },
+  pron:{ id:'b5p9', title:'صوتان آخريان', note:'صوت بيطلع زي الجيم المصرية، وصوت تاني زي الياء الساكنة في آخر الكلمة.', eg:'job /dʒ/ · yes /j/ · project /dʒ/ · year /j/',
+   items:[{w:'job',ar:'شغل'},{w:'yes',ar:'أيوة'},{w:'project',ar:'مشروع'}] } },
+{ id:'b5u10', lvl:'b5', no:10, title:'العلاقات والمجتمع', en:'Relationships and society',
+  goal:'تتكلم عن العيلة والجيران وتفهم نص اجتماعي وتوصف نسب في Task 1.',
+  vocab:[
+   {id:'b5w127', en:'neighbour', ar:'جار', ipa:'/ˈneɪbə/', pos:'noun', ex_en:'Our neighbour helps us with the shopping.', ex_ar:'جارنا بيساعدنا في الشرا.'},
+   {id:'b5w128', en:'relative', ar:'قريب', ipa:'/ˈrelətɪv/', pos:'noun', ex_en:'All my relatives came to the wedding.', ex_ar:'كل قرايبي جم الفرح.'},
+   {id:'b5w129', en:'generation', ar:'جيل', ipa:'/ˌdʒenəˈreɪʃn/', pos:'noun', ex_en:'Three generations live in that house.', ex_ar:'تلات أجيال ساكنين في البيت ده.'},
+   {id:'b5w130', en:'community', ar:'مجتمع محلي', ipa:'/kəˈmjuːnəti/', pos:'noun', ex_en:'The community centre opens every day.', ex_ar:'مركز المجتمع بيفتح كل يوم.'},
+   {id:'b5w131', en:'volunteer', ar:'متطوع', ipa:'/ˌvɒlənˈtɪə/', pos:'noun', ex_en:'My sister works as a volunteer.', ex_ar:'أختي بتشتغل متطوعة.'},
+   {id:'b5w132', en:'support', ar:'يدعم', ipa:'/səˈpɔːt/', pos:'verb', ex_en:'Families support each other in hard times.', ex_ar:'العيل بتدعم بعض في الأوقات الصعبة.'},
+   {id:'b5w133', en:'trust', ar:'ثقة', ipa:'/trʌst/', pos:'noun', ex_en:'Trust is the base of any friendship.', ex_ar:'الثقة أساس أي صداقة.'},
+   {id:'b5w134', en:'argue', ar:'يتخانق', ipa:'/ˈɑːɡjuː/', pos:'verb', ex_en:'They argue about money sometimes.', ex_ar:'بيتخانقوا على الفلوس ساعات.'},
+   {id:'b5w135', en:'share', ar:'يشارك', ipa:'/ʃeə/', pos:'verb', ex_en:'We share the same flat.', ex_ar:'إحنا ساكنين في نفس الشقة.'},
+   {id:'b5w136', en:'respect', ar:'احترام', ipa:'/rɪˈspekt/', pos:'noun', ex_en:'Children should show respect to older people.', ex_ar:'الأطفال لازم يحترموا الكبار.'},
+   {id:'b5w137', en:'lonely', ar:'وحيد', ipa:'/ˈləʊnli/', pos:'adj', ex_en:'Old people can feel lonely in big cities.', ex_ar:'كبار السن ممكن يحسوا بالوحدة في المدن الكبيرة.'},
+   {id:'b5w138', en:'raise', ar:'يربي', ipa:'/reɪz/', pos:'verb', ex_en:'They raised four children in a small flat.', ex_ar:'ربوا أربع أطفال في شقة صغيرة.'},
+   {id:'b5w139', en:'society', ar:'مجتمع', ipa:'/səˈsaɪəti/', pos:'noun', ex_en:'Society is changing fast.', ex_ar:'المجتمع بيتغير بسرعة.'},
+   {id:'b5w140', en:'relationship', ar:'علاقة', ipa:'/rɪˈleɪʃnʃɪp/', pos:'noun', ex_en:'She has a good relationship with her father.', ex_ar:'عندها علاقة كويسة بأبوها.'}
+  ],
+  grammar:{ id:'b5g10', title:'أدوات التعريف والنكرة', note:'بنستخدم أداة التنكير أول مرة نتكلم عن حاجة، وأداة التعريف لما تكون معروفة، أو من غيرهم خالص لو بنتكلم عن الجنس عمومًا.',
+   form:'a/an (first mention, countable) · the (known/unique) · no article (general plural or abstract)',
+   ex:[{en:'I met a man yesterday. The man was a doctor.', ar:'قابلت راجل أمس. الراجل ده كان دكتور.'},{en:'Children need respect, not fear.', ar:'الأطفال محتاجين احترام مش خوف.'}],
+   ex_q:{q:'She is ___ nurse at the hospital near my house.', opts:['a','an','the'], a:0} },
+  pron:{ id:'b5p10', title:'ربط الأصوات', note:'لما كلمة بتنتهي بصوت ساكن واللي بعدها بتبدأ بصوت متحرك، الصوتين بيتوصلوا كأنهم كلمة واحدة.', eg:'an apple · turn off · far away · pick it up',
+   items:[{w:'an apple',ar:'تفاحة'},{w:'turn off',ar:'يقفل'},{w:'pick it up',ar:'يلقطه'}] } },
+];
+
+window.L2_META_B = {
+ b5u6:{skill:'القراءة + المحادثة', task:'Reading · matching information + Speaking Part 2 · cue card',
+  taskAr:'مطابقة معلومة بفقرة، وحديث قصير من كارت في Part 2.',
+  canDo:'تحجز رحلة وتفهم إعلان فندق وتحكي عن رحلة حصلت لك.'},
+ b5u7:{skill:'الاستماع + الكتابة', task:'Listening Part 4 · note completion + Writing Task 2 · advantages and disadvantages',
+  taskAr:'تكميل ملاحظات من محاضرة، ومقال مميزات وعيوب في Task 2.',
+  canDo:'تفهم خبر وتناقش فكرة إعلامية وتكتب مقال عن مميزات وعيوب.'},
+ b5u8:{skill:'القراءة + الكتابة', task:'Reading · True/False/Not Given + Writing Task 1 · table',
+  taskAr:'صح/غلط/غير مذكور، ووصف جدول أرقام في Task 1.',
+  canDo:'تتكلم عن مواصلات مدينتك، وتفهم جدول، وتوصف أرقام في Task 1.'},
+ b5u9:{skill:'المحادثة + الكتابة', task:'Speaking Part 2 and 3 · long turn + discussion + Writing Task 2 · problem and solution',
+  taskAr:'حديث طويل وأسئلة مناقشة، ومقال مشكلة وحل في Task 2.',
+  canDo:'تتكلم عن شغلك الحر، وتفهم عميل، وتكتب مقال عن مشكلة وحل.'},
+ b5u10:{skill:'الاستماع + الكتابة', task:'Listening Part 1 · form completion + Writing Task 1 · pie chart',
+  taskAr:'تكميل نموذج من تسجيل قصير، ووصف رسم دائري في Task 1.',
+  canDo:'تتكلم عن العيلة والجيران، وتفهم نص اجتماعي، وتوصف نسب في Task 1.'}
+};
+
+</script>
+<script>
+/* ===== مستوى ٥–٥٫٥ — استماع بشكل آيلتس أكاديمي ===== */
+window.L2_LISTENING = [
+{ id:'b5l1', lvl:'b5', part:1, section:1, title:'التسجيل في صالة رياضة', type:'form', typeAr:'ملء نموذج (Form completion)', ph:false,
+  audio:'Good evening, City Fitness. How can I help? I would like to join the gym, please. Of course. Can I take your full name? Yes, it is Omar Farouk. And your address? Twenty two Nile Street. Thank you. Which membership would you like, monthly or yearly? Monthly, please. That is three hundred and fifty pounds. And do you want the swimming pool included? No, thank you, just the gym. Fine. Can I have your mobile number? Yes, it is zero one one, two three four, five six seven eight. Great. Your first session is on Saturday at ten.',
+  questions:[
+   {q:'الاسم بالكامل', type:'gap', a:'Omar Farouk'},
+   {q:'العنوان', type:'gap', a:'22 Nile Street'},
+   {q:'نوع الاشتراك', type:'gap', a:'monthly'},
+   {q:'السعر بالجنيه', type:'gap', a:'350'},
+   {q:'الحمام مشمول في الاشتراك؟', type:'mcq', opts:['أيوة','لا','بفلوس زيادة'], a:1},
+   {q:'يوم أول حصة', type:'gap', a:'Saturday'}
+  ]},
+{ id:'b5l2', lvl:'b5', part:1, section:1, title:'حجز تذكرة قطار', type:'form', typeAr:'ملء نموذج (Form completion)', ph:false,
+  audio:'Hello, this is the railway booking line. I need two tickets to Alexandria on Friday. Morning or afternoon? The seven thirty morning train, please. Single or return? Return, coming back on Sunday evening. That will be two hundred and forty pounds for two people. Can I have the name for the booking? Yes, Mona Adel. And a phone number? Zero one zero, nine eight seven, six five four three. Thank you. Your booking reference is A X four two nine.',
+  questions:[
+   {q:'مكان الوصول', type:'gap', a:'Alexandria'},
+   {q:'يوم الرجوع', type:'gap', a:'Sunday'},
+   {q:'سعر التذكرتين', type:'gap', a:'240'},
+   {q:'الاسم', type:'gap', a:'Mona Adel'},
+   {q:'نوع التذكرة', type:'mcq', opts:['ذهاب فقط','ذهاب وعودة','شهرية'], a:1},
+   {q:'رقم الحجز', type:'gap', a:'AX429'}
+  ]},
+{ id:'b5l3', lvl:'b5', part:1, section:1, title:'فتح حساب في مكتبة', type:'form', typeAr:'ملء نموذج (Form completion)', ph:false,
+  audio:'Good morning, this is the university library. I would like to open a borrowing account. Are you a student here? Yes, second year engineering. Can I have your student number? It is S four five one two. Your department? Mechanical engineering. How many books can I borrow? Four books for two weeks. If you return them late, the fine is five pounds a day. Can I have your email? Yes, it is s dot ahmed at mail dot com. Thank you. Your card will be ready tomorrow.',
+  questions:[
+   {q:'رقم الطالب', type:'gap', a:'S4512'},
+   {q:'القسم', type:'gap', a:'Mechanical engineering'},
+   {q:'عدد الكتب', type:'gap', a:'4'},
+   {q:'مدة الاستعارة', type:'gap', a:'two weeks'},
+   {q:'غرامة التأخير في اليوم', type:'mcq', opts:['٢ جنيه','٥ جنيه','١٠ جنيه'], a:1},
+   {q:'البريد الإلكتروني', type:'gap', a:'s.ahmed@mail.com'}
+  ]},
+{ id:'b5l4', lvl:'b5', part:2, section:2, title:'إعلان عن مكتبة جديدة', type:'mcq', typeAr:'اختيار من متعدد (Multiple choice)', ph:false,
+  audio:'Welcome to the opening day of the new town library. The library is open from nine in the morning until eight in the evening, but on Fridays we close at four. Members can borrow up to six books for three weeks. The children s room is on the first floor and it has a story hour every Saturday at eleven. There is a quiet study area on the second floor, and you can book a desk online for two hours at a time. Coffee is not allowed in the study area, but there is a small cafe next to the entrance. Membership is free for students and twenty pounds a year for everyone else.',
+  questions:[
+   {q:'إمتى المكتبة بتقفل يوم الجمعة؟', type:'mcq', opts:['٨ بالليل','٤ العصر','١٢ الضهر'], a:1},
+   {q:'عدد الكتب المسموح بيها', type:'mcq', opts:['٤','٦','٨'], a:1},
+   {q:'حكاية الأطفال يوم', type:'mcq', opts:['الخميس','الجمعة','السبت'], a:2},
+   {q:'حجز المكتب في الدور التاني لمدة', type:'mcq', opts:['ساعة','ساعتين','٣ ساعات'], a:1},
+   {q:'القهوة في منطقة الدراسة', type:'mcq', opts:['مسموحة','ممنوعة','بس الصبح'], a:1},
+   {q:'الاشتراك للطلبة', type:'mcq', opts:['مجاني','٢٠ جنيه','١٠ جنيه'], a:0}
+  ]},
+{ id:'b5l5', lvl:'b5', part:2, section:2, title:'توجيهات في محطة كبيرة', type:'match', typeAr:'مطابقة (Matching)', ph:false,
+  audio:'Welcome to Central Station. Here is some information for your journey. The ticket office is on the ground floor, next to the main entrance. If you already have a ticket, use the machines near the stairs. The left luggage office is on level minus one, beside the toilets. The pharmacy is on the first floor, opposite the bookshop. Platforms one to six are for local trains and platforms seven to twelve are for long distance trains. There is a lift to every platform, but the lift on platform four is being repaired this week, so please use platform five and walk across the bridge.',
+  questions:[
+   {q:'مكتب التذاكر فين؟', type:'mcq', opts:['الدور الأرضي جنب المدخل','الدور الأول','تحت الأرض'], a:0},
+   {q:'شنط الأمانة فين؟', type:'mcq', opts:['الدور الأول','مستوى تحت الأرض','جنب البوابة'], a:1},
+   {q:'الصيدلية قصاد', type:'mcq', opts:['المكتبة','مكتب التذاكر','محل الكتب'], a:2},
+   {q:'منصات القطرات البعيدة', type:'mcq', opts:['١–٦','٧–١٢','٤–٥'], a:1},
+   {q:'الأسانسير العطلان', type:'mcq', opts:['منصة ٤','منصة ٥','منصة ٧'], a:0},
+   {q:'البديل للمنصة ٤', type:'mcq', opts:['منصة ٥ والكوبري','منصة ١','السلالم بس'], a:0}
+  ]},
+{ id:'b5l6', lvl:'b5', part:2, section:2, title:'جولة في متحف صغير', type:'mcq', typeAr:'اختيار من متعدد (Multiple choice)', ph:false,
+  audio:'Thank you for visiting the city museum. The tour starts here in the main hall and takes about forty minutes. Photography is allowed, but please do not use a flash in the old gallery. The most famous piece is the stone bowl in room three, which is more than four thousand years old. The shop closes fifteen minutes before the museum, so please do your shopping early. The cafe on the ground floor serves hot food until three. If you lose anything, come to the desk near the exit. School groups should wait in the garden.',
+  questions:[
+   {q:'مدة الجولة', type:'mcq', opts:['٢٠ دقيقة','٤٠ دقيقة','ساعة'], a:1},
+   {q:'الفلاش مسموح فين؟', type:'mcq', opts:['كل حاجة','المعرض القديم ممنوع','بره بس'], a:1},
+   {q:'أشهر قطعة في', type:'mcq', opts:['أوضة ٣','أوضة ١','المدخل'], a:0},
+   {q:'المحل بيقفل', type:'mcq', opts:['مع المتحف','قبل المتحف بربع ساعة','بعد المتحف'], a:1},
+   {q:'الكافيه بيقدم أكل سخن لحد', type:'mcq', opts:['٢','٣','٤'], a:1},
+   {q:'المجموعات المدرسية تستنى في', type:'mcq', opts:['الجنينة','القاعة','الدور الأول'], a:0}
+  ]},
+{ id:'b5l7', lvl:'b5', part:3, section:3, title:'مناقشة مشروع جامعي', type:'mcq', typeAr:'اختيار من متعدد (Multiple choice)', ph:false,
+  audio:'So, for our project on city transport, I think we should compare the bus and the metro. That is a good idea, but the data for the metro is easier to find. True, the transport office publishes monthly numbers. Should we interview passengers too? Maybe twenty people at the main station. Twenty is a lot for two weeks. Let us do twelve and keep the questions short. Fine. And who writes the introduction? I can do that, but you should check the figures, because you are better with numbers. Agreed. We will meet on Tuesday to look at the first draft.',
+  questions:[
+   {q:'المشروع بيقارن بين', type:'mcq', opts:['الأتوبيس والمترو','القطر والطيارة','العجل والمشي'], a:0},
+   {q:'بيانات المترو بتطلع كل', type:'mcq', opts:['أسبوع','شهر','سنة'], a:1},
+   {q:'عدد المقابلات اللي اتفقوا عليه', type:'mcq', opts:['٢٠','١٢','٦'], a:1},
+   {q:'مين بيكتب المقدمة؟', type:'mcq', opts:['الولد','البنت','الاتنين'], a:1},
+   {q:'مين بيراجع الأرقام؟', type:'mcq', opts:['الولد','البنت','الدكتور'], a:0},
+   {q:'موعد الاجتماع', type:'mcq', opts:['الاثنين','التلات','الجمعة'], a:1}
+  ]},
+{ id:'b5l8', lvl:'b5', part:3, section:3, title:'اختيار موضوع بحث', type:'mcq', typeAr:'اختيار من متعدد (Multiple choice)', ph:false,
+  audio:'Have you decided on a topic for the report? I am thinking about online learning and university students. That is quite wide. You could focus on first year students in one faculty. Good point. I was also thinking about comparing online and classroom lessons. Comparing is useful, but keep the report short. Maybe one chapter on each and one on student opinions. Do you have a supervisor yet? Yes, Doctor Salma. She wants a plan by next Monday. Then we should meet on Thursday to write the plan together.',
+  questions:[
+   {q:'الموضوع المقترح', type:'mcq', opts:['التعلم الأونلاين','المكتبات','السكن الجامعي'], a:0},
+   {q:'المشرف اقترح التركيز على', type:'mcq', opts:['كل الجامعة','طلبة سنة أولى في كلية واحدة','طلبة الدراسات العليا'], a:1},
+   {q:'عدد فصول التقرير', type:'mcq', opts:['٢','٣','٥'], a:1},
+   {q:'المشرفة', type:'mcq', opts:['دكتورة سلمى','دكتور سامي','دكتورة هدى'], a:0},
+   {q:'الخطة مطلوبة يوم', type:'mcq', opts:['الخميس','الاثنين','الأحد'], a:1},
+   {q:'هيتقابلوا يوم', type:'mcq', opts:['الخميس','الجمعة','التلات'], a:0}
+  ]},
+{ id:'b5l9', lvl:'b5', part:3, section:3, title:'مقابلة تدريب عملي', type:'mcq', typeAr:'اختيار من متعدد (Multiple choice)', ph:false,
+  audio:'How was your first week at the hotel? Busy but useful. I worked at the front desk for three days and in the restaurant for two. Which part did you like most? The front desk, because I spoke English all day. Did you have any problems? On Wednesday a guest complained about the room, and I did not know the procedure. What did you do? I asked the supervisor and she showed me the form. Good. Your manager said your speaking is strong but your writing needs work. Yes, I know. I will practise writing the guest emails.',
+  questions:[
+   {q:'أيام الاستقبال', type:'mcq', opts:['٢','٣','٥'], a:1},
+   {q:'أكتر جزء عجبها', type:'mcq', opts:['المطعم','الاستقبال','المطبخ'], a:1},
+   {q:'المشكلة كانت يوم', type:'mcq', opts:['الاثنين','التلات','الجمعة'], a:1},
+   {q:'عملت إيه وقت المشكلة؟', type:'mcq', opts:['كلمت المشرفة','سابت الشغل','كلمت الضيف'], a:0},
+   {q:'نقطة القوة حسب المدير', type:'mcq', opts:['الكتابة','الكلام','السرعة'], a:1},
+   {q:'هتتمرن على', type:'mcq', opts:['إيميلات الضيوف','الطبخ','الحسابات'], a:0}
+  ]},
+{ id:'b5l10', lvl:'b5', part:4, section:4, title:'محاضرة عن النوم', type:'note', typeAr:'تكميل ملاحظات (Note completion)', ph:false,
+  audio:'Today I want to talk about sleep and study. Research shows that students who sleep less than six hours remember fewer new words. The brain moves new information into long term memory during deep sleep, which happens mostly in the first half of the night. Coffee after four in the afternoon makes this stage shorter. A short sleep of twenty minutes in the afternoon can improve attention, but a sleep longer than one hour makes people slower for a while. The most useful habit is a fixed bedtime, even at the weekend. Screens are a problem because bright light tells the brain that it is still day.',
+  questions:[
+   {q:'أقل من عدد ساعات النوم', type:'gap', a:'6'},
+   {q:'الذاكرة الطويلة بتتثبت في النوم', type:'gap', a:'deep'},
+   {q:'القهوة بعد الساعة', type:'gap', a:'4'},
+   {q:'مدة القيلولة المفيدة بالدقايق', type:'gap', a:'20'},
+   {q:'قيلولة أطول من ساعة بتخلي الواحد', type:'mcq', opts:['أسرع','أبطأ شوية','زي ما هو'], a:1},
+   {q:'أهم عادة: ميعاد نوم', type:'gap', a:'fixed'}
+  ]},
+{ id:'b5l11', lvl:'b5', part:4, section:4, title:'محاضرة عن المدن الخضراء', type:'note', typeAr:'تكميل ملاحظات (Note completion)', ph:false,
+  audio:'In this lecture we look at green roofs. A green roof is a layer of plants on top of a building. It keeps the building cooler in summer, sometimes by three degrees, and it holds rain water, so the streets flood less. The first cost is high, about twice a normal roof, but the roof lasts longer. In one city, the government paid half the cost for the first two years, and the number of green roofs rose from forty to six hundred. The main problem is weight, so old buildings need a check by an engineer before work starts.',
+  questions:[
+   {q:'بتخفض الحرارة بـ عدد درجات', type:'gap', a:'3'},
+   {q:'بتمسك مياه', type:'gap', a:'rain'},
+   {q:'التكلفة ضعف السقف', type:'gap', a:'twice'},
+   {q:'الحكومة دفعت نسبة', type:'gap', a:'half'},
+   {q:'عدد الأسطح بعد سنتين', type:'gap', a:'600'},
+   {q:'المشكلة الأساسية', type:'gap', a:'weight'}
+  ]},
+{ id:'b5l12', lvl:'b5', part:4, section:4, title:'محاضرة عن العمل عن بعد', type:'note', typeAr:'تكميل ملاحظات (Note completion)', ph:false,
+  audio:'Let us look at remote work. A study of five hundred office workers found that most people saved about one hour a day, mainly because they did not travel. Productivity did not fall; in quiet jobs it rose. The difficulty was communication: new staff learned more slowly because they could not watch how others worked. Companies that trained managers in online feedback had fewer problems. The study also found that people who worked from home five days a week felt more isolated than people who came to the office two days. So the best model seems to be a mix.',
+  questions:[
+   {q:'عدد العاملين في الدراسة', type:'gap', a:'500'},
+   {q:'وقت متوفر يوميًا بالساعات', type:'gap', a:'1'},
+   {q:'الإنتاجية في الشغل الهادي', type:'gap', a:'rose'},
+   {q:'الموظفين الجدد اتعلموا', type:'gap', a:'slower'},
+   {q:'التدريب على', type:'gap', a:'feedback'},
+   {q:'أفضل نموذج', type:'gap', a:'mix'}
+  ]},
+];
+
+/* ===== مستوى ٥–٥٫٥ — قراءة بشكل آيلتس أكاديمي ===== */
+window.L2_READING = [
+{ id:'b5r1', lvl:'b5', title:'The rise of night buses', typeAr:'TFNG + ملء فراغات', ph:false,
+  passage_en:'Ten years ago, few cities ran buses after midnight. Today more than forty European cities have night lines. The change began when hospitals and hotels reported that staff could not reach work. Early night buses carried fewer than twenty people a night, so operators lost money. In 2015 one city tried smaller buses and a flat fare, and passenger numbers doubled in two years. The report does not say whether the service reduced car use. Operators now say the main problem is not demand but drivers, because night shifts are unpopular.',
+  passage_ar:'من عشر سنين، مدن قليلة كانت بتشغل أتوبيسات بعد نص الليل. النهاردة أكتر من أربعين مدينة أوروبية عندها خطوط ليلية. التغيير بدأ لما المستشفيات والفنادق قالت إن الموظفين مش قادرين يوصلوا شغلهم. أول أتوبيسات ليلية كانت بتنقل أقل من عشرين واحد في الليلة، فالمشغلين كانوا بيخسروا. في ٢٠١٥ مدينة جربت أتوبيسات أصغر وأجرة موحدة، وعدد الركاب اتضاعف في سنتين. التقرير مبيقولش إذا كانت الخدمة قللت استخدام العربيات. المشغلين دلوقتي بيقولوا إن المشكلة الأساسية مش الطلب، لكن السواقين، لأن ورديات الليل مش محبوبة.',
+  questions:[
+   {q:'أكتر من ٤٠ مدينة أوروبية عندها خطوط أتوبيس ليلية.', type:'tfng', a:'True'},
+   {q:'أول خطوط ليلية كانت بتكسب فلوس.', type:'tfng', a:'False'},
+   {q:'التقرير بيقول إن الخدمة قللت استخدام العربيات.', type:'tfng', a:'Not Given'},
+   {q:'سنة تجربة الأتوبيسات الأصغر', type:'gap', a:'2015'},
+   {q:'عدد الركاب اتضاعف في عدد سنين', type:'gap', a:'two'},
+   {q:'المشكلة الأساسية دلوقتي', type:'mcq', opts:['قلة الطلب','السواقين','سعر البنزين'], a:1}
+  ]},
+{ id:'b5r2', lvl:'b5', title:'Learning a language at work', typeAr:'TFNG + ملء فراغات', ph:false,
+  passage_en:'Many companies pay for language lessons, but a study of three hundred employees found that classroom hours mattered less than daily use. Workers who read one short email in the new language every morning improved twice as fast as those with two lessons a week. The study also found that fear of mistakes was the biggest barrier. Teams where managers made mistakes in front of staff reported more progress. The writers warn that their sample was small and mostly in one industry.',
+  passage_ar:'شركات كتير بتدفع فلوس دروس لغات، لكن دراسة على تلاتميت موظف لقيت إن ساعات الدرس أقل أهمية من الاستخدام اليومي. الموظفين اللي كانوا بيقروا إيميل قصير باللغة الجديدة كل صباح اتحسنوا أسرع بمرتين من اللي عندهم درسين في الأسبوع. الدراسة كمان لقيت إن الخوف من الغلط كان أكبر عقبة. الفرق اللي مديرها بيغلط قدام الموظفين سجلت تقدم أكتر. الباحثين محذرين إن العينة صغيرة وأغلبها في صناعة واحدة.',
+  questions:[
+   {q:'الدراسة كانت على ٣٠٠ موظف.', type:'tfng', a:'True'},
+   {q:'اللي عندهم درسين في الأسبوع اتحسنوا أسرع.', type:'tfng', a:'False'},
+   {q:'الدراسة اتعملت في كل الصناعات.', type:'tfng', a:'False'},
+   {q:'عدد الدروس في الأسبوع للمجموعة التانية', type:'gap', a:'two'},
+   {q:'أكبر عقبة كانت الخوف من', type:'gap', a:'mistakes'},
+   {q:'التحذير في آخر النص عن', type:'mcq', opts:['حجم العينة','السعر','المدة'], a:0}
+  ]},
+{ id:'b5r3', lvl:'b5', title:'Why cities are planting trees', typeAr:'ملء فراغات + اختيار من متعدد', ph:false,
+  passage_en:'A street with trees can be up to five degrees cooler than a street without them. Trees also hold dust on their leaves, and one study in a busy road found thirty percent less dust inside homes behind the trees. Planting is cheap compared with building, but keeping trees alive is not: young trees need water for two years. In one district, a third of new trees died in the first summer because nobody was responsible for watering them. The city now pays residents a small amount to water the trees on their street.',
+  passage_ar:'شارع فيه شجر ممكن يكون أبرد بخمس درجات من شارع من غير شجر. الشجر كمان بيمسك التراب على الورق، ودراسة في طريق زحمة لقيت تراب أقل بنسبة تلاتين في المية جوه البيوت اللي ورا الشجر. الزراعة رخيصة مقارنة بالبناء، لكن الحفاظ على الشجر مش رخيص: الشجر الصغير محتاج مية لمدة سنتين. في حي واحد، تلت الشجر الجديد مات في أول صيف لأن مفيش حد مسؤول عن الري. المدينة دلوقتي بتدفع للسكان مبلغ صغير عشان يسقوا الشجر في شارعهم.',
+  questions:[
+   {q:'فرق الحرارة بالدرجات', type:'gap', a:'5'},
+   {q:'نسبة التراب الأقل', type:'gap', a:'30'},
+   {q:'الشجر محتاج مية لمدة عدد سنين', type:'gap', a:'two'},
+   {q:'إيه اللي مات في أول صيف؟', type:'mcq', opts:['تلت الشجر','نص الشجر','كل الشجر'], a:0},
+   {q:'المدينة بتدفع للسكان مقابل', type:'mcq', opts:['الري','الزراعة','التنضيف'], a:0},
+   {q:'الحفاظ على الشجر أرخص من زراعته.', type:'tfng', a:'False'}
+  ]},
+{ id:'b5r4', lvl:'b5', title:'Repair cafés', typeAr:'TFNG + ملء فراغات', ph:false,
+  passage_en:'Repair cafes are places where people bring broken things and volunteers help them fix them. The first one opened in Amsterdam in 2009. Today there are more than two thousand around the world. Visitors pay nothing, but they must stay and help. Organisers say the aim is not to save money but to teach skills. A survey of visitors found that sixty percent repaired something again at home within a year. The most common items are lamps, small kitchen machines and clothes. Some cafes also run short classes for children.',
+  passage_ar:'مقاهي التصليح هي أماكن الناس بتيجي فيها بحاجات مكسورة والمتطوعين بيساعدوهم يصلحوها. أول واحد اتفتح في أمستردام سنة ٢٠٠٩. النهاردة فيه أكتر من ألفين في العالم. الزوار مش بيدفعوا حاجة، لكن لازم يقعدوا ويساعدوا. المنظمين بيقولوا إن الهدف مش توفير فلوس لكن تعليم مهارات. استطلاع للزوار لقى إن ستين في المية صلحوا حاجة تانية في البيت خلال سنة. أكتر الحاجات شيوعًا لمبات وأجهزة مطبخ صغيرة وهُدوم. بعض المقاهي بتعمل كمان دروس قصيرة للأطفال.',
+  questions:[
+   {q:'أول مقهى تصليح اتفتح في أمستردام.', type:'tfng', a:'True'},
+   {q:'الزوار بيدفعوا مبلغ صغير.', type:'tfng', a:'False'},
+   {q:'كل المقاهي بتعمل دروس للأطفال.', type:'tfng', a:'Not Given'},
+   {q:'سنة الافتتاح', type:'gap', a:'2009'},
+   {q:'نسبة اللي صلحوا تاني في البيت', type:'gap', a:'60'},
+   {q:'هدف المنظمين', type:'mcq', opts:['توفير فلوس','تعليم مهارات','بيع قطع غيار'], a:1}
+  ]},
+{ id:'b5r5', lvl:'b5', title:'The four-day week trial', typeAr:'اختيار من متعدد + ملء فراغات', ph:false,
+  passage_en:'In a trial of the four-day week, thirty companies kept full pay and asked staff to work one day less. After six months, most companies kept the new system. Staff reported less stress and fewer sick days. Managers said meetings became shorter because nobody wanted to waste time. The trial did not measure output in every company, so the writers are careful about claims of higher productivity. Two companies left the trial because customer calls could not be covered on the free day.',
+  passage_ar:'في تجربة أسبوع الأربع أيام، تلاتين شركة حافظت على نفس المرتب وطلبت من الموظفين يشتغلوا يوم أقل. بعد ست شهور، أغلب الشركات كمّلت النظام الجديد. الموظفين قالوا إن الضغط قل وأيام المرض قلت. المديرين قالوا إن الاجتماعات بقت أقصر لأن محدش عايز يضيع وقت. التجربة مقاستش الإنتاجية في كل الشركات، فالباحثين حريصين في الكلام عن إنتاجية أعلى. شركتين خرجوا من التجربة لأن مكالمات العملاء مكنتش مغطاة في اليوم الحر.',
+  questions:[
+   {q:'عدد الشركات في التجربة', type:'mcq', opts:['١٣','٣٠','٦٠'], a:1},
+   {q:'المرتب في التجربة', type:'mcq', opts:['قل','فضل زي ما هو','زاد'], a:1},
+   {q:'الاجتماعات بقت', type:'mcq', opts:['أطول','أقصر','أكتر'], a:1},
+   {q:'عدد الشركات اللي خرجت', type:'gap', a:'two'},
+   {q:'التجربة قاست الإنتاجية في كل الشركات.', type:'tfng', a:'False'},
+   {q:'سبب خروج الشركتين: مكالمات', type:'gap', a:'customer'}
+  ]},
+{ id:'b5r6', lvl:'b5', title:'Plastic in the sea', typeAr:'ملء فراغات + TFNG', ph:false,
+  passage_en:'Most plastic in the sea does not float on the surface. Researchers found that a large part sinks or breaks into very small pieces. These pieces are eaten by fish and later appear in the food chain. Cleaning the surface removes only a small share of the total. The report says the cheapest solution is to stop plastic reaching rivers, because rivers carry most of it. It also notes that recycling rates differ widely between countries, and it gives no figure for the total amount in the sea.',
+  passage_ar:'أغلب البلاستيك في البحر مش عايم على السطح. الباحثين لقوا إن جزء كبير بيغرق أو بيتكسر لقطع صغيرة جدًا. القطع دي بتتاكل من السمك وبتظهر بعدين في سلسلة الغذاء. تنظيف السطح بيشيل نسبة صغيرة من الإجمالي. التقرير بيقول إن أرخص حل هو منع البلاستيك إنه يوصل للأنهار، لأن الأنهار بتنقل أغلبه. وبيشير كمان إن نسب إعادة التدوير بتختلف كتير بين البلاد، ومش بيحط رقم لإجمالي الكمية في البحر.',
+  questions:[
+   {q:'أغلب البلاستيك مش على', type:'gap', a:'surface'},
+   {q:'البلاستيك بيوصل للبحر عن طريق', type:'gap', a:'rivers'},
+   {q:'تنظيف السطح بيشيل أغلب البلاستيك.', type:'tfng', a:'False'},
+   {q:'التقرير بيحط رقم لإجمالي الكمية.', type:'tfng', a:'False'},
+   {q:'أرخص حل حسب التقرير', type:'mcq', opts:['تنظيف السطح','منع البلاستيك من الأنهار','حرق البلاستيك'], a:1},
+   {q:'نسب إعادة التدوير', type:'mcq', opts:['زي بعضها','بتختلف بين البلاد','مش موجودة'], a:1}
+  ]},
+{ id:'b5r7', lvl:'b5', title:'Small shops and online sales', typeAr:'TFNG + اختيار من متعدد', ph:false,
+  passage_en:'Small shops in city centres have lost customers to online stores, but not everywhere. A study of two hundred small shops found that those selling food and daily needs kept their customers, while shops selling clothes and books lost many. Shops that started a simple online order service did better than shops that only used social media. The study says rent, not online shopping, was the biggest problem for one third of the shops. It recommends that local governments reduce rent for the first year of a new business.',
+  passage_ar:'المحلات الصغيرة في وسط المدن خسرت عملاء لصالح المتاجر الأونلاين، بس مش في كل حاجة. دراسة على ميتين محل صغير لقيت إن اللي بيبيع أكل واحتياجات يومية حافظ على عملائه، بينما محلات الهدوم والكتب خسرت كتير. المحلات اللي بدأت خدمة طلب أونلاين بسيطة عملت أحسن من اللي استخدمت السوشيال ميديا بس. الدراسة بتقول إن الإيجار، مش الشراء الأونلاين، كان أكبر مشكلة لتلت المحلات. وبتوصي إن الحكومات المحلية تقلل الإيجار في أول سنة للمشروع الجديد.',
+  questions:[
+   {q:'محلات الأكل حافظت على عملائها.', type:'tfng', a:'True'},
+   {q:'السوشيال ميديا كانت أفضل من خدمة الطلب الأونلاين.', type:'tfng', a:'False'},
+   {q:'الدراسة اتعملت في القاهرة.', type:'tfng', a:'Not Given'},
+   {q:'عدد المحلات في الدراسة', type:'gap', a:'200'},
+   {q:'أكبر مشكلة لتلت المحلات', type:'mcq', opts:['الإيجار','الكهربا','الموظفين'], a:0},
+   {q:'توصية الدراسة', type:'mcq', opts:['تقليل الإيجار أول سنة','منع الأونلاين','زيادة الضرايب'], a:0}
+  ]},
+{ id:'b5r8', lvl:'b5', title:'Sleep and memory', typeAr:'TFNG + ملء فراغات', ph:false,
+  passage_en:'Students often study late before an exam and sleep badly. Research on memory shows that sleep after learning is when the brain stores new information. In one experiment, students who slept eight hours after learning remembered twenty percent more words than students who stayed awake. The researchers did not test whether a short sleep at midday gives the same result. They also found that a regular bedtime helped more than a long sleep at the weekend.',
+  passage_ar:'الطلبة كتير بيدرسوا متأخر قبل الامتحان وبيغطسوا نومهم. أبحاث الذاكرة بتوضح إن النوم بعد التعلم هو الوقت اللي المخ بيخزن فيه المعلومة الجديدة. في تجربة، الطلبة اللي ناموا تمان ساعات بعد التعلم افتكروا كلمات أكتر بعشرين في المية من اللي فضلوا صاحيين. الباحثين مجربوش إذا كانت قيلولة الضهر بتدي نفس النتيجة. ولقوا كمان إن ميعاد نوم منتظم ساعد أكتر من نوم طويل في آخر الأسبوع.',
+  questions:[
+   {q:'النوم بعد التعلم مهم لتخزين المعلومة.', type:'tfng', a:'True'},
+   {q:'اللي ناموا افتكروا أكتر بعشرين في المية.', type:'tfng', a:'True'},
+   {q:'الباحثين جربوا القيلولة.', type:'tfng', a:'False'},
+   {q:'عدد ساعات النوم في التجربة', type:'gap', a:'8'},
+   {q:'ميعاد النوم المنتظم أهم من نوم', type:'gap', a:'long'},
+   {q:'اللي فضلوا صاحيين افتكروا', type:'mcq', opts:['أكتر','أقل','نفس الحاجة'], a:1}
+  ]},
+{ id:'b5r9', lvl:'b5', title:'Bikes in the city', typeAr:'اختيار من متعدد + TFNG', ph:false,
+  passage_en:'City bike schemes began in the 1960s, but the first large one opened in Lyon in 2005. The bikes are usually free for the first thirty minutes. Studies show that most trips are short and replace walking or public transport rather than car journeys. That is why some researchers say the effect on traffic is smaller than cities claim. Safety is the main reason people give for not cycling. Cities that built separate lanes saw a large rise in the number of riders.',
+  passage_ar:'مشاريع عجل المدينة بدأت في الستينات، لكن أول مشروع كبير اتفتح في ليون سنة ٢٠٠٥. العجل عادة مجاني لأول تلاتين دقيقة. الدراسات بتوضح إن أغلب الرحلات قصيرة وبتستبدل المشي أو المواصلات العامة أكتر من رحلات العربيات. عشان كده بعض الباحثين بيقولوا إن التأثير على المرور أقل من اللي المدن بتقوله. الأمان هو السبب الأساسي اللي الناس بتقوله لعدم استخدام العجل. المدن اللي عملت حارات منفصلة شافت زيادة كبيرة في عدد الراكبين.',
+  questions:[
+   {q:'أول مشروع كبير اتفتح سنة', type:'mcq', opts:['١٩٦٠','٢٠٠٥','٢٠١٥'], a:1},
+   {q:'العجل مجاني لأول', type:'mcq', opts:['١٠ دقايق','٣٠ دقيقة','ساعة'], a:1},
+   {q:'أغلب الرحلات بتستبدل', type:'mcq', opts:['رحلات العربيات','المشي والمواصلات','رحلات الطيارة'], a:1},
+   {q:'الحارات المنفصلة زودت عدد الراكبين.', type:'tfng', a:'True'},
+   {q:'الدراسات بتقول التأثير على المرور كبير.', type:'tfng', a:'False'},
+   {q:'سبب أساسي لعدم الاستخدام', type:'gap', a:'safety'}
+  ]},
+{ id:'b5r10', lvl:'b5', title:'Food waste in shops', typeAr:'ملء فراغات + TFNG', ph:false,
+  passage_en:'Shops throw away food that is still safe but close to its date. One supermarket chain changed the labels on milk and bread to say best before instead of use by, and waste fell by a fifth. The chain also sold older fruit at a lower price in the last hour of the day. Campaigners say clearer labels help, but the bigger problem is that shops order too much. The report gives no figure for how much food families waste.',
+  passage_ar:'المحلات بترمي أكل لسه سليم لكن قرب على تاريخ انتهائه. سلسلة سوبرماركت غيرت اللافتات على اللبن والعيش من استخدم قبل إلى الأفضل قبل، والهدر قل بخُمس. السلسلة كمان باعت فاكهة أقدم بسعر أقل في آخر ساعة في اليوم. الناشطين بيقولوا إن اللافتات الأوضح بتساعد، لكن المشكلة الأكبر إن المحلات بتطلب أكتر من احتياجها. التقرير مش بيحط رقم لهدر الأكل في البيوت.',
+  questions:[
+   {q:'الهدر قل بمقدار', type:'gap', a:'a fifth'},
+   {q:'التغيير كان في لافتات اللبن و', type:'gap', a:'bread'},
+   {q:'بيع الفاكهة القديمة في آخر', type:'gap', a:'hour'},
+   {q:'المشكلة الأكبر إن المحلات بتطلب أكتر من احتياجها.', type:'tfng', a:'True'},
+   {q:'التقرير بيحط رقم لهدر البيوت.', type:'tfng', a:'False'},
+   {q:'الناشطين بيقولوا اللافتات', type:'mcq', opts:['مش مفيدة','بتساعد','بتزود الهدر'], a:1}
+  ]},
+{ id:'b5r11', lvl:'b5', title:'Remote islands and the internet', typeAr:'TFNG + اختيار من متعدد', ph:false,
+  passage_en:'For small islands, a fast internet connection is expensive because a cable must cross the sea. One island of four thousand people used a satellite service for ten years. The service was slow in winter, when clouds blocked the signal. In 2021 a new cable reached the island and speed rose twenty times. Small businesses opened, and the school started online classes with the mainland. The report warns that the cable needs repair ships, which take days to arrive.',
+  passage_ar:'للجزر الصغيرة، الاتصال السريع بالإنترنت غالي لأن الكابل لازم يعدي البحر. جزيرة فيها أربع تلاف واحد استخدمت خدمة قمر صناعي عشر سنين. الخدمة كانت بطيئة في الشتا لما السحاب يحجب الإشارة. في ٢٠٢١ كابل جديد وصل الجزيرة والسرعة زادت عشرين مرة. مشاريع صغيرة اتفتحت، والمدرسة بدأت حصص أونلاين مع البر الرئيسي. التقرير بيحذر إن الكابل محتاج سفن إصلاح، وبتاخد أيام توصل.',
+  questions:[
+   {q:'كابل الإنترنت لازم يعدي البحر.', type:'tfng', a:'True'},
+   {q:'الخدمة القمرية كانت أسرع في الشتا.', type:'tfng', a:'False'},
+   {q:'السرعة زادت عشرين مرة سنة ٢٠٢١.', type:'tfng', a:'True'},
+   {q:'عدد سكان الجزيرة', type:'gap', a:'4000'},
+   {q:'المشكلة في الإصلاح', type:'mcq', opts:['السعر','الوقت اللي بتاخده السفن','المدرسة'], a:1},
+   {q:'المدرسة بدأت', type:'mcq', opts:['حصص أونلاين','إجازة','بناء جديد'], a:0}
+  ]},
+{ id:'b5r12', lvl:'b5', title:'Music and concentration', typeAr:'اختيار من متعدد + ملء فراغات', ph:false,
+  passage_en:'Many students study with music. Research suggests the effect depends on the task. For simple tasks, music with words made little difference. For reading and writing, students who listened to songs with words remembered less. Music without words was less harmful, but silence was still best for difficult texts. The researchers say the problem is that the words compete with the words on the page. They add that people who always study with music may not notice the cost.',
+  passage_ar:'طلبة كتير بيدرسوا مع موسيقى. الأبحاث بتقول إن التأثير بيعتمد على نوع المهمة. في المهام البسيطة، الموسيقى اللي فيها كلام مفرقتش كتير. في القراءة والكتابة، الطلبة اللي سمعوا أغاني بكلام افتكروا أقل. الموسيقى من غير كلام كانت أقل ضرر، لكن السكوت كان الأحسن في النصوص الصعبة. الباحثين بيقولوا إن المشكلة إن الكلام بينافس الكلام اللي على الورق. وبيضيفوا إن اللي دايمًا بيدرسوا بموسيقى ممكن ميحسوش بالتكلفة.',
+  questions:[
+   {q:'التأثير بيعتمد على', type:'mcq', opts:['نوع المهمة','الوقت','العمر'], a:0},
+   {q:'في النصوص الصعبة الأحسن', type:'mcq', opts:['موسيقى بكلام','موسيقى من غير كلام','سكوت'], a:2},
+   {q:'سبب المشكلة إن الكلام', type:'mcq', opts:['بيعمل ضوضاء','بينافس كلام الصفحة','بيبطأ القراءة'], a:1},
+   {q:'الموسيقى اللي فيها كلام مفرقتش في المهام', type:'gap', a:'simple'},
+   {q:'الموسيقى من غير كلام كانت أسوأ من اللي فيها كلام.', type:'tfng', a:'False'},
+   {q:'اللي دايمًا بيدرسوا بموسيقى ممكن ميحسوش بالتكلفة.', type:'tfng', a:'True'}
+  ]},
+];
+
+</script>
+<script>
+/* ===== مستوى ٥–٥٫٥ — كتابة بشكل آيلتس أكاديمي ===== */
+window.L2_WRITING = [
+{ id:'b5w1', lvl:'b5', task:1, title:'رسم أعمدة: وسايل مواصلات الموظفين', ph:false,
+  prompt_en:'The bar chart below shows how employees in one company travelled to work in 2010 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  prompt_ar:'الرسم تحت بيوضح وسايل مواصلات الموظفين في شركة واحدة سنة ٢٠١٠ وسنة ٢٠٢٤. لخص المعلومات باختيار وذكر أهم الملامح، واعمل مقارنات.',
+  data:{head:['Mode of transport','2010 (%)','2024 (%)'], rows:[['Car','62','38'],['Metro','18','34'],['Bus','14','16'],['Bicycle','3','9'],['Walking','3','3']]},
+  minWords:150,
+  guide:['جملة مقدمة تعيد صياغة السؤال','جملة عامة عن أكبر تغيير','فقرة تفاصيل بالأرقام: العربيات والمترو','مقارنة بين اللي زاد واللي قل'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b5w2', lvl:'b5', task:1, title:'رسم خط: عدد مستخدمي الإنترنت', ph:false,
+  prompt_en:'The line graph below shows the percentage of households with internet access in three countries between 2005 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  prompt_ar:'الرسم الخطي تحت بيوضح نسبة البيوت اللي عندها إنترنت في تلات بلاد بين ٢٠٠٥ و٢٠٢٠. لخص المعلومات باختيار وذكر أهم الملامح، واعمل مقارنات.',
+  data:{head:['Year','Country A (%)','Country B (%)','Country C (%)'], rows:[['2005','20','8','2'],['2010','45','25','10'],['2015','70','50','30'],['2020','92','78','60']]},
+  minWords:150,
+  guide:['مقدمة بإعادة صياغة','جملة عامة: كل البلاد زادت','تفاصيل النقطة الأولى وآخر نقطة','مقارنة البلاد الثلاثة في ٢٠٢٠'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b5w3', lvl:'b5', task:1, title:'رسم دائري: مصاريف أسرة', ph:false,
+  prompt_en:'The pie charts below show the spending of one family in 2015 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  prompt_ar:'الرسوم الدائرية تحت بتوضح مصاريف أسرة واحدة سنة ٢٠١٥ وسنة ٢٠٢٤. لخص المعلومات باختيار وذكر أهم الملامح، واعمل مقارنات.',
+  data:{head:['Category','2015 (%)','2024 (%)'], rows:[['Housing','35','40'],['Food','25','20'],['Transport','15','12'],['Education','10','18'],['Other','15','10']]},
+  minWords:150,
+  guide:['مقدمة','جملة عامة عن أكبر بند','تفاصيل السكن والأكل','مقارنة التعليم بين السنتين'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b5w4', lvl:'b5', task:1, title:'جدول: أعداد طلبة في كليات', ph:false,
+  prompt_en:'The table below shows the number of students in four faculties of one university in 2018 and 2023. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  prompt_ar:'الجدول تحت بيوضح عدد الطلبة في أربع كليات في جامعة واحدة سنة ٢٠١٨ وسنة ٢٠٢٣. لخص المعلومات باختيار وذكر أهم الملامح، واعمل مقارنات.',
+  data:{head:['Faculty','2018','2023'], rows:[['Engineering','2,400','3,100'],['Medicine','1,500','1,650'],['Arts','2,000','1,700'],['Business','1,800','2,600']]},
+  minWords:150,
+  guide:['مقدمة','جملة عامة: زيادة في كليتين ونقص في واحدة','تفاصيل الهندسة والتجارة','مقارنة الفنون بين السنتين'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b5w5', lvl:'b5', task:1, title:'عملية: إعادة تدوير الورق', ph:false,
+  prompt_en:'The diagram below shows the stages in recycling paper. Summarise the information by selecting and reporting the main features.',
+  prompt_ar:'الرسم تحت بيوضح مراحل إعادة تدوير الورق. لخص المعلومات باختيار وذكر أهم الملامح.',
+  data:{head:['Stage','What happens','Where'], rows:[['1','Collection of used paper','Homes and offices'],['2','Sorting by type','Recycling centre'],['3','Washing and removing ink','Processing plant'],['4','Mixing with water into pulp','Processing plant'],['5','Pressing and drying','Paper mill'],['6','New paper products','Shops']]},
+  minWords:150,
+  guide:['مقدمة تقول إن الرسم بيوضح مراحل','جملة عامة عن عدد المراحل وبدايتها ونهايتها','تفاصيل المراحل بالترتيب مع أدوات الربط','جملة ختامية عن الناتج'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b5w6', lvl:'b5', task:1, title:'رسمان: استهلاك الكهرباء', ph:false,
+  prompt_en:'The two charts below show electricity use in one city by sector and by time of day. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  prompt_ar:'الرسمان تحت بيوضحوا استهلاك الكهربا في مدينة واحدة حسب القطاع وحسب وقت اليوم. لخص المعلومات باختيار وذكر أهم الملامح، واعمل مقارنات.',
+  data:{head:['Chart','Group','Share (%)'], rows:[['By sector','Homes','38'],['By sector','Industry','42'],['By sector','Shops','20'],['By time','Morning','30'],['By time','Afternoon','35'],['By time','Evening','35']]},
+  minWords:150,
+  guide:['مقدمة','جملة عامة: الصناعة أكبر قطاع','تفاصيل القطاعات','مقارنة أوقات اليوم'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b5w7', lvl:'b5', task:2, title:'رأي: هل الشغل عن بعد أحسن؟', ph:false,
+  prompt_en:'Some people believe that working from home is better for employees, while others think office work is better. Discuss both views and give your own opinion.',
+  prompt_ar:'بعض الناس شايفين إن الشغل من البيت أحسن للموظفين، وغيرهم شايفين إن الشغل في المكتب أحسن. ناقش الرأيين وادي رأيك.',
+  data:null,
+  minWords:250,
+  guide:['مقدمة فيها الرأيين وموقفك','فقرة رأي أول + سبب ومثال','فقرة رأي تاني + سبب ومثال','فقرة رأيك مع تبرير','خاتمة بجملة واحدة'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b5w8', lvl:'b5', task:2, title:'مشكلة وحل: زحمة المدن', ph:false,
+  prompt_en:'Traffic congestion is a serious problem in many cities. What are the main causes of this problem and what measures could be taken to solve it?',
+  prompt_ar:'الزحمة المرورية مشكلة كبيرة في مدن كتير. إيه أهم أسباب المشكلة وإيه الإجراءات اللي ممكن تتاخد لحلها؟',
+  data:null,
+  minWords:250,
+  guide:['مقدمة تحدد المشكلة','سببان واضحان مع مثال لكل واحد','حلّان مرتبطان بالسببين','خاتمة تلخص'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b5w9', lvl:'b5', task:2, title:'مميزات وعيوب: الإعلام الاجتماعي', ph:false,
+  prompt_en:'More and more people get their news from social media rather than newspapers. Do the advantages of this development outweigh the disadvantages?',
+  prompt_ar:'ناس أكتر بتجيب أخبارها من السوشيال ميديا بدل الجرايد. هل مميزات التغيير ده أكتر من عيوبه؟',
+  data:null,
+  minWords:250,
+  guide:['مقدمة فيها موقفك','فقرة مميزات (سرعة، انتشار)','فقرة عيوب (أخبار غلط، تحيز)','موازنة وترجيح','خاتمة'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b5w10', lvl:'b5', task:2, title:'رأي: تعلم اللغة في سن صغيرة', ph:false,
+  prompt_en:'Some people think children should start learning a foreign language at primary school. To what extent do you agree or disagree?',
+  prompt_ar:'بعض الناس شايفين إن الأطفال لازم يبدأوا يتعلموا لغة أجنبية في الابتدائي. توافق ولا تختلف، ولأي درجة؟',
+  data:null,
+  minWords:250,
+  guide:['مقدمة فيها موقفك','سبب أول: قدرة الأطفال على التقليد الصوتي','سبب تاني: الوقت والمنهج','اعتراض مقابل وردك عليه','خاتمة'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b5w11', lvl:'b5', task:2, title:'مشكلة وحل: هدر الأكل', ph:false,
+  prompt_en:'A large amount of food is wasted in shops and homes. Why is this happening and what can be done about it?',
+  prompt_ar:'كمية كبيرة من الأكل بتضيع في المحلات والبيوت. ليه ده بيحصل وإيه اللي ممكن يتعمل؟',
+  data:null,
+  minWords:250,
+  guide:['مقدمة','سببان: الشراء الزيادة وتاريخ الصلاحية','حلول عملية: لافتات أوضح، بيع بسعر أقل','دور الأفراد','خاتمة'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'b5w12', lvl:'b5', task:2, title:'رأي: هل الرياضة جزء من التعليم؟', ph:false,
+  prompt_en:'Some people believe that sport should be a required subject at school. To what extent do you agree or disagree?',
+  prompt_ar:'بعض الناس شايفين إن الرياضة لازم تكون مادة إجبارية في المدرسة. توافق ولا تختلف، ولأي درجة؟',
+  data:null,
+  minWords:250,
+  guide:['مقدمة فيها موقفك','سبب صحي + مثال','سبب اجتماعي + مثال','اعتراض: الوقت والمنهج والرد عليه','خاتمة'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+];
+
+window.L2_SPEAKING = [
+{ id:'b5s1', lvl:'b5', part:1, title:'Part 1 — شغلك ودراستك', ph:false,
+  questions:[{en:'Do you work or are you a student?', ar:'بتشتغل ولا طالب؟'},{en:'What do you like most about it?', ar:'بتحب فيه إيه أكتر؟'},{en:'How do you travel to work or college?', ar:'بتروح الشغل أو الكلية إزاي؟'},{en:'Do you prefer mornings or evenings? Why?', ar:'تفضل الصبح ولا بالليل؟ ليه؟'}] },
+{ id:'b5s2', lvl:'b5', part:1, title:'Part 1 — التكنولوجيا', ph:false,
+  questions:[{en:'How often do you use your phone?', ar:'بتستخدم موبايلك قد إيه؟'},{en:'What do you use it for most?', ar:'بتستخدمه أكتر في إيه؟'},{en:'Do you think people spend too much time online?', ar:'شايف إن الناس بتقعد أونلاين أكتر من اللازم؟'},{en:'Would you like to use your phone less? Why?', ar:'تحب تستخدم موبايلك أقل؟ ليه؟'}] },
+{ id:'b5s3', lvl:'b5', part:1, title:'Part 1 — الأكل', ph:false,
+  questions:[{en:'What kind of food do you like?', ar:'بتحب نوع أكل إيه؟'},{en:'Do you cook at home?', ar:'بتطبخ في البيت؟'},{en:'Is there any food you do not like?', ar:'فيه أكل مش بتحبه؟'},{en:'Do you eat out often?', ar:'بتاكل بره كتير؟'}] },
+{ id:'b5s4', lvl:'b5', part:1, title:'Part 1 — السفر', ph:false,
+  questions:[{en:'Have you travelled to another city recently?', ar:'سافرت مدينة تانية قريب؟'},{en:'Do you prefer travelling alone or with others?', ar:'تفضل تسافر لوحدك ولا مع ناس؟'},{en:'What do you always take with you?', ar:'بتاخد إيه دايمًا معاك؟'},{en:'Where would you like to go next?', ar:'تحب تروح فين بعد كده؟'}] },
+{ id:'b5s5', lvl:'b5', part:2, title:'Part 2 — شخص اتعلمت منه', ph:false,
+  cue:{en:'Describe a person who taught you something useful. You should say: who this person is, what they taught you, how they taught you, and explain why it was useful.', ar:'اوصف شخص اتعلمت منه حاجة مفيدة. قول: هو مين، علمك إيه، علمك إزاي، واشرح ليه كانت مفيدة.'},
+  questions:[{en:'What was difficult about learning it?', ar:'إيه اللي كان صعب في تعلمها؟'}] },
+{ id:'b5s6', lvl:'b5', part:2, title:'Part 2 — مشروع عملته', ph:false,
+  cue:{en:'Describe a project you finished recently. You should say: what it was, why you started it, how long it took, and explain how you felt when you finished.', ar:'اوصف مشروع خلصته قريب. قول: كان إيه، بدأته ليه، خد وقت قد إيه، واشرح حسيت بإيه لما خلصته.'},
+  questions:[{en:'Would you do a similar project again?', ar:'هتعمل مشروع زي ده تاني؟'}] },
+{ id:'b5s7', lvl:'b5', part:2, title:'Part 2 — مكان بتحب تشتغل فيه', ph:false,
+  cue:{en:'Describe a place where you like to study or work. You should say: where it is, what it looks like, what you do there, and explain why you like it.', ar:'اوصف مكان بتحب تدرس أو تشتغل فيه. قول: هو فين، شكله إيه، بتعمل فيه إيه، واشرح ليه بتحبه.'},
+  questions:[{en:'Do you prefer studying alone or with others?', ar:'تفضل تدرس لوحدك ولا مع ناس؟'}] },
+{ id:'b5s8', lvl:'b5', part:2, title:'Part 2 — عادة بتعملها كل يوم', ph:false,
+  cue:{en:'Describe a daily habit that helps you. You should say: what the habit is, when you started it, how you keep it, and explain how it helps you.', ar:'اوصف عادة يومية بتساعدك. قول: العادة إيه، بدأتها إمتى، بتحافظ عليها إزاي، واشرح بتساعدك إزاي.'},
+  questions:[{en:'Is it easy to start a new habit?', ar:'سهل تبدأ عادة جديدة؟'}] },
+{ id:'b5s9', lvl:'b5', part:3, title:'Part 3 — الشغل والمهارات', ph:false,
+  questions:[{en:'Why do some people change jobs often?', ar:'ليه ناس بتغير شغلها كتير؟'},{en:'Are qualifications or experience more important today?', ar:'الشهادات أهم ولا الخبرة النهاردة؟'},{en:'How will work change in the next twenty years?', ar:'الشغل هيتغير إزاي في العشرين سنة الجاية؟'},{en:'Should companies train new staff? Why?', ar:'لازم الشركات تدرب الموظفين الجدد؟ ليه؟'}] },
+{ id:'b5s10', lvl:'b5', part:3, title:'Part 3 — التعليم', ph:false,
+  questions:[{en:'Should university be free for everyone?', ar:'لازم الجامعة تكون مجانية للكل؟'},{en:'Is online learning as good as classroom learning?', ar:'التعلم الأونلاين زي الفصل؟'},{en:'What skills should schools teach that they do not teach now?', ar:'إيه المهارات اللي لازم المدارس تعلمها ومش بتعلمها دلوقتي؟'},{en:'How can teachers help students who fall behind?', ar:'المدرسين يساعدوا الطلبة اللي بيتأخروا إزاي؟'}] },
+{ id:'b5s11', lvl:'b5', part:3, title:'Part 3 — البيئة', ph:false,
+  questions:[{en:'Who is responsible for protecting the environment?', ar:'مين مسؤول عن حماية البيئة؟'},{en:'Are laws more effective than individual habits?', ar:'القوانين أكتر تأثيرًا من عادات الأفراد؟'},{en:'What can cities do to reduce waste?', ar:'المدن تعمل إيه لتقليل الهدر؟'},{en:'Do you think people will change their habits in the future?', ar:'شايف إن الناس هتغير عاداتها في المستقبل؟'}] },
+{ id:'b5s12', lvl:'b5', part:3, title:'Part 3 — التكنولوجيا والمجتمع', ph:false,
+  questions:[{en:'How has the internet changed the way people meet?', ar:'الإنترنت غير طريقة تعارف الناس إزاي؟'},{en:'Is it easier or harder to make friends now?', ar:'عمل الأصحاب أسهل ولا أصعب دلوقتي؟'},{en:'Should there be a limit on screen time for children?', ar:'لازم يكون فيه حد لوقت الشاشة للأطفال؟'},{en:'What will phones look like in twenty years?', ar:'الموبايلات هتبقى شكلها إيه بعد عشرين سنة؟'}] },
+];
+
+</script>
+<script>
 
 (function(){
   var D = window.DATA;
-  D.units = (window.L2_UNITS_A||[]).concat(window.L1_UNITS||[]).concat(D.units.filter(function(u){ return u.lvl!=='fnd' && u.lvl!=='b5'; }));
+  D.units = (window.L2_UNITS_A||[]).concat(window.L2_UNITS_B||[]).concat(window.L1_UNITS||[]).concat(D.units.filter(function(u){ return u.lvl!=='fnd' && u.lvl!=='b5'; }));
+  if(window.L2_META_B){ D.units.forEach(function(u){ if(window.L2_META_B[u.id]){ var m=window.L2_META_B[u.id]; u.skill=m.skill; u.task=m.task; u.taskAr=m.taskAr; u.canDo=m.canDo; u.ph=false; } }); }
   if(window.L2_META){ D.units.forEach(function(u){ if(window.L2_META[u.id]){ var m=window.L2_META[u.id]; u.skill=m.skill; u.task=m.task; u.taskAr=m.taskAr; u.canDo=m.canDo; u.ph=false; } }); }
   if(window.L1_META){ D.units.forEach(function(u){ if(window.L1_META[u.id]){ var m=window.L1_META[u.id]; u.skill=m.skill; u.task=m.task; u.taskAr=m.taskAr; u.canDo=m.canDo; u.ph=false; } }); }
-  D.listening = (window.L1_LISTENING||[]).concat(D.listening.filter(function(x){ return x.lvl!=='fnd'; }));
-  D.reading = (window.L1_READING||[]).concat(D.reading.filter(function(x){ return x.lvl!=='fnd'; }));
-  D.writing = (window.L1_WRITING||[]).concat(D.writing.filter(function(x){ return x.lvl!=='fnd'; }));
-  D.speaking = (window.L1_SPEAKING||[]).concat(D.speaking.filter(function(x){ return x.lvl!=='fnd'; }));
+  D.listening = (window.L2_LISTENING||[]).concat(window.L1_LISTENING||[]).concat(D.listening.filter(function(x){ return x.lvl!=='fnd' && x.lvl!=='b5'; }));
+  D.reading = (window.L2_READING||[]).concat(window.L1_READING||[]).concat(D.reading.filter(function(x){ return x.lvl!=='fnd' && x.lvl!=='b5'; }));
+  D.writing = (window.L2_WRITING||[]).concat(window.L1_WRITING||[]).concat(D.writing.filter(function(x){ return x.lvl!=='fnd' && x.lvl!=='b5'; }));
+  D.speaking = (window.L2_SPEAKING||[]).concat(window.L1_SPEAKING||[]).concat(D.speaking.filter(function(x){ return x.lvl!=='fnd' && x.lvl!=='b5'; }));
   D.ref = window.IELTS_REF || null;
 })();
 
@@ -1927,7 +2454,7 @@ SCREENS.lessons = function(){
       '<span class="val">'+(p.done?'✓':p.pct+'%')+'</span></a>';
   });
   h += '</div>';
-  h += '<div class="small muted" style="margin-top:12px;line-height:1.8">الهيكل النهائي: ١٢ وحدة في التأسيس و١٠ وحدات في مستوى ٥–٥٫٥. اللي ظاهر هنا ٤ وحدات نموذج مؤقت عشان تجرب الشكل والوظايف.</div>';
+  h += '<div class="small muted" style="margin-top:12px;line-height:1.8">الهيكل: ١٢ وحدة في التأسيس و١٠ وحدات في مستوى ٥–٥٫٥، وكل وحدة فيها مفردات وقواعد ونطق وتمرين.</div>';
   h += '</div>';
   return h;
 };
