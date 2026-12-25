@@ -314,8 +314,8 @@ window.DATA = {
          pkg:'com.saad.english', label:'إنجليزي آيلتس', key:'enapp.v1' },
 
   levels: [
-    { id:'fnd', code:'F1', name:'تأسيس آيلتس', en:'IELTS Foundation', note:'الأساس: مفردات وقواعد ونطق', band:'A2 → B1', units:4 },
-    { id:'b5',  code:'B5', name:'آيلتس ٥ – ٥٫٥', en:'IELTS 5.0–5.5', note:'تدريب آيلتس حقيقي', band:'5.0 – 5.5', units:4 }
+    { id:'fnd', code:'F1', name:'تأسيس آيلتس', en:'IELTS Foundation', note:'الأساس: مفردات وقواعد ونطق', band:'A2 → B1 · هدف ٤٫٠–٤٫٥', units:12 },
+    { id:'b5',  code:'B5', name:'آيلتس ٥ – ٥٫٥', en:'IELTS 5.0–5.5', note:'تدريب آيلتس حقيقي', band:'B1 → B2 · هدف ٥٫٠–٥٫٥', units:10 }
   ],
 
   units: [
@@ -564,6 +564,693 @@ window.DATA = {
 
 </script>
 <script>
+/* ===== مستوى التأسيس — ١٢ وحدة، ١٤٤ كلمة =====
+   محتوى أصلي بصياغة آيلتس، مش منسوخ من أي مصدر. كل كلمة: نطق + مثال إنجليزي + ترجمته. */
+window.L1_UNITS = [
+{ id:'f1u1', lvl:'fnd', no:1, title:'التعريف بالنفس', en:'Personal information', goal:'تقدّم نفسك في ٤ جمل وتفهم أسئلة البيانات الشخصية.',
+  vocab:[
+   {id:'w1', en:'name', ar:'اسم', ipa:'/neɪm/', pos:'noun', ex_en:'My name is Khaled.', ex_ar:'اسمي خالد.'},
+   {id:'w2', en:'surname', ar:'اسم العيلة', ipa:'/ˈsɜːneɪm/', pos:'noun', ex_en:'Please write your surname here.', ex_ar:'اكتب اسم عيلتك هنا.'},
+   {id:'w3', en:'age', ar:'عمر / سن', ipa:'/eɪdʒ/', pos:'noun', ex_en:'What is your age?', ex_ar:'عمرك كام؟'},
+   {id:'w4', en:'address', ar:'عنوان', ipa:'/əˈdres/', pos:'noun', ex_en:'I live at this address.', ex_ar:'أنا ساكن في العنوان ده.'},
+   {id:'w5', en:'phone number', ar:'رقم التليفون', ipa:'/fəʊn ˈnʌmbə/', pos:'noun', ex_en:'Can I have your phone number?', ex_ar:'ممكن رقم تليفونك؟'},
+   {id:'w6', en:'country', ar:'بلد', ipa:'/ˈkʌntri/', pos:'noun', ex_en:'Which country are you from?', ex_ar:'إنت من أنهي بلد؟'},
+   {id:'w7', en:'city', ar:'مدينة', ipa:'/ˈsɪti/', pos:'noun', ex_en:'I live in a small city.', ex_ar:'أنا ساكن في مدينة صغيرة.'},
+   {id:'w8', en:'married', ar:'متجوز', ipa:'/ˈmærid/', pos:'adj', ex_en:'Are you married?', ex_ar:'إنت متجوز؟'},
+   {id:'w9', en:'single', ar:'أعزب / غير متجوز', ipa:'/ˈsɪŋɡl/', pos:'adj', ex_en:'I am single.', ex_ar:'أنا أعزب.'},
+   {id:'w10', en:'job', ar:'وظيفة', ipa:'/dʒɒb/', pos:'noun', ex_en:'My job is hard but useful.', ex_ar:'وظيفتي صعبة بس مفيدة.'},
+   {id:'w11', en:'colleague', ar:'زميل شغل', ipa:'/ˈkɒliːɡ/', pos:'noun', ex_en:'My colleague speaks English well.', ex_ar:'زميلي في الشغل بيتكلم إنجليزي كويس.'},
+   {id:'w12', en:'neighbour', ar:'جار', ipa:'/ˈneɪbə/', pos:'noun', ex_en:'My neighbour has two children.', ex_ar:'جاري عنده طفلين.'}
+  ],
+  grammar:{ id:'g1', title:'فعل be: am / is / are', note:'I am · he/she/it is · you/we/they are. النفي: am not / is not / are not.',
+   ex:[{en:'I am from Egypt.', ar:'أنا من مصر.'},{en:'She is a nurse.', ar:'هي ممرضة.'},{en:'They are at home.', ar:'هما في البيت.'}],
+   ex_q:{q:'She ___ a nurse.', opts:['is','are','am'], a:0} },
+  pron:{ id:'p1', title:'صوت /ɪ/ القصير', note:'sit · live · this — مش /iː/ الطويلة زي seat',
+   items:[{w:'sit',ar:'يقعد'},{w:'live',ar:'يسكن'},{w:'this',ar:'ده'}] }
+},
+{ id:'f1u2', lvl:'fnd', no:2, title:'الروتين اليومي', en:'Daily routine', goal:'تحكي يومك بالترتيب وتقول المواعيد.',
+  vocab:[
+   {id:'w13', en:'wake up', ar:'يصحى', ipa:'/weɪk ʌp/', pos:'verb', ex_en:'I wake up at six.', ex_ar:'بصحى الساعة ستة.'},
+   {id:'w14', en:'get up', ar:'يقوم من السرير', ipa:'/ɡet ʌp/', pos:'verb', ex_en:'I get up after the alarm.', ex_ar:'بقوم من السرير بعد المنبه.'},
+   {id:'w15', en:'shower', ar:'دش', ipa:'/ˈʃaʊə/', pos:'noun', ex_en:'I take a shower every morning.', ex_ar:'باخد دش كل صباح.'},
+   {id:'w16', en:'breakfast', ar:'فطار', ipa:'/ˈbrekfəst/', pos:'noun', ex_en:'I have breakfast at home.', ex_ar:'بفطر في البيت.'},
+   {id:'w17', en:'leave', ar:'يمشي / يسيب', ipa:'/liːv/', pos:'verb', ex_en:'I leave home at seven.', ex_ar:'بمشي من البيت الساعة سبعة.'},
+   {id:'w18', en:'arrive', ar:'يوصل', ipa:'/əˈraɪv/', pos:'verb', ex_en:'I arrive at work early.', ex_ar:'بوصل الشغل بدري.'},
+   {id:'w19', en:'shift', ar:'وردية', ipa:'/ʃɪft/', pos:'noun', ex_en:'My shift starts at eight.', ex_ar:'ورديتي بتبدأ الساعة تمانية.'},
+   {id:'w20', en:'break', ar:'استراحة', ipa:'/breɪk/', pos:'noun', ex_en:'We have a short break.', ex_ar:'بناخد استراحة قصيرة.'},
+   {id:'w21', en:'finish', ar:'يخلص', ipa:'/ˈfɪnɪʃ/', pos:'verb', ex_en:'I finish at four.', ex_ar:'بخلص الساعة أربعة.'},
+   {id:'w22', en:'dinner', ar:'عشا', ipa:'/ˈdɪnə/', pos:'noun', ex_en:'We have dinner together.', ex_ar:'بنتعشا مع بعض.'},
+   {id:'w23', en:'sleep', ar:'ينام', ipa:'/sliːp/', pos:'verb', ex_en:'I sleep before eleven.', ex_ar:'بنام قبل الحداشر.'},
+   {id:'w24', en:'usually', ar:'عادةً', ipa:'/ˈjuːʒuəli/', pos:'adv', ex_en:'I usually walk to work.', ex_ar:'عادةً بمشي للشغل.'}
+  ],
+  grammar:{ id:'g2', title:'الحاضر البسيط', note:'I/you/we/they + الفعل · he/she/it + s. النفي: don\'t / doesn\'t.',
+   ex:[{en:'I start at eight.', ar:'ببدأ الساعة تمانية.'},{en:'She starts at nine.', ar:'هي بتبدأ الساعة تسعة.'},{en:'He does not work on Friday.', ar:'هو ما بيشتغلش يوم الجمعة.'}],
+   ex_q:{q:'He ___ at four.', opts:['finishes','finish','finishing'], a:0} },
+  pron:{ id:'p2', title:'نهاية -s في الأفعال', note:'starts /s/ · goes /z/ · finishes /ɪz/',
+   items:[{w:'starts',ar:'يبدأ'},{w:'goes',ar:'يروح'},{w:'finishes',ar:'يخلص'}] }
+},
+{ id:'f1u3', lvl:'fnd', no:3, title:'العيلة والناس', en:'Family and people', goal:'تتكلم عن عيلتك وتوصف شخص.',
+  vocab:[
+   {id:'w25', en:'parents', ar:'والدين', ipa:'/ˈpeərənts/', pos:'noun', ex_en:'My parents live in Tanta.', ex_ar:'والديّ ساكنين في طنطا.'},
+   {id:'w26', en:'mother', ar:'أم', ipa:'/ˈmʌðə/', pos:'noun', ex_en:'My mother is a teacher.', ex_ar:'أمي مدرسة.'},
+   {id:'w27', en:'father', ar:'أب', ipa:'/ˈfɑːðə/', pos:'noun', ex_en:'My father works in a factory.', ex_ar:'أبويا بيشتغل في مصنع.'},
+   {id:'w28', en:'brother', ar:'أخ', ipa:'/ˈbrʌðə/', pos:'noun', ex_en:'My brother is younger than me.', ex_ar:'أخويا أصغر مني.'},
+   {id:'w29', en:'sister', ar:'أخت', ipa:'/ˈsɪstə/', pos:'noun', ex_en:'My sister studies medicine.', ex_ar:'أختي بتدرس طب.'},
+   {id:'w30', en:'son', ar:'ابن', ipa:'/sʌn/', pos:'noun', ex_en:'Their son is five years old.', ex_ar:'ابنهم عنده خمس سنين.'},
+   {id:'w31', en:'daughter', ar:'بنت (ابنة)', ipa:'/ˈdɔːtə/', pos:'noun', ex_en:'Her daughter goes to school.', ex_ar:'بنتها بتروح المدرسة.'},
+   {id:'w32', en:'wife', ar:'زوجة', ipa:'/waɪf/', pos:'noun', ex_en:'His wife is a nurse.', ex_ar:'مراته ممرضة.'},
+   {id:'w33', en:'husband', ar:'زوج', ipa:'/ˈhʌzbənd/', pos:'noun', ex_en:'Her husband cooks well.', ex_ar:'جوزها بيطبخ كويس.'},
+   {id:'w34', en:'child', ar:'طفل', ipa:'/tʃaɪld/', pos:'noun', ex_en:'Every child needs sleep.', ex_ar:'كل طفل محتاج نوم.'},
+   {id:'w35', en:'grandfather', ar:'جد', ipa:'/ˈɡrænfɑːðə/', pos:'noun', ex_en:'My grandfather is eighty.', ex_ar:'جدي عنده تمانين سنة.'},
+   {id:'w36', en:'relative', ar:'قريب (من العيلة)', ipa:'/ˈrelətɪv/', pos:'noun', ex_en:'We visit our relatives on Friday.', ex_ar:'بنزور قرايبنا يوم الجمعة.'}
+  ],
+  grammar:{ id:'g3', title:'الملكية: my / his / her + \'s', note:'my mother · his wife · Sara\'s brother',
+   ex:[{en:'My sister is a nurse.', ar:'أختي ممرضة.'},{en:'Khaled\'s father is a driver.', ar:'أبو خالد سواق.'}],
+   ex_q:{q:'This is ___ book. (أنا)', opts:['my','me','I'], a:0} },
+  pron:{ id:'p3', title:'صوت /θ/ و /ð/', note:'three /θ/ · this /ð/ — اللسان بين الأسنان',
+   items:[{w:'three',ar:'تلاتة'},{w:'this',ar:'ده'},{w:'mother',ar:'أم'}] }
+},
+{ id:'f1u4', lvl:'fnd', no:4, title:'البيت والسكن', en:'Home and accommodation', goal:'توصف شقة وتسأل عن الإيجار.',
+  vocab:[
+   {id:'w37', en:'flat', ar:'شقة', ipa:'/flæt/', pos:'noun', ex_en:'I rent a small flat.', ex_ar:'أنا بأجر شقة صغيرة.'},
+   {id:'w38', en:'rent', ar:'إيجار / يأجر', ipa:'/rent/', pos:'noun', ex_en:'The rent is high.', ex_ar:'الإيجار عالي.'},
+   {id:'w39', en:'landlord', ar:'صاحب العقار', ipa:'/ˈlændlɔːd/', pos:'noun', ex_en:'The landlord lives downstairs.', ex_ar:'صاحب العقار ساكن تحت.'},
+   {id:'w40', en:'furniture', ar:'أثاث', ipa:'/ˈfɜːnɪtʃə/', pos:'noun', ex_en:'The flat has new furniture.', ex_ar:'الشقة فيها أثاث جديد.'},
+   {id:'w41', en:'kitchen', ar:'مطبخ', ipa:'/ˈkɪtʃɪn/', pos:'noun', ex_en:'The kitchen is small but clean.', ex_ar:'المطبخ صغير بس نضيف.'},
+   {id:'w42', en:'bedroom', ar:'أوضة نوم', ipa:'/ˈbedruːm/', pos:'noun', ex_en:'There are two bedrooms.', ex_ar:'فيه أوضتين نوم.'},
+   {id:'w43', en:'balcony', ar:'بلكونة', ipa:'/ˈbælkəni/', pos:'noun', ex_en:'We sit on the balcony at night.', ex_ar:'بنقعد على البلكونة بالليل.'},
+   {id:'w44', en:'lift', ar:'أسانسير', ipa:'/lɪft/', pos:'noun', ex_en:'The building has no lift.', ex_ar:'العمارة مافيهاش أسانسير.'},
+   {id:'w45', en:'noisy', ar:'مزعج الصوت', ipa:'/ˈnɔɪzi/', pos:'adj', ex_en:'The street is noisy.', ex_ar:'الشارع صوته عالي.'},
+   {id:'w46', en:'quiet', ar:'هادي', ipa:'/ˈkwaɪət/', pos:'adj', ex_en:'The area is quiet at night.', ex_ar:'المنطقة هادية بالليل.'},
+   {id:'w47', en:'move in', ar:'يسكن / ينتقل للسكن', ipa:'/muːv ɪn/', pos:'verb', ex_en:'We move in next week.', ex_ar:'هنسكن الأسبوع الجاي.'},
+   {id:'w48', en:'deposit', ar:'تأمين / عربون', ipa:'/dɪˈpɒzɪt/', pos:'noun', ex_en:'They ask for one month deposit.', ex_ar:'بيطلبوا تأمين شهر.'}
+  ],
+  grammar:{ id:'g4', title:'There is / There are', note:'There is + مفرد · There are + جمع. النفي: There isn\'t / There aren\'t.',
+   ex:[{en:'There is a lift in the building.', ar:'فيه أسانسير في العمارة.'},{en:'There are two bedrooms.', ar:'فيه أوضتين نوم.'}],
+   ex_q:{q:'___ two bedrooms in the flat.', opts:['There are','There is','It is'], a:0} },
+  pron:{ id:'p4', title:'الصوت الخفيف /ə/', note:'الكلمة فيها مقطع ضعيف سريع: banana /bəˈnɑːnə/',
+   items:[{w:'banana',ar:'موز'},{w:'address',ar:'عنوان'},{w:'about',ar:'عن / حوالي'}] }
+},
+{ id:'f1u5', lvl:'fnd', no:5, title:'الأكل والشرا', en:'Food and shopping', goal:'تشتري وتطلب أكل وتسأل عن السعر.',
+  vocab:[
+   {id:'w49', en:'market', ar:'سوق', ipa:'/ˈmɑːkɪt/', pos:'noun', ex_en:'I buy fruit at the market.', ex_ar:'بشتري فاكهة من السوق.'},
+   {id:'w50', en:'price', ar:'سعر', ipa:'/praɪs/', pos:'noun', ex_en:'What is the price?', ex_ar:'السعر كام؟'},
+   {id:'w51', en:'cheap', ar:'رخيص', ipa:'/tʃiːp/', pos:'adj', ex_en:'Vegetables are cheap here.', ex_ar:'الخضار هنا رخيص.'},
+   {id:'w52', en:'expensive', ar:'غالي', ipa:'/ɪkˈspensɪv/', pos:'adj', ex_en:'This restaurant is expensive.', ex_ar:'المطعم ده غالي.'},
+   {id:'w53', en:'receipt', ar:'فاتورة / إيصال', ipa:'/rɪˈsiːt/', pos:'noun', ex_en:'Keep the receipt, please.', ex_ar:'احتفظ بالفاتورة لو سمحت.'},
+   {id:'w54', en:'change', ar:'باقي (فكة)', ipa:'/tʃeɪndʒ/', pos:'noun', ex_en:'Here is your change.', ex_ar:'اتفضل الباقي.'},
+   {id:'w55', en:'order', ar:'يطلب', ipa:'/ˈɔːdə/', pos:'verb', ex_en:'I would like to order now.', ex_ar:'عايز أطلب دلوقتي.'},
+   {id:'w56', en:'menu', ar:'منيو', ipa:'/ˈmenjuː/', pos:'noun', ex_en:'Can I see the menu?', ex_ar:'ممكن أشوف المنيو؟'},
+   {id:'w57', en:'bill', ar:'حساب', ipa:'/bɪl/', pos:'noun', ex_en:'Could we have the bill?', ex_ar:'ممكن الحساب؟'},
+   {id:'w58', en:'fresh', ar:'طازج', ipa:'/freʃ/', pos:'adj', ex_en:'The bread is fresh.', ex_ar:'العيش طازج.'},
+   {id:'w59', en:'frozen', ar:'مجمد', ipa:'/ˈfrəʊzn/', pos:'adj', ex_en:'I buy frozen vegetables sometimes.', ex_ar:'بشتري خضار مجمد ساعات.'},
+   {id:'w60', en:'discount', ar:'خصم', ipa:'/ˈdɪskaʊnt/', pos:'noun', ex_en:'There is a discount today.', ex_ar:'فيه خصم النهاردة.'}
+  ],
+  grammar:{ id:'g5', title:'some / any / a lot of', note:'some في الإثبات · any في النفي والسؤال',
+   ex:[{en:'I need some milk.', ar:'محتاج شوية لبن.'},{en:'We do not have any bread.', ar:'معندناش عيش.'}],
+   ex_q:{q:'Do you have ___ water?', opts:['any','some','a'], a:0} },
+  pron:{ id:'p6', title:'/æ/ قصيرة و /e/', note:'man /æ/ · men /e/ — افتح بقك أكتر في الأولى',
+   items:[{w:'man',ar:'راجل'},{w:'men',ar:'رجالة'},{w:'bread',ar:'عيش'}] }
+},
+{ id:'f1u6', lvl:'fnd', no:6, title:'الصحة والجسم', en:'Health and body', goal:'توصف وجع وتحجز عند الدكتور.',
+  vocab:[
+   {id:'w61', en:'headache', ar:'صداع', ipa:'/ˈhedeɪk/', pos:'noun', ex_en:'I have a headache.', ex_ar:'عندي صداع.'},
+   {id:'w62', en:'fever', ar:'حرارة', ipa:'/ˈfiːvə/', pos:'noun', ex_en:'The child has a fever.', ex_ar:'الطفل عنده حرارة.'},
+   {id:'w63', en:'pain', ar:'وجع', ipa:'/peɪn/', pos:'noun', ex_en:'I feel pain in my back.', ex_ar:'بحس بوجع في ضهري.'},
+   {id:'w64', en:'medicine', ar:'دوا', ipa:'/ˈmedsn/', pos:'noun', ex_en:'Take the medicine after food.', ex_ar:'خد الدوا بعد الأكل.'},
+   {id:'w65', en:'pharmacy', ar:'صيدلية', ipa:'/ˈfɑːməsi/', pos:'noun', ex_en:'The pharmacy is open late.', ex_ar:'الصيدلية فاتحة لوقت متأخر.'},
+   {id:'w66', en:'appointment', ar:'ميعاد (حجز)', ipa:'/əˈpɔɪntmənt/', pos:'noun', ex_en:'I have an appointment at three.', ex_ar:'عندي ميعاد الساعة تلاتة.'},
+   {id:'w67', en:'nurse', ar:'ممرض/ة', ipa:'/nɜːs/', pos:'noun', ex_en:'The nurse checked my blood pressure.', ex_ar:'الممرضة قاست ضغطي.'},
+   {id:'w68', en:'patient', ar:'مريض', ipa:'/ˈpeɪʃnt/', pos:'noun', ex_en:'The doctor sees ten patients a day.', ex_ar:'الدكتور بيشوف عشرة مرضى في اليوم.'},
+   {id:'w69', en:'injury', ar:'إصابة', ipa:'/ˈɪndʒəri/', pos:'noun', ex_en:'He has a small injury on his hand.', ex_ar:'عنده إصابة صغيرة في إيده.'},
+   {id:'w70', en:'recover', ar:'يتعافى', ipa:'/rɪˈkʌvə/', pos:'verb', ex_en:'She recovered after a week.', ex_ar:'هي اتعافت بعد أسبوع.'},
+   {id:'w71', en:'healthy', ar:'صحي', ipa:'/ˈhelθi/', pos:'adj', ex_en:'Walking every day is healthy.', ex_ar:'المشي كل يوم صحي.'},
+   {id:'w72', en:'tired', ar:'تعبان', ipa:'/ˈtaɪəd/', pos:'adj', ex_en:'I am tired after the night shift.', ex_ar:'أنا تعبان بعد وردية الليل.'}
+  ],
+  grammar:{ id:'g6', title:'have / has', note:'I/you/we/they have · he/she/it has',
+   ex:[{en:'I have a headache.', ar:'عندي صداع.'},{en:'She has a fever.', ar:'عندها حرارة.'}],
+   ex_q:{q:'He ___ a bad cough.', opts:['has','have','is'], a:0} },
+  pron:{ id:'p7', title:'/v/ و /f/', note:'very /v/ · fan /f/ — الشفة تحت الأسنان',
+   items:[{w:'very',ar:'جدًا'},{w:'fever',ar:'حرارة'},{w:'feel',ar:'يحس'}] }
+},
+{ id:'f1u7', lvl:'fnd', no:7, title:'الشغل والوظايف', en:'Work and jobs', goal:'تتكلم عن شغلك ومهاراتك.',
+  vocab:[
+   {id:'w73', en:'apply', ar:'يقدّم (على وظيفة)', ipa:'/əˈplaɪ/', pos:'verb', ex_en:'I want to apply for this job.', ex_ar:'عايز أقدم على الوظيفة دي.'},
+   {id:'w74', en:'interview', ar:'مقابلة', ipa:'/ˈɪntəvjuː/', pos:'noun', ex_en:'My interview is on Sunday.', ex_ar:'مقابلتي يوم الحد.'},
+   {id:'w75', en:'experience', ar:'خبرة', ipa:'/ɪkˈspɪəriəns/', pos:'noun', ex_en:'I have two years of experience.', ex_ar:'عندي خبرة سنتين.'},
+   {id:'w76', en:'salary', ar:'راتب', ipa:'/ˈsæləri/', pos:'noun', ex_en:'The salary is good.', ex_ar:'الراتب كويس.'},
+   {id:'w77', en:'full-time', ar:'دوام كامل', ipa:'/fʊl taɪm/', pos:'adj', ex_en:'I work full-time.', ex_ar:'بشتغل دوام كامل.'},
+   {id:'w78', en:'part-time', ar:'دوام جزئي', ipa:'/pɑːt taɪm/', pos:'adj', ex_en:'She has a part-time job.', ex_ar:'عندها شغل دوام جزئي.'},
+   {id:'w79', en:'manager', ar:'مدير', ipa:'/ˈmænɪdʒə/', pos:'noun', ex_en:'My manager is fair.', ex_ar:'مديري عادل.'},
+   {id:'w80', en:'staff', ar:'الموظفين', ipa:'/stɑːf/', pos:'noun', ex_en:'The staff are friendly.', ex_ar:'الموظفين ودودين.'},
+   {id:'w81', en:'training', ar:'تدريب', ipa:'/ˈtreɪnɪŋ/', pos:'noun', ex_en:'We get training every year.', ex_ar:'بناخد تدريب كل سنة.'},
+   {id:'w82', en:'overtime', ar:'ساعات إضافية', ipa:'/ˈəʊvətaɪm/', pos:'noun', ex_en:'I worked overtime last week.', ex_ar:'اشتغلت ساعات إضافية الأسبوع اللي فات.'},
+   {id:'w83', en:'contract', ar:'عقد', ipa:'/ˈkɒntrækt/', pos:'noun', ex_en:'I signed a one-year contract.', ex_ar:'وقعت عقد سنة.'},
+   {id:'w84', en:'skill', ar:'مهارة', ipa:'/skɪl/', pos:'noun', ex_en:'English is an important skill.', ex_ar:'الإنجليزي مهارة مهمة.'}
+  ],
+  grammar:{ id:'g7', title:'الحاضر المستمر', note:'am/is/are + فعل+ing للحاجة اللي بتحصل دلوقتي',
+   ex:[{en:'I am working now.', ar:'أنا بشتغل دلوقتي.'},{en:'They are having a break.', ar:'هما بياخدوا استراحة دلوقتي.'}],
+   ex_q:{q:'She ___ for a new job.', opts:['is looking','look','looks'], a:0} },
+  pron:{ id:'p8', title:'التشديد في الكلمات الطويلة', note:'الاسم غالبًا في الأول، الفعل في الآخر: RECord / reCORD',
+   items:[{w:'salary',ar:'راتب'},{w:'experience',ar:'خبرة'},{w:'manager',ar:'مدير'}] }
+},
+{ id:'f1u8', lvl:'fnd', no:8, title:'السفر والمواصلات', en:'Travel and transport', goal:'تشتري تذكرة وتسأل عن ميعاد القطر.',
+  vocab:[
+   {id:'w85', en:'ticket', ar:'تذكرة', ipa:'/ˈtɪkɪt/', pos:'noun', ex_en:'I need a ticket to Cairo.', ex_ar:'عايز تذكرة للقاهرة.'},
+   {id:'w86', en:'platform', ar:'رصيف', ipa:'/ˈplætfɔːm/', pos:'noun', ex_en:'The train leaves from platform four.', ex_ar:'القطر بيقوم من رصيف أربعة.'},
+   {id:'w87', en:'return ticket', ar:'تذكرة ذهاب وعودة', ipa:'/rɪˈtɜːn ˈtɪkɪt/', pos:'noun', ex_en:'A return ticket, please.', ex_ar:'تذكرة ذهاب وعودة لو سمحت.'},
+   {id:'w88', en:'luggage', ar:'شنط / عفش', ipa:'/ˈlʌɡɪdʒ/', pos:'noun', ex_en:'My luggage is heavy.', ex_ar:'شنطي تقيلة.'},
+   {id:'w89', en:'delay', ar:'تأخير', ipa:'/dɪˈleɪ/', pos:'noun', ex_en:'There is a delay of twenty minutes.', ex_ar:'فيه تأخير عشرين دقيقة.'},
+   {id:'w90', en:'board', ar:'يركب (طيارة/قطر)', ipa:'/bɔːd/', pos:'verb', ex_en:'We board at half past nine.', ex_ar:'بنركب الساعة تسعة ونص.'},
+   {id:'w91', en:'passport', ar:'جواز سفر', ipa:'/ˈpɑːspɔːt/', pos:'noun', ex_en:'Show your passport, please.', ex_ar:'اعرض جواز سفرك لو سمحت.'},
+   {id:'w92', en:'destination', ar:'جهة الوصول', ipa:'/ˌdestɪˈneɪʃn/', pos:'noun', ex_en:'What is your destination?', ex_ar:'جهة وصولك إيه؟'},
+   {id:'w93', en:'journey', ar:'رحلة / مشوار', ipa:'/ˈdʒɜːni/', pos:'noun', ex_en:'The journey takes two hours.', ex_ar:'الرحلة بتاخد ساعتين.'},
+   {id:'w94', en:'book', ar:'يحجز', ipa:'/bʊk/', pos:'verb', ex_en:'I booked the ticket online.', ex_ar:'حجزت التذكرة أونلاين.'},
+   {id:'w95', en:'cancel', ar:'يلغي', ipa:'/ˈkænsl/', pos:'verb', ex_en:'They cancelled the trip.', ex_ar:'هم لغوا الرحلة.'},
+   {id:'w96', en:'arrive at', ar:'يوصل إلى (مكان)', ipa:'/əˈraɪv æt/', pos:'phrase', ex_en:'We arrive at the station at six.', ex_ar:'بنوصل المحطة الساعة ستة.'}
+  ],
+  grammar:{ id:'g8', title:'الماضي البسيط (الأفعال المنتظمة)', note:'الفعل + ed: book → booked · arrive → arrived',
+   ex:[{en:'I booked two tickets.', ar:'حجزت تذكرتين.'},{en:'The train arrived late.', ar:'القطر وصل متأخر.'}],
+   ex_q:{q:'We ___ the hotel last week.', opts:['booked','book','booking'], a:0} },
+  pron:{ id:'p9', title:'نهايات -ed', note:'booked /t/ · arrived /d/ · wanted /ɪd/',
+   items:[{w:'booked',ar:'حجز'},{w:'arrived',ar:'وصل'},{w:'wanted',ar:'أراد'}] }
+},
+{ id:'f1u9', lvl:'fnd', no:9, title:'الدراسة والتعليم', en:'Study and education', goal:'تتكلم عن دراستك وتفهم تعليمات الكورس.',
+  vocab:[
+   {id:'w97', en:'course', ar:'كورس / دورة', ipa:'/kɔːs/', pos:'noun', ex_en:'I take an English course.', ex_ar:'باخد كورس إنجليزي.'},
+   {id:'w98', en:'term', ar:'ترم دراسي', ipa:'/tɜːm/', pos:'noun', ex_en:'The term starts in October.', ex_ar:'الترم بيبدأ في أكتوبر.'},
+   {id:'w99', en:'subject', ar:'مادة دراسية', ipa:'/ˈsʌbdʒɪkt/', pos:'noun', ex_en:'My favourite subject is biology.', ex_ar:'مادتي المفضلة هي الأحياء.'},
+   {id:'w100', en:'exam', ar:'امتحان', ipa:'/ɪɡˈzæm/', pos:'noun', ex_en:'The exam is next Monday.', ex_ar:'الامتحان الاثنين الجاي.'},
+   {id:'w101', en:'pass', ar:'ينجح', ipa:'/pɑːs/', pos:'verb', ex_en:'I passed the test.', ex_ar:'نجحت في الاختبار.'},
+   {id:'w102', en:'fail', ar:'يرسب', ipa:'/feɪl/', pos:'verb', ex_en:'He failed the first attempt.', ex_ar:'هو رسب في أول محاولة.'},
+   {id:'w103', en:'homework', ar:'واجب', ipa:'/ˈhəʊmwɜːk/', pos:'noun', ex_en:'I do my homework at night.', ex_ar:'بعمل واجبي بالليل.'},
+   {id:'w104', en:'lecture', ar:'محاضرة', ipa:'/ˈlektʃə/', pos:'noun', ex_en:'The lecture starts at nine.', ex_ar:'المحاضرة بتبدأ الساعة تسعة.'},
+   {id:'w105', en:'notes', ar:'ملاحظات', ipa:'/nəʊts/', pos:'noun', ex_en:'I take notes in class.', ex_ar:'باخد ملاحظات في الحصة.'},
+   {id:'w106', en:'library', ar:'مكتبة', ipa:'/ˈlaɪbrəri/', pos:'noun', ex_en:'The library is quiet.', ex_ar:'المكتبة هادية.'},
+   {id:'w107', en:'degree', ar:'شهادة جامعية', ipa:'/dɪˈɡriː/', pos:'noun', ex_en:'She has a degree in nursing.', ex_ar:'عندها بكالوريوس تمريض.'},
+   {id:'w108', en:'improve', ar:'يتحسن / يحسّن', ipa:'/ɪmˈpruːv/', pos:'verb', ex_en:'I want to improve my English.', ex_ar:'عايز أحسّن إنجليزي.'}
+  ],
+  grammar:{ id:'g9', title:'الماضي البسيط (الأفعال الشاذة)', note:'go → went · have → had · take → took. السؤال: Did you …?',
+   ex:[{en:'I went to the library yesterday.', ar:'رحت المكتبة امبارح.'},{en:'Did you finish the homework?', ar:'خلصت الواجب؟'}],
+   ex_q:{q:'I ___ the exam last term.', opts:['took','take','taken'], a:0} },
+  pron:{ id:'p10', title:'صوت /ŋ/', note:'thinking · English · long — مش /n/ عادية',
+   items:[{w:'English',ar:'إنجليزي'},{w:'thinking',ar:'بيفكر'},{w:'long',ar:'طويل'}] }
+},
+{ id:'f1u10', lvl:'fnd', no:10, title:'الجو والبيئة', en:'Weather and environment', goal:'تتكلم عن الجو وتفهم نشرة مختصرة.',
+  vocab:[
+   {id:'w109', en:'forecast', ar:'توقعات الجو', ipa:'/ˈfɔːkɑːst/', pos:'noun', ex_en:'The forecast says it will rain.', ex_ar:'التوقعات بتقول هيبقى فيه مطر.'},
+   {id:'w110', en:'cloudy', ar:'غايم', ipa:'/ˈklaʊdi/', pos:'adj', ex_en:'It is cloudy today.', ex_ar:'الجو غايم النهاردة.'},
+   {id:'w111', en:'rain', ar:'مطر / تمطر', ipa:'/reɪn/', pos:'noun', ex_en:'The rain started at noon.', ex_ar:'المطر بدأ الضهر.'},
+   {id:'w112', en:'wind', ar:'ريح', ipa:'/wɪnd/', pos:'noun', ex_en:'There is strong wind today.', ex_ar:'فيه ريح قوية النهاردة.'},
+   {id:'w113', en:'temperature', ar:'درجة الحرارة', ipa:'/ˈtemprətʃə/', pos:'noun', ex_en:'The temperature is thirty degrees.', ex_ar:'درجة الحرارة تلاتين.'},
+   {id:'w114', en:'season', ar:'فصل (من السنة)', ipa:'/ˈsiːzn/', pos:'noun', ex_en:'Summer is a hot season.', ex_ar:'الصيف فصل حر.'},
+   {id:'w115', en:'pollution', ar:'تلوث', ipa:'/pəˈluːʃn/', pos:'noun', ex_en:'Air pollution is a big problem.', ex_ar:'تلوث الهوا مشكلة كبيرة.'},
+   {id:'w116', en:'recycle', ar:'يعيد التدوير', ipa:'/ˌriːˈsaɪkl/', pos:'verb', ex_en:'We recycle paper and plastic.', ex_ar:'بنعيد تدوير الورق والبلاستيك.'},
+   {id:'w117', en:'waste', ar:'مخلفات / هدر', ipa:'/weɪst/', pos:'noun', ex_en:'Do not waste water.', ex_ar:'متهدرش الميه.'},
+   {id:'w118', en:'energy', ar:'طاقة', ipa:'/ˈenədʒi/', pos:'noun', ex_en:'Solar energy is clean.', ex_ar:'طاقة الشمس نضيفة.'},
+   {id:'w119', en:'flood', ar:'فيضان / غرق', ipa:'/flʌd/', pos:'noun', ex_en:'The flood closed the road.', ex_ar:'الفيضان قفل الطريق.'},
+   {id:'w120', en:'dry', ar:'جاف / ناشف', ipa:'/draɪ/', pos:'adj', ex_en:'The air is dry in summer.', ex_ar:'الهوا ناشف في الصيف.'}
+  ],
+  grammar:{ id:'g10', title:'المقارنة والتفضيل', note:'hot → hotter → the hottest · useful → more useful → the most useful',
+   ex:[{en:'Summer is hotter than spring.', ar:'الصيف أحر من الربيع.'},{en:'This is the hottest month.', ar:'ده أحر شهر.'}],
+   ex_q:{q:'Cairo is ___ than Tanta.', opts:['bigger','big','biggest'], a:0} },
+  pron:{ id:'p11', title:'/w/ و /v/', note:'weather /w/ · very /v/ — /w/ الشفتين مدورين',
+   items:[{w:'weather',ar:'جو'},{w:'wind',ar:'ريح'},{w:'very',ar:'جدًا'}] }
+},
+{ id:'f1u11', lvl:'fnd', no:11, title:'وقت الفراغ', en:'Free time and hobbies', goal:'تتكلم عن اللي بتحبه واللي بتعمله في وقتك.',
+  vocab:[
+   {id:'w121', en:'hobby', ar:'هواية', ipa:'/ˈhɒbi/', pos:'noun', ex_en:'My hobby is reading.', ex_ar:'هوايتي القراية.'},
+   {id:'w122', en:'prefer', ar:'يفضّل', ipa:'/prɪˈfɜː/', pos:'verb', ex_en:'I prefer tea to coffee.', ex_ar:'بفضّل الشاي على القهوة.'},
+   {id:'w123', en:'enjoy', ar:'يستمتع', ipa:'/ɪnˈdʒɔɪ/', pos:'verb', ex_en:'I enjoy walking by the river.', ex_ar:'بستمتع بالمشي جانب النهر.'},
+   {id:'w124', en:'join', ar:'ينضم / يشترك', ipa:'/dʒɔɪn/', pos:'verb', ex_en:'I joined a sports club.', ex_ar:'اشتركت في نادي رياضي.'},
+   {id:'w125', en:'club', ar:'نادي', ipa:'/klʌb/', pos:'noun', ex_en:'The club opens at five.', ex_ar:'النادي بيفتح الساعة خمسة.'},
+   {id:'w126', en:'exercise', ar:'تمرين / يتمرن', ipa:'/ˈeksəsaɪz/', pos:'noun', ex_en:'Exercise helps you sleep.', ex_ar:'التمرين بيساعدك تنام.'},
+   {id:'w127', en:'spend time', ar:'يقضي وقت', ipa:'/spend taɪm/', pos:'phrase', ex_en:'I spend time with my family.', ex_ar:'بقضي وقت مع عيلتي.'},
+   {id:'w128', en:'relaxing', ar:'مريح', ipa:'/rɪˈlæksɪŋ/', pos:'adj', ex_en:'Music is relaxing.', ex_ar:'الموسيقى مريحة.'},
+   {id:'w129', en:'bored', ar:'زهقان', ipa:'/bɔːd/', pos:'adj', ex_en:'I am bored at home.', ex_ar:'أنا زهقان في البيت.'},
+   {id:'w130', en:'exciting', ar:'مثير / مشوق', ipa:'/ɪkˈsaɪtɪŋ/', pos:'adj', ex_en:'The match was exciting.', ex_ar:'الماتش كان مشوق.'},
+   {id:'w131', en:'meet', ar:'يقابل', ipa:'/miːt/', pos:'verb', ex_en:'We meet every Friday.', ex_ar:'بنتقابل كل جمعة.'},
+   {id:'w132', en:'weekend', ar:'ويك إند / آخر الأسبوع', ipa:'/ˌwiːkˈend/', pos:'noun', ex_en:'I rest at the weekend.', ex_ar:'برتاح في الويك إند.'}
+  ],
+  grammar:{ id:'g11', title:'like / enjoy + فعل+ing', note:'I like reading · I enjoy swimming · I would like to travel',
+   ex:[{en:'I like playing football.', ar:'بحب ألعب كورة.'},{en:'She enjoys cooking.', ar:'هي بتستمتع بالطبخ.'}],
+   ex_q:{q:'I enjoy ___ music.', opts:['listening to','listen','to listen'], a:0} },
+  pron:{ id:'p12', title:'الاختصارات والربط', note:'I\'d like · don\'t · it\'s — الحروف بتتاكل في الكلام السريع',
+   items:[{w:"I'd like",ar:'عايز'},{w:"don't",ar:'ما (نفي)'},{w:"it's",ar:'هو / إنه'}] }
+},
+{ id:'f1u12', lvl:'fnd', no:12, title:'الأماكن والاتجاهات', en:'Places and directions', goal:'تسأل عن مكان وتفهم اتجاهات.',
+  vocab:[
+   {id:'w133', en:'corner', ar:'ناصية / ركن', ipa:'/ˈkɔːnə/', pos:'noun', ex_en:'The pharmacy is on the corner.', ex_ar:'الصيدلية على الناصية.'},
+   {id:'w134', en:'opposite', ar:'قبالة', ipa:'/ˈɒpəzɪt/', pos:'prep', ex_en:'The bank is opposite the mosque.', ex_ar:'البنك قبالة الجامع.'},
+   {id:'w135', en:'next to', ar:'جنب', ipa:'/nekst tuː/', pos:'prep', ex_en:'The café is next to the school.', ex_ar:'الكافيه جنب المدرسة.'},
+   {id:'w136', en:'roundabout', ar:'دوار', ipa:'/ˈraʊndəbaʊt/', pos:'noun', ex_en:'Turn left at the roundabout.', ex_ar:'خد شمال عند الدوار.'},
+   {id:'w137', en:'straight', ar:'على طول', ipa:'/streɪt/', pos:'adv', ex_en:'Go straight for two hundred metres.', ex_ar:'امشي على طول ميتين متر.'},
+   {id:'w138', en:'turn', ar:'يلف / يتجه', ipa:'/tɜːn/', pos:'verb', ex_en:'Turn right after the bridge.', ex_ar:'خد يمين بعد الكوبري.'},
+   {id:'w139', en:'near', ar:'قريب', ipa:'/nɪə/', pos:'prep', ex_en:'The station is near my house.', ex_ar:'المحطة قريبة من بيتي.'},
+   {id:'w140', en:'far', ar:'بعيد', ipa:'/fɑː/', pos:'adj', ex_en:'The airport is far from here.', ex_ar:'المطار بعيد من هنا.'},
+   {id:'w141', en:'map', ar:'خريطة', ipa:'/mæp/', pos:'noun', ex_en:'Look at the map, please.', ex_ar:'بص على الخريطة لو سمحت.'},
+   {id:'w142', en:'crossing', ar:'معبر / تقاطع', ipa:'/ˈkrɒsɪŋ/', pos:'noun', ex_en:'Use the crossing, not the road.', ex_ar:'استخدم المعبر مش الطريق.'},
+   {id:'w143', en:'building', ar:'مبنى / عمارة', ipa:'/ˈbɪldɪŋ/', pos:'noun', ex_en:'The building is tall.', ex_ar:'المبنى عالي.'},
+   {id:'w144', en:'entrance', ar:'مدخل', ipa:'/ˈentrəns/', pos:'noun', ex_en:'The entrance is at the back.', ex_ar:'المدخل في الخلف.'}
+  ],
+  grammar:{ id:'g12', title:'حروف المكان والأمر', note:'in / on / at · الأمر: Turn left · Go straight',
+   ex:[{en:'The bank is on the left.', ar:'البنك على الشمال.'},{en:'Turn right at the lights.', ar:'خد يمين عند الإشارة.'}],
+   ex_q:{q:'The café is ___ the school.', opts:['next to','next','to next'], a:0} },
+  pron:{ id:'p5', title:'نغمة السؤال', note:'الأسئلة بـ yes/no بتطلع النغمة في الآخر · أسئلة wh- بتنزل',
+   items:[{w:'Is it far?',ar:'هو بعيد؟'},{w:'Where is the bank?',ar:'البنك فين؟'},{w:'Turn left, please.',ar:'خد شمال لو سمحت.'}] }
+}
+];
+
+</script>
+<script>
+/* ===== مستوى التأسيس — استماع وقراءة بشكل آيلتس =====
+   الشكل من IELTS Academic test format (ielts.org). النصوص والأسئلة أصلية، مش منسوخة. */
+window.L1_LISTENING = [
+{ id:'l1', lvl:'fnd', part:1, section:1, title:'حجز ميعاد في عيادة', type:'form', typeAr:'ملء نموذج (Form completion)', ph:false,
+  audio:'Good morning, Riverside Clinic. How can I help you? I would like to book an appointment, please. Certainly. Could I take your name? Yes, it is Khaled Hassan. Could you spell the surname? H-A-S-S-A-N. Thank you. And when would you like to come? Thursday afternoon, please. We have three thirty or five o clock. Three thirty is fine. And could I have a phone number? Yes, it is zero one zero two, four five six, seven eight nine. Perfect. See you on Thursday.',
+  questions:[
+   {q:'الاسم الأول (First name)', type:'gap', a:'Khaled'},
+   {q:'اسم العيلة متهجّي (Surname)', type:'gap', a:'Hassan'},
+   {q:'اليوم', type:'gap', a:'Thursday'},
+   {q:'الساعة', type:'gap', a:'3:30'},
+   {q:'نوع الموعد', type:'mcq', opts:['حجز جديد','إلغاء','استفسار'], a:0},
+   {q:'رقم التليفون بيبدأ بـ', type:'gap', a:'0102'}
+  ]},
+{ id:'l2', lvl:'fnd', part:1, section:1, title:'حجز أوضة في فندق', type:'form', typeAr:'ملء نموذج (Form completion)', ph:false,
+  audio:'Hello, Park Hotel. I would like to book a room for two nights. Certainly. That is Friday and Saturday? Yes, please. A single or a double room? A double room, please. The price is sixty pounds a night, and we ask for a deposit of fifty pounds. Does the price include breakfast? Yes, breakfast is included. Could I have your card details? Yes, of course.',
+  questions:[
+   {q:'عدد الليالي', type:'gap', a:'two'},
+   {q:'نوع الأوضة', type:'gap', a:'double'},
+   {q:'سعر الليلة', type:'gap', a:'60'},
+   {q:'العربون', type:'gap', a:'50'},
+   {q:'الفطار شامل؟', type:'mcq', opts:['شامل','مش شامل','بفلوس زيادة'], a:0},
+   {q:'أيام الحجز', type:'gap', a:'Friday and Saturday'}
+  ]},
+{ id:'l3', lvl:'fnd', part:1, section:1, title:'استخراج كارنيه مكتبة', type:'form', typeAr:'ملء نموذج (Form completion)', ph:false,
+  audio:'Good afternoon. I would like to join the library. Of course. Are you a student or a worker? I am a student at the nursing institute. Could I see your identity card? Here you are. Thank you. Your card will be ready in ten minutes. You can borrow four books for three weeks. Newspapers and magazines are not borrowed, you read them here.',
+  questions:[
+   {q:'الحالة', type:'gap', a:'student'},
+   {q:'المعهد', type:'gap', a:'nursing'},
+   {q:'الكارنيه بيخلص في', type:'gap', a:'ten minutes'},
+   {q:'عدد الكتب المسموح', type:'gap', a:'four'},
+   {q:'مدة الاستعارة', type:'gap', a:'three weeks'},
+   {q:'الجرايد بتتعمل إيه؟', type:'mcq', opts:['تتقرا في المكتبة','تستعار','تتباع'], a:0}
+  ]},
+{ id:'l4', lvl:'fnd', part:2, section:2, title:'اتجاهات جوه محطة', type:'map', typeAr:'توصيف خريطة (Map/plan labelling)', ph:false,
+  audio:'Welcome to Central Station. The ticket office is on your left as you come in. The toilets are straight ahead, next to the lift. The café is on the right, opposite platform two. If you need help, the information desk is in the middle of the hall, under the clock. Trains to Cairo leave from platform four, through the gate at the back.',
+  questions:[
+   {q:'مكتب التذاكر', type:'mcq', opts:['على الشمال','على اليمين','في النص'], a:0},
+   {q:'الحمامات جنب', type:'gap', a:'the lift'},
+   {q:'الكافيه قبالة', type:'gap', a:'platform two'},
+   {q:'مكتب المعلومات تحت', type:'gap', a:'the clock'},
+   {q:'قطر القاهرة من رصيف', type:'gap', a:'four'},
+   {q:'البوابة بتاعة القاهرة فين', type:'mcq', opts:['في الخلف','في الأول','على الشمال'], a:0}
+  ]},
+{ id:'l5', lvl:'fnd', part:2, section:2, title:'جدول النادي الرياضي', type:'mcq', typeAr:'اختيار من متعدد (Multiple choice)', ph:false,
+  audio:'Here is the timetable for the sports club. Swimming is available every morning from six to nine. The gym opens at ten and closes at ten at night. Yoga classes are on Monday and Wednesday at five. The football pitch is closed this week for repairs. Members pay nothing for the gym, but yoga classes cost five pounds.',
+  questions:[
+   {q:'العوم إمتى', type:'gap', a:'six to nine'},
+   {q:'الجيم بيقفل', type:'gap', a:'ten at night'},
+   {q:'اليوجا أيام', type:'gap', a:'Monday and Wednesday'},
+   {q:'الملعب مقفول ليه', type:'mcq', opts:['تصليحات','إجازة','ماتش'], a:0},
+   {q:'اليوجا بكام', type:'gap', a:'five pounds'},
+   {q:'الجيم للأعضاء', type:'mcq', opts:['مجاني','بفلوس','للأطفال بس'], a:0}
+  ]},
+{ id:'l6', lvl:'fnd', part:2, section:2, title:'جولة في المدينة', type:'gap', typeAr:'ملء جمل (Sentence completion)', ph:false,
+  audio:'Our tour starts at the old market, which is more than two hundred years old. We then walk to the river, where you can take photos for twenty minutes. The museum is closed today, so we will visit the garden instead. The tour ends at the main square at four o clock, and the bus leaves from there.',
+  questions:[
+   {q:'عمر السوق', type:'gap', a:'two hundred years'},
+   {q:'وقت التصوير عند النهر', type:'gap', a:'twenty minutes'},
+   {q:'المتحف مقفول، فبيروحوا', type:'gap', a:'the garden'},
+   {q:'الجولة بتخلص الساعة', type:'gap', a:'four'},
+   {q:'الأتوب بيقوم من', type:'gap', a:'the main square'},
+   {q:'أول مكان في الجولة', type:'mcq', opts:['السوق القديم','النهر','المتحف'], a:0}
+  ]},
+{ id:'l7', lvl:'fnd', part:3, section:3, title:'اختيار كورس بين طالبين', type:'mcq', typeAr:'اختيار من متعدد (Multiple choice)', ph:false,
+  audio:'Have you decided which course to take? I am not sure. The morning course is cheaper, but the evening one has smaller groups. How many students in the evening class? Twelve, I think, and the morning class has thirty. That is a big difference. Yes, but the evening course finishes at nine, and I start work at seven in the morning. Maybe the morning course is better for you.',
+  questions:[
+   {q:'الكورس الصباحي', type:'mcq', opts:['أرخص','أغلى','مفيش فرق'], a:0},
+   {q:'عدد طلبة المسائي', type:'gap', a:'twelve'},
+   {q:'عدد طلبة الصباحي', type:'gap', a:'thirty'},
+   {q:'المشكلة في المسائي', type:'mcq', opts:['بيخلص متأخر','غالي','بعيد'], a:0},
+   {q:'الطالب بيبدأ شغل الساعة', type:'gap', a:'seven'},
+   {q:'القرار النهائي', type:'mcq', opts:['الصباحي','المسائي','لسه'], a:0}
+  ]},
+{ id:'l8', lvl:'fnd', part:3, section:3, title:'اجتماع مشروع جامعي', type:'gap', typeAr:'ملء ملاحظات (Note completion)', ph:false,
+  audio:'So for the project, we need three parts: the introduction, the data, and the conclusion. Sara will write the introduction by Tuesday. I will collect the data from the clinic. We need at least fifty answers. The conclusion we will write together on Thursday, after the lecture. Do not forget the references page.',
+  questions:[
+   {q:'أجزاء المشروع', type:'gap', a:'three'},
+   {q:'مين هيكتب المقدمة', type:'gap', a:'Sara'},
+   {q:'المقدمة تخلص يوم', type:'gap', a:'Tuesday'},
+   {q:'أقل عدد إجابات', type:'gap', a:'fifty'},
+   {q:'الخاتمة يوم', type:'gap', a:'Thursday'},
+   {q:'حاجة ما ينسوهاش', type:'gap', a:'references'}
+  ]},
+{ id:'l9', lvl:'fnd', part:3, section:3, title:'ملاحظات المشرف على البحث', type:'mcq', typeAr:'اختيار من متعدد (Multiple choice)', ph:false,
+  audio:'Your research question is clear, and the method is suitable. However, the sample is too small, and the results section needs more numbers. I would also like a short explanation of why you chose this clinic. The writing itself is good: few grammar mistakes and clear paragraphs.',
+  questions:[
+   {q:'سؤال البحث', type:'mcq', opts:['واضح','غامض','طويل'], a:0},
+   {q:'مشكلة العينة', type:'mcq', opts:['صغيرة','كبيرة','مش موجودة'], a:0},
+   {q:'نتائج البحث محتاجة', type:'gap', a:'more numbers'},
+   {q:'المشرف عايز شرح ليه', type:'gap', a:'chose this clinic'},
+   {q:'الكتابة', type:'mcq', opts:['كويسة','ضعيفة','ناقصة'], a:0},
+   {q:'أخطاء القواعد', type:'mcq', opts:['قليلة','كتير','مفيش'], a:0}
+  ]},
+{ id:'l10', lvl:'fnd', part:4, section:4, title:'محاضرة: النوم والعمل بالورديات', type:'gap', typeAr:'ملء ملاحظات (Note completion)', ph:false,
+  audio:'Today I will talk about sleep and shift work. Adults need between seven and nine hours of sleep. People who work at night often sleep less than six hours. The most important factor is not the number of hours but the time you go to bed: going to bed at the same time every day helps the body. Caffeine after four in the afternoon makes this harder. Short naps of twenty minutes can help, but naps of one hour can make you more tired.',
+  questions:[
+   {q:'احتياج الكبار من النوم', type:'gap', a:'seven to nine'},
+   {q:'اللي بيشتغلوا ليل بيناموا أقل من', type:'gap', a:'six hours'},
+   {q:'العامل الأهم', type:'mcq', opts:['ميعاد النوم','عدد الساعات','نوع السرير'], a:0},
+   {q:'الكافيين بعد الساعة', type:'gap', a:'four'},
+   {q:'قيلولة مفيدة', type:'gap', a:'twenty minutes'},
+   {q:'قيلولة ساعة بتعمل إيه', type:'mcq', opts:['تزود التعب','تفيد أكتر','مش بتأثر'], a:0}
+  ]},
+{ id:'l11', lvl:'fnd', part:4, section:4, title:'محاضرة: شجر المدن', type:'mcq', typeAr:'اختيار من متعدد (Multiple choice)', ph:false,
+  audio:'City trees do more than make a street look nice. They lower the temperature of the street by up to three degrees, and they catch dust before it reaches homes. But trees need water in their first two years, and many city budgets do not include this cost. A second problem is space: roots can damage pipes under the road.',
+  questions:[
+   {q:'الشجر بيقلل الحرارة', type:'gap', a:'three degrees'},
+   {q:'الشجر بيمسك', type:'gap', a:'dust'},
+   {q:'مشكلة أول سنتين', type:'mcq', opts:['الميه','الظل','الأوراق'], a:0},
+   {q:'مشكلة تانية', type:'mcq', opts:['الجذور بتأذي المواسير','الرايحة','الحشرات'], a:0},
+   {q:'ميزانية المدن', type:'mcq', opts:['مش حاسبة تكلفة الميه','كبيرة','مش موجودة'], a:0},
+   {q:'الشجر بيعمل أكتر من', type:'gap', a:'look nice'}
+  ]},
+{ id:'l12', lvl:'fnd', part:4, section:4, title:'محاضرة: المكتبات العامة', type:'gap', typeAr:'ملء جمل (Sentence completion)', ph:false,
+  audio:'Between nineteen ninety and twenty ten, public libraries changed more than in the previous fifty years. The number of books did not fall, but the way people used the space changed: they came to study, to meet, and to use computers. Today, the most requested service is quiet study space, not borrowing. Libraries that added small meeting rooms had twenty percent more visitors.',
+  questions:[
+   {q:'الفترة اللي اتكلم عنها', type:'gap', a:'1990 to 2010'},
+   {q:'عدد الكتب', type:'mcq', opts:['مانزلش','نزل','زاد مرة ونص'], a:0},
+   {q:'الناس بقت بتيجي عشان', type:'gap', a:'study'},
+   {q:'أكتر خدمة مطلوبة', type:'gap', a:'quiet study space'},
+   {q:'أوض اجتماعات صغيرة زودت الزوار', type:'gap', a:'twenty percent'},
+   {q:'الموضوع الأساسي', type:'mcq', opts:['تغير استخدام المكان','أسعار الكتب','عدد المكتبات'], a:0}
+  ]}
+];
+
+window.L1_READING = [
+{ id:'r1', lvl:'fnd', title:'Sleep and shift work', typeAr:'TFNG + ملء جمل', ph:false,
+  passage_en:'Nurses who work night shifts often sleep less than seven hours. A study of two hundred nurses found that those who kept the same sleep time every day felt more awake at work. The study did not measure long-term health. The writers suggest that hospitals should fix shift times for at least one month.',
+  passage_ar:'الممرضين اللي بيشتغلوا ورديات ليل كتير بيناموا أقل من سبع ساعات. دراسة على ٢٠٠ ممرض لقت إن اللي بيحافظوا على نفس ميعاد النوم كل يوم بيحسوا إنهم أصحى في الشغل. الدراسة ماقاستش الصحة على المدى الطويل. الباحثين بيقترحوا إن المستشفيات تثبّت مواعيد الورديات لمدة شهر على الأقل.',
+  questions:[
+   {q:'الممرضين في ورديات الليل بيناموا أقل من سبع ساعات.', type:'tfng', a:'True'},
+   {q:'الدراسة قاست الصحة على المدى الطويل.', type:'tfng', a:'False'},
+   {q:'الدراسة اتعملت في مصر.', type:'tfng', a:'Not Given'},
+   {q:'عدد الممرضين في الدراسة', type:'gap', a:'200'},
+   {q:'المقترح: تثبيت الورديات لمدة', type:'gap', a:'one month'},
+   {q:'أهم عامل في الإحساس بالنشاط', type:'mcq', opts:['ثبات ميعاد النوم','طول النوم','نوع الوردية'], a:0}
+  ]},
+{ id:'r2', lvl:'fnd', title:'Why cities plant trees', typeAr:'TFNG + MCQ', ph:false,
+  passage_en:'City trees do more than look attractive. They lower street temperature by up to three degrees, and they catch dust before it reaches homes. However, trees need water in the first two years, and many city budgets do not include this cost. Roots are a second problem: they can damage pipes under the road. Some cities now choose smaller trees with shallow roots for narrow streets.',
+  passage_ar:'شجر المدن بيعمل أكتر من إنه يبقى شكله حلو. بيقلل حرارة الشارع لحد ٣ درجات، وبيمسك التراب قبل ما يوصل للبيوت. لكن الشجر محتاج مياه في أول سنتين، وكتير من ميزانيات المدن مش حاسبة التكلفة دي. الجذور مشكلة تانية: ممكن تأذي المواسير تحت الطريق. بعض المدن بقت تختار شجر أصغر بجذور سطحية للشوارع الضيقة.',
+  questions:[
+   {q:'الشجر بيقلل حرارة الشارع لحد ٣ درجات.', type:'tfng', a:'True'},
+   {q:'كل ميزانيات المدن بتحسب تكلفة الميه.', type:'tfng', a:'False'},
+   {q:'الجذور ممكن تأذي المواسير.', type:'tfng', a:'True'},
+   {q:'المدن بتختار الشجر الصغير ليه', type:'mcq', opts:['جذوره سطحية','أرخص','شكله أحلى'], a:0},
+   {q:'الحاجة اللي بياخدها الشجر أول سنتين', type:'gap', a:'water'},
+   {q:'الكاتب شايف الشجر', type:'mcq', opts:['مفيد بس له تكلفة','مفيد من غير مشاكل','مش مفيد'], a:0}
+  ]},
+{ id:'r3', lvl:'fnd', title:'Learning by listening', typeAr:'TFNG + ملء فراغات', ph:false,
+  passage_en:'Many learners read English every day but never listen to it. Listening first can help, because the ear learns the shape of the sentence before the eye learns the spelling. Ten minutes a day is enough at the beginning. The difficult part is not understanding every word, but following the meaning of the whole sentence.',
+  passage_ar:'كتير من المتعلمين بيقروا إنجليزي كل يوم بس ما بيسمعوهوش أبدًا. السمع الأول ممكن يساعد، لأن الودن بتتعلم شكل الجملة قبل ما العين تتعلم التهجئة. عشر دقايق في اليوم كفاية في الأول. الجزء الصعب مش إنك تفهم كل كلمة، لكن إنك تتابع معنى الجملة كلها.',
+  questions:[
+   {q:'السمع الأول ممكن يساعد المتعلم.', type:'tfng', a:'True'},
+   {q:'لازم تفهم كل كلمة عشان تنجح.', type:'tfng', a:'False'},
+   {q:'الوقت المقترح في البداية', type:'gap', a:'ten minutes'},
+   {q:'الودن بتتعلم', type:'gap', a:'the shape of the sentence'},
+   {q:'الجزء الصعب', type:'mcq', opts:['متابعة المعنى','النطق','الكتابة'], a:0},
+   {q:'النص بيتكلم عن', type:'mcq', opts:['الاستماع كأساس','القواعد','الامتحانات'], a:0}
+  ]},
+{ id:'r4', lvl:'fnd', title:'The cost of fast fashion', typeAr:'TFNG + MCQ', ph:false,
+  passage_en:'Cheap clothes are produced quickly and sold at low prices. The price on the label does not include the cost of the water used in production. Some brands now publish this figure, but most do not. Researchers say that one cotton shirt can use more than two thousand litres of water. Buying second-hand clothes is one way to reduce this cost.',
+  passage_ar:'الهدوم الرخيصة بتنتج بسرعة وبتتباع بسعر قليل. السعر اللي على التيكيت مش شامل تكلفة الميه المستخدمة في الإنتاج. بعض البراندات بقت بتنشر الرقم ده، لكن أغلبها لأ. الباحثين بيقولوا إن قميص قطن واحد ممكن يستهلك أكتر من ألفين لتر ميه. شراء هدوم مستعملة طريقة لتقليل التكلفة دي.',
+  questions:[
+   {q:'السعر على التيكيت شامل تكلفة الميه.', type:'tfng', a:'False'},
+   {q:'كل البراندات بتنشر تكلفة الميه.', type:'tfng', a:'False'},
+   {q:'شراء هدوم مستعملة بيقلل التكلفة.', type:'tfng', a:'True'},
+   {q:'ميه القميص القطن ممكن توصل', type:'gap', a:'two thousand litres'},
+   {q:'النص بيتكلم عن', type:'mcq', opts:['تكلفة خفية','ألوان الهدوم','أسعار الميه في البيوت'], a:0},
+   {q:'أغلب البراندات', type:'mcq', opts:['مش بتنشر الرقم','بتنشر الرقم','بتقلل الميه'], a:0}
+  ]},
+{ id:'r5', lvl:'fnd', title:'Working from home', typeAr:'مطابقة عناوين + MCQ', ph:false,
+  passage_en:'Working from home saves the journey to the office, and many workers say they sleep better. But it also blurs the line between work and rest: people answer messages at midnight. A survey of five hundred workers found that those with a separate room worked fewer extra hours. Managers, however, worry about team communication, and some ask staff to come to the office two days a week.',
+  passage_ar:'الشغل من البيت بيوفر مشوار المكتب، وكتير من الموظفين بيقولوا إنهم بيناموا أحسن. لكنه كمان بيلخبط الحد بين الشغل والراحة: الناس بترد على رسايل نص الليل. استطلاع على ٥٠٠ موظف لقي إن اللي عندهم أوضة منفصلة بيشتغلوا ساعات إضافية أقل. المديرين بقى قلقانين على تواصل الفريق، وبعضهم بيطلب من الموظفين ييجوا المكتب يومين في الأسبوع.',
+  questions:[
+   {q:'عنوان مناسب للفقرة كلها', type:'mcq', opts:['مزايا وعيوب الشغل من البيت','تاريخ المكاتب','أجور الموظفين'], a:0},
+   {q:'الشغل من البيت بيوفر', type:'gap', a:'the journey'},
+   {q:'عدد اللي في الاستطلاع', type:'gap', a:'500'},
+   {q:'اللي عندهم أوضة منفصلة بيشتغلوا ساعات إضافية', type:'mcq', opts:['أقل','أكتر','زي بعض'], a:0},
+   {q:'قلق المديرين', type:'gap', a:'team communication'},
+   {q:'بعض المديرين بيطلبوا حضور المكتب', type:'gap', a:'two days a week'}
+  ]},
+{ id:'r6', lvl:'fnd', title:'Reading a medicine label', typeAr:'TFNG + ملء جمل', ph:false,
+  passage_en:'Every medicine packet carries a label. The label gives the dose for adults and, separately, for children. It also lists side effects, which are unwanted results such as sleepiness. Some medicines must be taken with food, others on an empty stomach. If a side effect is serious, the patient should stop the medicine and speak to a pharmacist or doctor.',
+  passage_ar:'كل علبة دوا عليها لافتة. اللافتة بتقول الجرعة للكبار، وبشكل منفصل للأطفال. وبتذكر كمان الأعراض الجانبية، وهي نتايج مش مرغوبة زي النعاس. بعض الأدوية لازم تتاخد مع الأكل، وغيرها على معدة فاضية. لو العرض الجانبي خطير، المريض لازم يوقف الدوا ويكلم صيدلي أو دكتور.',
+  questions:[
+   {q:'اللافتة بتذكر جرعة الأطفال بشكل منفصل.', type:'tfng', a:'True'},
+   {q:'كل الأدوية بتتاخد مع الأكل.', type:'tfng', a:'False'},
+   {q:'الأعراض الجانبية ممكن تكون نعاس.', type:'tfng', a:'True'},
+   {q:'الجرعة بتتكتب', type:'gap', a:'on the label'},
+   {q:'لو العرض خطير، المريض يكلم', type:'gap', a:'pharmacist or doctor'},
+   {q:'كلمة side effects معناها', type:'mcq', opts:['أعراض جانبية','جرعة','تاريخ انتهاء'], a:0}
+  ]},
+{ id:'r7', lvl:'fnd', title:'A small business story', typeAr:'MCQ + ملء فراغات', ph:false,
+  passage_en:'Mona started a small bakery in two thousand and nineteen with one oven. She sold bread to her neighbours. Three years later she had six workers and two delivery bikes. Her advice to new business owners is simple: keep the number of products small, and write down every sale, even the small ones.',
+  passage_ar:'منى بدأت فرن صغير سنة ٢٠١٩ بفرن واحد. كانت بتبيع عيش لجيرانها. بعد تلات سنين بقى عندها ست شغالين وموتوسيكلين توصيل. نصيحتها لأي حد بيبدأ مشروع بسيطة: خلي عدد المنتجات قليل، واكتب كل بيعة حتى الصغيرة.',
+  questions:[
+   {q:'منى بدأت سنة', type:'gap', a:'2019'},
+   {q:'بدأت بـ', type:'gap', a:'one oven'},
+   {q:'بعد تلات سنين بقى عندها', type:'gap', a:'six workers'},
+   {q:'نصيحتها الأولى', type:'mcq', opts:['منتجات قليلة','أسعار عالية','إعلانات كتير'], a:0},
+   {q:'لازم تكتب', type:'gap', a:'every sale'},
+   {q:'الموضوع', type:'mcq', opts:['مشروع صغير كبر','مشاكل الأفران','التوصيل'], a:0}
+  ]},
+{ id:'r8', lvl:'fnd', title:'Noise in the city', typeAr:'TFNG + MCQ', ph:false,
+  passage_en:'Noise is now one of the most common complaints in cities. Loud traffic can raise the heart rate and disturb sleep. Some cities have reduced the speed limit at night, and others have changed the surface of the road. Both changes lowered noise by about three decibels. Experts say that planting trees along the road helps less than people expect.',
+  passage_ar:'الضوضاء بقت من أكتر الشكاوى في المدن. دوش المرور العالي ممكن يرفع ضربات القلب ويبوّظ النوم. بعض المدن قللت السرعة بالليل، وغيرها غيّرت سطح الطريق. التغييرين قللوا الضوضاء بحوالي ٣ ديسيبل. الخبراء بيقولوا إن زرع شجر على جنب الطريق بيساعد أقل مما الناس متوقعة.',
+  questions:[
+   {q:'الدوش العالي ممكن يرفع ضربات القلب.', type:'tfng', a:'True'},
+   {q:'الشجر بيساعد أكتر مما الناس متوقعة.', type:'tfng', a:'False'},
+   {q:'المدن غيّرت سرعة الطريق بالليل.', type:'tfng', a:'True'},
+   {q:'التقليل في الضوضاء كان حوالي', type:'gap', a:'three decibels'},
+   {q:'أكتر شكوى في المدن', type:'mcq', opts:['الضوضاء','الزحمة','التراب'], a:0},
+   {q:'اللي اتغير في الطريق', type:'gap', a:'the surface'}
+  ]},
+{ id:'r9', lvl:'fnd', title:'Online courses', typeAr:'TFNG + ملء جمل', ph:false,
+  passage_en:'Online courses are cheaper than classroom courses and can be studied at any time. However, fewer than one in five students finish a free online course. Students who paid a small fee were more likely to finish. The most common reason for stopping was not difficulty but lack of time.',
+  passage_ar:'الكورسات الأونلاين أرخص من الكورسات في الفصول وينفع تدرسها في أي وقت. لكن أقل من واحد من كل خمسة طلبة بيكمل كورس أونلاين مجاني. الطلبة اللي دفعوا مبلغ صغير كانوا أكتر احتمال يكملوا. أشهر سبب للتوقف مش الصعوبة، لكن قلة الوقت.',
+  questions:[
+   {q:'الكورسات الأونلاين أرخص.', type:'tfng', a:'True'},
+   {q:'كل الطلبة بيكملوا الكورسات المجانية.', type:'tfng', a:'False'},
+   {q:'اللي دفعوا مبلغ صغير كانوا أكتر احتمال يكملوا.', type:'tfng', a:'True'},
+   {q:'نسبة اللي بيكملوا أقل من', type:'gap', a:'one in five'},
+   {q:'أشهر سبب للتوقف', type:'gap', a:'lack of time'},
+   {q:'الدفع الصغير أثّر على', type:'mcq', opts:['الإكمال','السعر','المحتوى'], a:0}
+  ]},
+{ id:'r10', lvl:'fnd', title:'Water in the home', typeAr:'MCQ + ملء فراغات', ph:false,
+  passage_en:'A family of four uses about five hundred litres of water a day. More than a third goes in the bathroom. Fixing a leaking tap can save up to twenty litres a day. Shorter showers save more than changing the garden, according to one water company. The company gives free timers to customers who ask for them.',
+  passage_ar:'عيلة من أربعة أفراد بتستهلك حوالي ٥٠٠ لتر ميه في اليوم. أكتر من التلت بيروح في الحمام. تصليح حنفية بتنقط ممكن يوفر لحد ٢٠ لتر في اليوم. الدش الأقصر بيوفر أكتر من تغيير الجنينة، حسب شركة ميه. الشركة بتدي تايمرات مجانية للعملاء اللي بيطلبوها.',
+  questions:[
+   {q:'استهلاك عيلة من أربعة', type:'gap', a:'five hundred litres'},
+   {q:'أكتر من التلت بيروح في', type:'gap', a:'the bathroom'},
+   {q:'تصليح حنفية بيوفر', type:'gap', a:'twenty litres'},
+   {q:'الدش الأقصر بيوفر أكتر من', type:'gap', a:'changing the garden'},
+   {q:'الشركة بتدي', type:'mcq', opts:['تايمرات مجانية','فلوس','حنفيات'], a:0},
+   {q:'الموضوع', type:'mcq', opts:['توفير الميه في البيت','أسعار الميه','الزراعة'], a:0}
+  ]},
+{ id:'r11', lvl:'fnd', title:'Volunteering', typeAr:'TFNG + MCQ', ph:false,
+  passage_en:'Volunteers give their time without payment. A local hospital asked volunteers to help patients find their way, and waiting times felt shorter even though nothing changed in the clinic itself. Volunteers said the main benefit for them was meeting people. The hospital now asks for two hours a week, not more.',
+  passage_ar:'المتطوعين بيدّوا وقتهم من غير مقابل. مستشفى محلي طلب من متطوعين يساعدوا المرضى يوصلوا لمكانهم، وأوقات الانتظار حسّت أقصر رغم إن مفيش حاجة اتغيرت في العيادة نفسها. المتطوعين قالوا إن أكبر فايدة ليهم كانت مقابلة الناس. المستشفى بقت بتطلب ساعتين في الأسبوع، مش أكتر.',
+  questions:[
+   {q:'المتطوعين بياخدوا فلوس.', type:'tfng', a:'False'},
+   {q:'أوقات الانتظار حسّت أقصر.', type:'tfng', a:'True'},
+   {q:'العيادة اتغيرت كلها.', type:'tfng', a:'False'},
+   {q:'أكبر فايدة للمتطوعين', type:'gap', a:'meeting people'},
+   {q:'المستشفى بتطلب', type:'gap', a:'two hours a week'},
+   {q:'كلمة volunteers معناها', type:'mcq', opts:['متطوعين','موظفين','مرضى'], a:0}
+  ]},
+{ id:'r12', lvl:'fnd', title:'A city market', typeAr:'MCQ + ملء فراغات', ph:false,
+  passage_en:'The old market opens at six in the morning and closes at two in the afternoon. Farmers bring vegetables from villages around the city. Prices are lowest at the end of the day, when sellers want to go home. In twenty twenty two the city repaired the roof, so the market now works in the rain.',
+  passage_ar:'السوق القديم بيفتح الساعة ستة الصبح ويقفل الساعة اتنين الضهر. الفلاحين بيجيبوا خضار من القرى اللي حوالين المدينة. الأسعار بتبقى أقل في آخر اليوم، لما البياعة بيحبوا يمشوا. سنة ٢٠٢٢ المدينة صلحت السقف، فالسوق بقى شغال في المطر.',
+  questions:[
+   {q:'السوق بيفتح الساعة', type:'gap', a:'six'},
+   {q:'السوق بيقفل الساعة', type:'gap', a:'two'},
+   {q:'الأسعار أقل إمتى', type:'gap', a:'at the end of the day'},
+   {q:'صلحوا السقف سنة', type:'gap', a:'2022'},
+   {q:'الخضار بتيجي من', type:'mcq', opts:['قرى حوالين المدينة','مدن تانية','الخارج'], a:0},
+   {q:'بعد تصليح السقف السوق بيشتغل', type:'mcq', opts:['في المطر','بالليل بس','أيام محددة'], a:0}
+  ]}
+];
+
+</script>
+<script>
+/* ===== مستوى التأسيس — كتابة ومحادثة بشكل آيلتس + مراجع رسمية ===== */
+window.IELTS_REF = {
+  sources:[
+    {t:'شكل امتحان آيلتس الأكاديمي (مدة وأقسام كل مهارة)', u:'https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-test-format'},
+    {t:'نماذج أسئلة رسمية أكاديمي', u:'https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test'},
+    {t:'معايير تصحيح الكتابة (Writing band descriptors)', u:'https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf'},
+    {t:'معايير تصحيح المحادثة (Speaking band descriptors)', u:'https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-speaking-band-descriptors.pdf'},
+    {t:'جدول آيلتس مقابل مستويات CEFR', u:'https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr'}
+  ],
+  format:{
+    listening:'٤ أقسام · ٤٠ سؤال · ٣٠ دقيقة',
+    reading:'٣ نصوص · ٤٠ سؤال · ٦٠ دقيقة',
+    writing:'تاسك ١ (١٥٠ كلمة على الأقل) + تاسك ٢ (٢٥٠ كلمة) · ٦٠ دقيقة',
+    speaking:'٣ أجزاء · ١١–١٤ دقيقة'
+  },
+  cefr:[{lvl:'B1', bands:'٤٫٠ – ٥٫٠'},{lvl:'B2', bands:'٥٫٥ – ٦٫٥'},{lvl:'C1', bands:'٧٫٠ – ٨٫٠'},{lvl:'C2', bands:'٨٫٥ – ٩٫٠'}],
+  writingT1:['إنجاز المهمة (Task Achievement)','الترابط والتماسك (Coherence and Cohesion)','الثروة اللغوية (Lexical Resource)','مدى القواعد ودقتها (Grammatical Range and Accuracy)'],
+  writingT2:['الرد على المهمة (Task Response)','الترابط والتماسك (Coherence and Cohesion)','الثروة اللغوية (Lexical Resource)','مدى القواعد ودقتها (Grammatical Range and Accuracy)'],
+  speaking:['الطلاقة والترابط (Fluency and Coherence)','الثروة اللغوية (Lexical Resource)','مدى القواعد ودقتها (Grammatical Range and Accuracy)','النطق (Pronunciation)'],
+  note:'أسماء المعايير وأرقام الدرجات من الملفات الرسمية على ielts.org. التطبيق بيستخدمها كقائمة تحقق، مش بيدّي درجة من عنده.'
+};
+
+window.L1_WRITING = [
+{ id:'w1', lvl:'fnd', task:1, title:'جدول: عدد المرضى في عيادتين', ph:false,
+  prompt_en:'The table below shows the number of patients in two clinics in 2020 and 2023. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  prompt_ar:'الجدول تحت بيوضح عدد المرضى في عيادتين سنة ٢٠٢٠ وسنة ٢٠٢٣. لخص المعلومات باختيار وذكر أهم الملامح، واعمل مقارنات.',
+  data:{head:['Clinic','2020','2023'], rows:[['City Clinic','1,200','1,850'],['River Clinic','900','780']]},
+  minWords:150,
+  guide:['جملة مقدمة تعيد صياغة السؤال (paraphrase)','جملة عامة (overview) عن الاتجاه','فقرة تفاصيل بأرقام مختارة','مقارنة واحدة على الأقل بين العيادتين'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'w2', lvl:'fnd', task:2, title:'رأي: التعلم أونلاين أم في الفصل', ph:false,
+  prompt_en:'Some people think students learn better in a classroom than online. To what extent do you agree or disagree?',
+  prompt_ar:'بعض الناس شايفين إن الطلبة بيتعلموا أحسن في الفصل من أونلاين. توافق ولا تختلف، ولأي درجة؟',
+  minWords:250,
+  guide:['مقدمة فيها موقفك بوضوح','فقرة سبب أول + مثال','فقرة سبب تاني + مثال','خاتمة تعيد موقفك بكلمات تانية'],
+  criteria:['الرد على المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'w3', lvl:'fnd', task:1, title:'أعمدة: مبيعات تلات منتجات', ph:false,
+  prompt_en:'The bar chart below shows the sales of three products in a small shop in 2015 and 2020. Summarise the information by selecting and reporting the main features.',
+  prompt_ar:'الرسم بالأعمدة بيوضح مبيعات تلات منتجات في محل صغير سنة ٢٠١٥ و٢٠٢٠. لخص المعلومات واذكر أهم الملامح.',
+  data:{head:['Product','2015','2020'], rows:[['Bread','400','520'],['Milk','300','300'],['Juice','150','260']]},
+  minWords:150,
+  guide:['مقدمة','نظرة عامة (أكتر منتج زاد)','تفاصيل الأرقام','مقارنة المنتج الثابت بالباقي'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'w4', lvl:'fnd', task:2, title:'مزايا وعيوب: العمل من البيت', ph:false,
+  prompt_en:'Many companies now allow employees to work from home. Do the advantages outweigh the disadvantages?',
+  prompt_ar:'شركات كتير بقت بتسمح للموظفين يشتغلوا من البيت. المزايا أكتر من العيوب؟',
+  minWords:250,
+  guide:['مقدمة + اتجاهك','فقرة مزايا','فقرة عيوب','خاتمة توزن الاتنين'],
+  criteria:['الرد على المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'w5', lvl:'fnd', task:1, title:'خط: استهلاك الميه في البيت', ph:false,
+  prompt_en:'The line graph below shows how one family used water in four rooms in 2022 and 2024. Summarise the information by selecting and reporting the main features.',
+  prompt_ar:'الخط البياني بيوضح استهلاك عيلة للميه في أربع أوض سنة ٢٠٢٢ و٢٠٢٤. لخص المعلومات واذكر أهم الملامح.',
+  data:{head:['Room','2022 (litres/day)','2024 (litres/day)'], rows:[['Bathroom','180','150'],['Kitchen','120','125'],['Garden','90','40'],['Laundry','60','85']]},
+  minWords:150,
+  guide:['مقدمة','نظرة عامة: أكبر انخفاض وأكبر زيادة','تفاصيل','جملة ختامية قصيرة'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'w6', lvl:'fnd', task:2, title:'مشكلة وحل: زحمة المدن', ph:false,
+  prompt_en:'Traffic in many cities is getting worse. What are the main causes of this problem, and what solutions can you suggest?',
+  prompt_ar:'الزحمة في مدن كتير بقت أسوأ. إيه أهم أسباب المشكلة، وإيه الحلول اللي تقترحها؟',
+  minWords:250,
+  guide:['مقدمة','فقرة أسباب (٢ سبب)','فقرة حلول مرتبطة بالأسباب','خاتمة'],
+  criteria:['الرد على المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'w7', lvl:'fnd', task:1, title:'دائرة: طرق المواصلات', ph:false,
+  prompt_en:'The pie charts below show how workers travelled to a factory in 2010 and 2024. Summarise the information by selecting and reporting the main features.',
+  prompt_ar:'الرسوم الدائرية بتوضح إزاي الموظفين كانوا بيروحوا مصنع سنة ٢٠١٠ وسنة ٢٠٢٤. لخص المعلومات واذكر أهم الملامح.',
+  data:{head:['Transport','2010','2024'], rows:[['Bus','45%','30%'],['Car','30%','35%'],['Bicycle','10%','25%'],['Walking','15%','10%']]},
+  minWords:150,
+  guide:['مقدمة','نظرة عامة على التغير الأكبر','تفاصيل النسب','مقارنة بسيطة'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'w8', lvl:'fnd', task:2, title:'سؤالين: التكنولوجيا والتعلم', ph:false,
+  prompt_en:'Some students use mobile phones in class. Why do they do this, and is this a positive or a negative development?',
+  prompt_ar:'بعض الطلبة بيستخدموا الموبايل في الحصة. ليه بيعملوا كده، وهل ده تطور إيجابي ولا سلبي؟',
+  minWords:250,
+  guide:['مقدمة تجاوب على الشقين','فقرة الأسباب','فقرة التقييم (إيجابي/سلبي)','خاتمة'],
+  criteria:['الرد على المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'w9', lvl:'fnd', task:1, title:'عملية: تنقية الميه', ph:false,
+  prompt_en:'The diagram below shows the stages of a simple water filter used in a village. Summarise the information by selecting and reporting the main features.',
+  prompt_ar:'الرسم بيوضح مراحل فلتر ميه بسيط مستخدم في قرية. لخص المعلومات واذكر أهم الملامح.',
+  data:{head:['Stage','What happens'], rows:[['1','Water is collected from the well'],['2','Sand and stones filter the water'],['3','Water is boiled for five minutes'],['4','Water is stored in a closed container']]},
+  minWords:150,
+  guide:['مقدمة','نظرة عامة على عدد المراحل والهدف','وصف المراحل بالترتيب','جملة ختامية'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'w10', lvl:'fnd', task:2, title:'مناقشة رأيين: الامتحانات', ph:false,
+  prompt_en:'Some people believe exams are the best way to measure a student. Others believe continuous assessment is better. Discuss both views and give your own opinion.',
+  prompt_ar:'بعض الناس شايفين إن الامتحانات أحسن طريقة لتقييم الطالب. غيرهم شايفين إن التقييم المستمر أحسن. ناقش الرأيين وادّي رأيك.',
+  minWords:250,
+  guide:['مقدمة بالخلاف','فقرة رأي أول','فقرة رأي تاني','فقرة رأيك + خاتمة'],
+  criteria:['الرد على المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'w11', lvl:'fnd', task:1, title:'خريطة: تغير مكان', ph:false,
+  prompt_en:'The maps below show a village centre in 2000 and today. Summarise the information by selecting and reporting the main features.',
+  prompt_ar:'الخرايط بتوضح مركز قرية سنة ٢٠٠٠ والنهاردة. لخص المعلومات واذكر أهم الملامح.',
+  data:{head:['Place','2000','Today'], rows:[['Market','open market','closed shops'],['School','small building','larger building'],['Road','one road','two roads'],['Park','none','small park']]},
+  minWords:150,
+  guide:['مقدمة','نظرة عامة على التغير','تفاصيل كل مكان','جملة ختامية'],
+  criteria:['إنجاز المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] },
+{ id:'w12', lvl:'fnd', task:2, title:'اتفاق: الرياضة في المدارس', ph:false,
+  prompt_en:'Physical education should be a required subject in every school. To what extent do you agree or disagree?',
+  prompt_ar:'التربية الرياضية لازم تكون مادة إجبارية في كل مدرسة. توافق ولا تختلف، ولأي درجة؟',
+  minWords:250,
+  guide:['مقدمة + موقفك','فقرة سبب أول','فقرة سبب تاني + مثال','خاتمة'],
+  criteria:['الرد على المهمة','الترابط والتماسك','الثروة اللغوية','مدى القواعد ودقتها'] }
+];
+
+window.L1_SPEAKING = [
+{ id:'s1', lvl:'fnd', part:1, title:'Part 1 — البيت والعيلة', ph:false,
+  questions:[{en:'Where do you live?',ar:'بتسكن فين؟'},{en:'Who do you live with?',ar:'بتسكن مع مين؟'},{en:'Do you like your home? Why?',ar:'بتحب بيتك؟ ليه؟'},{en:'What would you like to change in your home?',ar:'تحب تغير إيه في بيتك؟'}] },
+{ id:'s2', lvl:'fnd', part:2, title:'Part 2 — مكان بتحبه', ph:false,
+  cue:{en:'Describe a place you like to visit. You should say: where it is, how often you go there, what you do there, and explain why you like it.',ar:'اوصف مكان بتحب تزوره. قول: هو فين، بتروحه قد إيه، بتعمل فيه إيه، وليه بتحبه.'},
+  prep:60, talk:120, questions:[{en:'Why do you like this place?',ar:'ليه بتحب المكان ده؟'}] },
+{ id:'s3', lvl:'fnd', part:3, title:'Part 3 — المدن والزحمة', ph:false,
+  questions:[{en:'How can cities reduce traffic?',ar:'إزاي المدن تقلل الزحمة؟'},{en:'Do you think public transport will improve in the next ten years?',ar:'تفتكر المواصلات العامة هتتحسن في العشر سنين الجاية؟'},{en:'Should people pay to drive in city centres?',ar:'لازم الناس تدفع عشان تسوق في وسط المدينة؟'}] },
+{ id:'s4', lvl:'fnd', part:1, title:'Part 1 — الشغل والدراسة', ph:false,
+  questions:[{en:'What do you do?',ar:'بتشتغل إيه؟'},{en:'Why did you choose this job?',ar:'ليه اخترت الشغلة دي؟'},{en:'What do you do after work?',ar:'بتعمل إيه بعد الشغل؟'},{en:'Do you prefer mornings or evenings?',ar:'تفضل الصبح ولا بالليل؟'}] },
+{ id:'s5', lvl:'fnd', part:2, title:'Part 2 — شخص بتتعلم منه', ph:false,
+  cue:{en:'Describe a person who taught you something useful. You should say: who the person is, what they taught you, how they taught it, and explain why it was useful.',ar:'اوصف شخص علّمك حاجة مفيدة. قول: هو مين، علّمك إيه، إزاي علّمك، وليه كانت مفيدة.'},
+  prep:60, talk:120, questions:[{en:'What did you learn from this person?',ar:'اتعلمت إيه من الشخص ده؟'}] },
+{ id:'s6', lvl:'fnd', part:3, title:'Part 3 — التعليم والتعلم', ph:false,
+  questions:[{en:'Is it better to learn alone or with a teacher?',ar:'الأحسن تتعلم لوحدك ولا مع مدرس؟'},{en:'How has the internet changed the way people learn?',ar:'الإنترنت غيّر طريقة تعلم الناس إزاي؟'},{en:'Should schools teach practical skills?',ar:'المدارس لازم تعلّم مهارات عملية؟'}] },
+{ id:'s7', lvl:'fnd', part:1, title:'Part 1 — الأكل والطبخ', ph:false,
+  questions:[{en:'What is your favourite food?',ar:'أكلتك المفضلة إيه؟'},{en:'Do you cook at home?',ar:'بتطبخ في البيت؟'},{en:'Do you eat out often?',ar:'بتاكل برّه كتير؟'},{en:'Would you like to learn a new dish?',ar:'تحب تتعلم أكلة جديدة؟'}] },
+{ id:'s8', lvl:'fnd', part:2, title:'Part 2 — عادة يومية', ph:false,
+  cue:{en:'Describe a daily routine you follow. You should say: what it is, when you do it, who you do it with, and explain why it is important for you.',ar:'اوصف روتين يومي بتمشيه. قول: هو إيه، بتعمله إمتى، مع مين، وليه مهم ليك.'},
+  prep:60, talk:120, questions:[{en:'Why is this routine important?',ar:'ليه الروتين ده مهم؟'}] },
+{ id:'s9', lvl:'fnd', part:3, title:'Part 3 — الصحة والعادات', ph:false,
+  questions:[{en:'Why do some people find it hard to keep healthy habits?',ar:'ليه بعض الناس صعب عليهم يحافظوا على عادات صحية؟'},{en:'Should governments tell people what to eat?',ar:'الحكومات لازم تقول للناس ياكلوا إيه؟'},{en:'How can schools encourage sport?',ar:'المدارس تشجع الرياضة إزاي؟'}] },
+{ id:'s10', lvl:'fnd', part:1, title:'Part 1 — وقت الفراغ', ph:false,
+  questions:[{en:'What do you do in your free time?',ar:'بتعمل إيه في وقت فراغك؟'},{en:'Do you prefer to relax alone or with friends?',ar:'تفضل ترتاح لوحدك ولا مع أصحابك؟'},{en:'Is there a hobby you would like to start?',ar:'فيه هواية تحب تبدأها؟'},{en:'Do you spend more time online than before?',ar:'بتقضي وقت أونلاين أكتر من قبل؟'}] },
+{ id:'s11', lvl:'fnd', part:2, title:'Part 2 — رحلة تفتكرها', ph:false,
+  cue:{en:'Describe a journey you remember well. You should say: where you went, how you travelled, what happened, and explain why you remember it.',ar:'اوصف رحلة فاكرها كويس. قول: رحت فين، سافرت إزاي، حصل إيه، وليه فاكرها.'},
+  prep:60, talk:120, questions:[{en:'What made this journey memorable?',ar:'إيه اللي خلا الرحلة دي تتفتكر؟'}] },
+{ id:'s12', lvl:'fnd', part:3, title:'Part 3 — السفر والمواصلات', ph:false,
+  questions:[{en:'Why do people like to travel to other countries?',ar:'ليه الناس بتحب تسافر بلاد تانية؟'},{en:'Is it better to travel alone or with a group?',ar:'الأحسن تسافر لوحدك ولا مع مجموعة؟'},{en:'How might travel change in the future?',ar:'السفر ممكن يتغير إزاي في المستقبل؟'}] }
+];
+
+/* بيانات كل وحدة: بترفع أي مهارة، وبتدرّب أي نوع مهمة، وبعدها تقدر تعمل إيه */
+window.L1_META = {
+  f1u1:{ skill:'الاستماع + الكتابة', task:'Listening Part 1 · Form completion — Writing Task 1: جمل تعريف بسيطة', canDo:'تقدّم نفسك وتكتب بياناتك الشخصية في ٤ جمل صح.' },
+  f1u2:{ skill:'الاستماع + المحادثة', task:'Listening Part 1 · Form completion — Speaking Part 1: أسئلة عن الروتين', canDo:'تحكي يومك بالترتيب وتقول مواعيدك بالساعة.' },
+  f1u3:{ skill:'المحادثة + القراءة', task:'Speaking Part 1 · وصف الأشخاص — Reading: TFNG على وصف', canDo:'تتكلم عن عيلتك وتوصف شخص في جمل كاملة.' },
+  f1u4:{ skill:'الاستماع + الكتابة', task:'Listening Part 1 · Form completion (سكن) — Writing: وصف مكان', canDo:'تسأل عن شقة وتفهم شروط الإيجار والعربون.' },
+  f1u5:{ skill:'الاستماع + المحادثة', task:'Listening Part 1 · Form completion (حجز) — Speaking Part 1: الأكل', canDo:'تشتري وتطلب أكل وتسأل عن السعر والفاتورة.' },
+  f1u6:{ skill:'الاستماع + المحادثة', task:'Listening Part 1 · موعد طبي — Speaking Part 3: الصحة', canDo:'توصف وجع وتحجز ميعاد وتفهم تعليمات الدوا.' },
+  f1u7:{ skill:'القراءة + الكتابة', task:'Reading: MCQ — Writing Task 2: رأي في الشغل', canDo:'تتكلم عن خبرتك ومهاراتك وتكتب فقرة عن وظيفة.' },
+  f1u8:{ skill:'الاستماع + القراءة', task:'Listening Part 2 · Map labelling — Reading: ملء فراغات', canDo:'تشتري تذكرة وتسأل عن رصيف وميعاد قطر.' },
+  f1u9:{ skill:'القراءة + الكتابة', task:'Reading: TFNG — Writing Task 2: التعليم', canDo:'تتكلم عن دراستك وتكتب رأيك في طريقة تعليم.' },
+  f1u10:{ skill:'الاستماع + الكتابة', task:'Listening Part 4 · Note completion — Writing Task 1: وصف أرقام', canDo:'تفهم نشرة جو وتوصف تغير في الأرقام.' },
+  f1u11:{ skill:'المحادثة + القراءة', task:'Speaking Part 1 و2 — Reading: MCQ', canDo:'تتكلم عن هواياتك وتفضيلاتك بدقيقة كاملة.' },
+  f1u12:{ skill:'الاستماع + المحادثة', task:'Listening Part 2 · Map labelling — Speaking Part 1: مدينتك', canDo:'تسأل عن مكان وتفهم وتدّي اتجاهات.' }
+};
+
+</script>
+<script>
+
+(function(){
+  var D = window.DATA;
+  D.units = (window.L1_UNITS||[]).concat(D.units.filter(function(u){ return u.lvl!=='fnd'; }));
+  if(window.L1_META){ D.units.forEach(function(u){ if(window.L1_META[u.id]){ var m=window.L1_META[u.id]; u.skill=m.skill; u.task=m.task; u.canDo=m.canDo; u.ph=false; } }); }
+  D.listening = (window.L1_LISTENING||[]).concat(D.listening.filter(function(x){ return x.lvl!=='fnd'; }));
+  D.reading = (window.L1_READING||[]).concat(D.reading.filter(function(x){ return x.lvl!=='fnd'; }));
+  D.writing = (window.L1_WRITING||[]).concat(D.writing.filter(function(x){ return x.lvl!=='fnd'; }));
+  D.speaking = (window.L1_SPEAKING||[]).concat(D.speaking.filter(function(x){ return x.lvl!=='fnd'; }));
+  D.ref = window.IELTS_REF || null;
+})();
+
+</script>
+<script>
 /* ============ المحرك: حالة، تنقل، صوت، هيكل ============ */
 (function(){
 'use strict';
@@ -781,7 +1468,7 @@ function parse(){
   if(!p.length) return {name:'home'};
   var map = { home:'home', lessons:'lessons', lesson:'lesson', skills:'skills', skill:'skill', task:'task',
     dict:'dict', word:'word', banks:'banks', practice:'practice', review:'review', test:'test',
-    stats:'stats', settings:'settings', profile:'profile', guide:'guide' };
+    stats:'stats', settings:'settings', profile:'profile', guide:'guide', ref:'ref' };
   return { name: map[p[0]] || 'home', p:p };
 }
 function go(hash){ location.hash = hash; }
@@ -1033,6 +1720,9 @@ SCREENS.lesson = function(R){
   h += '<div class="hero"><h1>'+esc(u.title)+' '+UI.phBadge(u.ph)+'</h1>'+
     '<div class="sub" style="direction:ltr;text-align:right">'+esc(u.en)+'</div>'+
     '<div class="small" style="margin-top:8px;color:var(--ink-2)">'+esc(u.goal)+'</div>'+
+    (u.skill? '<div class="hr"></div><div class="small"><b>المهارة:</b> '+esc(u.skill)+'</div>'+
+      '<div class="small"><b>نوع مهمة آيلتس:</b> '+esc(u.task)+'</div>'+
+      '<div class="small"><b>بعد الوحدة تقدر:</b> '+esc(u.canDo)+'</div>' : '')+
     '<div style="margin-top:12px">'+UI.bar(p.pct)+'</div></div>';
 
   h += '<div class="chips" style="margin:14px 0">';
@@ -1153,10 +1843,10 @@ SCREENS.skill = function(R){
   items.forEach(function(t,ix){
     var sc = window.ST.scores[t.id];
     var sub = '';
-    if(s.id==='listening') sub = 'القسم '+t.section+' · '+t.questions.length+' أسئلة';
-    if(s.id==='reading') sub = t.questions.length+' أسئلة · نص بطول آيلتس';
-    if(s.id==='writing') sub = 'Task '+t.task+' · '+t.minWords+' كلمة على الأقل';
-    if(s.id==='speaking') sub = 'Part '+t.part+' · '+(t.questions?t.questions.length:1)+' أسئلة';
+    if(s.id==='listening') sub = 'Part '+t.part+' · '+t.typeAr+' · '+t.questions.length+' أسئلة';
+    if(s.id==='reading') sub = t.typeAr+' · '+t.questions.length+' أسئلة';
+    if(s.id==='writing') sub = 'Task '+t.task+' · '+t.minWords+' كلمة · '+(t.task===1?'Task Achievement':'Task Response');
+    if(s.id==='speaking') sub = 'Part '+t.part+' · '+(t.questions?t.questions.length:1)+' أسئلة'+(t.cue?' + cue card':'');
     h += '<a class="li" href="#/task/'+s.id+'/'+t.id+'"><span class="ic">'+(ix+1)+'</span>'+
       '<span class="tx"><b>'+esc(t.title)+' '+UI.phBadge(t.ph)+'</b><span>'+esc(sub)+'</span></span>'+
       '<span class="val">'+(sc? sc.c+'/'+sc.t : '›')+'</span></a>';
@@ -1181,8 +1871,8 @@ SCREENS.task = function(R){
     '<div class="sub">'+kindTitle(kind)+(kind==='writing'?' · Task '+t.task:'')+'</div></div>';
 
   if(kind==='listening'){
-    h += '<div class="card" style="margin-top:12px"><div class="row"><div class="grow"><b class="small">الصوت</b><div class="small muted">القسم '+t.section+' · صوت مؤقت بنطق المتصفح لحد ما نركّب ملفات الصوت</div></div>'+
-      UI.playBtn(t.audio,'استماع · '+t.title,'القسم '+t.section,'solid')+'</div>'+
+    h += '<div class="card" style="margin-top:12px"><div class="row"><div class="grow"><b class="small">الصوت</b><div class="small muted">Part '+t.part+' · '+esc(t.typeAr)+' · الصوت بنطق المتصفح، والتكرار من الإعدادات</div></div>'+
+      UI.playBtn(t.audio,'استماع · '+t.title,'Part '+t.part,'solid')+'</div>'+
       '<div class="small muted" style="margin-top:10px">تقدر تسمع مرتين. في الامتحان الحقيقي مرة واحدة.</div></div>';
     h += '<div class="sec"><h2>الأسئلة</h2><span class="more">'+t.questions.length+'</span></div>';
     t.questions.forEach(function(q,i){
@@ -1201,6 +1891,12 @@ SCREENS.task = function(R){
     h += '<div class="card" style="margin-top:12px"><b class="small">المطلوب</b>'+
       '<div class="ex" style="margin-top:8px">'+esc(t.prompt_en)+'<span class="ar">'+esc(t.prompt_ar)+'</span></div>'+
       '<div class="small muted" style="margin-top:10px">الحد الأدنى '+t.minWords+' كلمة</div></div>';
+    if(t.data){
+      h += '<div class="card"><b class="small">البيانات</b><div style="overflow:auto;margin-top:8px"><table style="width:100%;border-collapse:collapse;direction:ltr;font-family:Segoe UI,sans-serif;font-size:14px">'+
+        '<tr>'+t.data.head.map(function(x){ return '<th style="border:1px solid var(--line);padding:6px;text-align:left;background:var(--panel-2)">'+esc(x)+'</th>'; }).join('')+'</tr>'+
+        t.data.rows.map(function(r){ return '<tr>'+r.map(function(c){ return '<td style="border:1px solid var(--line);padding:6px">'+esc(c)+'</td>'; }).join('')+'</tr>'; }).join('')+
+      '</table></div></div>';
+    }
     h += '<div class="sec"><h2>الخطة</h2><span class="more">'+(t.guide||[]).length+' خطوات</span></div>';
     h += '<div class="list">';
     (t.guide||[]).forEach(function(g,i){ h += '<div class="li"><span class="ic">'+(i+1)+'</span><span class="tx"><b style="font-weight:600">'+esc(g)+'</b></span></div>'; });
@@ -1644,7 +2340,8 @@ SCREENS.settings = function(){
     ['#/banks','بنك الصور','كلمات بالصور',window.IC.img],
     ['#/review','المراجعة','الكلمات المستحقة',window.IC.refresh],
     ['#/test','الاختبار','محاكاة سريعة',window.IC.clock],
-    ['#/stats','الإحصاءات','الأرقام والتقدم',window.IC.chart]
+    ['#/stats','الإحصاءات','الأرقام والتقدم',window.IC.chart],
+    ['#/ref','المعايير الرسمية','شكل آيلتس ومعايير التصحيح',window.IC.spark]
   ].forEach(function(r){
     h += '<a class="li" href="'+r[0]+'"><span class="ic">'+r[3]+'</span><span class="tx"><b>'+r[1]+'</b><span>'+r[2]+'</span></span><span class="val">›</span></a>';
   });
@@ -1685,6 +2382,34 @@ SCREENS.settings = function(){
     '<button class="btn ghost" style="margin-top:12px" onclick="RESET()">مسح التقدم والبدء من الأول</button></div>';
 
   h += '</div>';
+  return h;
+};
+
+SCREENS.ref = function(){
+  var R0 = D.ref || {sources:[],format:{},cefr:[],writingT1:[],writingT2:[],speaking:[],note:''};
+  var h = window.TOPBAR('المعايير الرسمية','من ielts.org مباشرة',true);
+  h += '<div class="page">';
+  h += '<div class="card flat"><div class="small muted">'+esc(R0.note||'')+'</div></div>';
+  h += '<div class="sec"><h2>شكل الامتحان</h2></div><div class="list">';
+  [['الاستماع',R0.format.listening],['القراءة',R0.format.reading],['الكتابة',R0.format.writing],['المحادثة',R0.format.speaking]].forEach(function(r){
+    h += '<div class="li"><span class="tx"><b>'+esc(r[0])+'</b><span>'+esc(r[1]||'')+'</span></span></div>';
+  });
+  h += '</div>';
+  h += '<div class="sec"><h2>آيلتس مقابل CEFR</h2><span class="more">الجدول الرسمي</span></div><div class="list">';
+  (R0.cefr||[]).forEach(function(c){
+    h += '<div class="li"><span class="ic" style="font-family:Segoe UI,sans-serif;font-size:14px">'+esc(c.lvl)+'</span><span class="tx"><b>'+esc(c.bands)+'</b><span>مستوى '+esc(c.lvl)+'</span></span></div>';
+  });
+  h += '</div>';
+  h += '<div class="sec"><h2>معايير تصحيح الكتابة</h2></div>';
+  h += '<div class="card"><b class="small">Task 1</b><ul style="margin:8px 0 0;padding-inline-start:18px" class="small">'+(R0.writingT1||[]).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'+
+    '<div class="hr"></div><b class="small">Task 2</b><ul style="margin:8px 0 0;padding-inline-start:18px" class="small">'+(R0.writingT2||[]).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div>';
+  h += '<div class="sec"><h2>معايير تصحيح المحادثة</h2></div>';
+  h += '<div class="card"><ul style="margin:0;padding-inline-start:18px" class="small">'+(R0.speaking||[]).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div>';
+  h += '<div class="sec"><h2>المصادر</h2></div><div class="list">';
+  (R0.sources||[]).forEach(function(sr){
+    h += '<a class="li" href="'+esc(sr.u)+'" target="_blank" rel="noopener"><span class="tx"><b style="font-size:14px">'+esc(sr.t)+'</b><span style="direction:ltr;text-align:right;font-size:11px">'+esc(sr.u)+'</span></span><span class="val">↗</span></a>';
+  });
+  h += '</div></div>';
   return h;
 };
 
