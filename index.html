@@ -172,7 +172,7 @@ html[data-theme="dark"] .playbtn.solid svg{stroke:#1A1408}
 .li .ic{width:40px;height:40px;border-radius:12px;background:var(--gold-dim);display:grid;place-items:center;flex:0 0 auto;color:var(--gold-2);font-size:18px;font-weight:700}
 .li .tx{flex:1;min-width:0}
 .li .tx b{display:block;font-size:16px;font-weight:600;line-height:1.35}
-.li .tx span{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.li .tx > span{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
 .li .go{color:var(--muted);font-size:18px;flex:0 0 auto}
 .li .val{font-size:13px;color:var(--muted);flex:0 0 auto}
 
@@ -3474,6 +3474,24 @@ window.MOCKS = [
 
   function svgOpen(w,h){ return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" style="display:block;max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif">'; }
 
+  /* تقسيم اسم المحور على سطرين بدل ما يتقطع */
+  function wrapLab(t, maxChars){
+    t = String(t==null?'':t);
+    if(t.length <= maxChars) return [t];
+    var mid = Math.ceil(t.length/2);
+    var sp = t.lastIndexOf(' ', mid);
+    if(sp < 3) sp = t.indexOf(' ', mid);
+    var a, b;
+    if(sp > 0 && sp < t.length-1){ a = t.slice(0,sp); b = t.slice(sp+1); }
+    else { a = t.slice(0,mid); b = t.slice(mid); }
+    return [a,b];
+  }
+  function labFont(lines, maxChars){
+    var worst = 0;
+    lines.forEach(function(l){ if(l.length>worst) worst = l.length; });
+    return worst<=maxChars ? 9 : Math.max(6.5, 9*maxChars/worst);
+  }
+
   function line(data){
     var head=data.head, rows=data.rows;
     var series=head.slice(1).map(function(h,i){ return {name:h, idx:i+1, color:COLORS[i%COLORS.length]}; });
@@ -3493,7 +3511,12 @@ window.MOCKS = [
     var perRow = (series.length<=3 && lmax<=12) ? series.length : (series.length>2 ? 2 : series.length);
     var lrows = Math.ceil(series.length/perRow);
     var W=360,H=230+(lrows-1)*15, L=38, R=12, T=16, B=46+(lrows-1)*15;
-    var iw=W-L-R, ih=H-T-B;
+    var iw=W-L-R;
+    var xMax = Math.max(9, Math.floor((iw/rows.length)/4.9));
+    var xlabs = rows.map(function(r){ return wrapLab(r[0], xMax); });
+    var xwrap = xlabs.some(function(l){ return l.length>1; });
+    if(xwrap){ B += 11; H += 11; }
+    var ih=H-T-B;
     function X(i){ return L + (rows.length===1?iw/2:(i*iw/(rows.length-1))); }
     function Y(v){ return T + ih - ((v-min)/(max-min||1))*ih; }
     var s=svgOpen(W,H);
@@ -3507,8 +3530,10 @@ window.MOCKS = [
     rows.forEach(function(r,i){
       var anc = rows.length>1 ? (i===0?'start':(i===rows.length-1?'end':'middle')) : 'middle';
       var lx = i===0 ? L : (i===rows.length-1 ? (W-R) : X(i));
-      var perL = Math.max(9, Math.floor((iw/rows.length)/4.9));
-      s += '<text x="'+lx.toFixed(1)+'" y="'+(T+ih+16)+'" font-size="9" fill="#6B6152" text-anchor="'+anc+'">'+String(r[0]).slice(0,perL)+'</text>';
+      var ls = xlabs[i], fs = labFont(ls, xMax), y0 = T+ih+16;
+      ls.forEach(function(t,li){
+        s += '<text x="'+lx.toFixed(1)+'" y="'+(y0+li*11).toFixed(1)+'" font-size="'+fs.toFixed(1)+'" fill="#6B6152" text-anchor="'+anc+'">'+t+'</text>';
+      });
     });
     // lines
     series.forEach(function(se){
@@ -3539,8 +3564,13 @@ window.MOCKS = [
     for(var mi=0; mi<mults.length; mi++){ if(step*mults[mi]*4>=raw){ step=step*mults[mi]; break; } }
     var max=step*4;
     var W=360,H=240,L=34,R=10,T=14,B=56;
-    var iw=W-L-R, ih=H-T-B;
+    var iw=W-L-R;
     var groupW=iw/rows.length, barW=Math.min(18,(groupW-10)/series.length);
+    var bMax = Math.max(9, Math.floor(groupW/4.9));
+    var blabs = rows.map(function(r){ return wrapLab(r[0], bMax); });
+    var bwrap = blabs.some(function(l){ return l.length>1; });
+    if(bwrap){ B += 11; H += 11; }
+    var ih=H-T-B;
     var s=svgOpen(W,H);
     for(var g=0; g<=4; g++){
       var v=max*g/4, y=T+ih-(g*ih/4);
@@ -3554,8 +3584,10 @@ window.MOCKS = [
         var bh=(v/max)*ih, x=gx-(series.length*barW)/2+j*barW, y=T+ih-bh;
         s += '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="'+se.color+'" rx="2"/>';
       });
-      var perB = Math.max(9, Math.floor(groupW/4.9));
-      s += '<text x="'+gx.toFixed(1)+'" y="'+(T+ih+16)+'" font-size="9" fill="#6B6152" text-anchor="middle">'+String(r[0]).slice(0,perB)+'</text>';
+      var ls = blabs[i], fs = labFont(ls, bMax), y0 = T+ih+16;
+      ls.forEach(function(t,li){
+        s += '<text x="'+gx.toFixed(1)+'" y="'+(y0+li*11).toFixed(1)+'" font-size="'+fs.toFixed(1)+'" fill="#6B6152" text-anchor="middle">'+t+'</text>';
+      });
     });
     s += '<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="#B8AD98" stroke-width="1.2"/>';
     series.forEach(function(se,i){
@@ -3734,9 +3766,11 @@ window.MOCKS = [
     else b = 4.5;
     if(task===1 && m.numbers >= 4 && b < 8) b += 0.5;
     if(task===2 && m.hedges >= 2 && b < 8) b += 0.5;
-    var why = 'كتبت '+m.wc+' كلمة'+(minWords?(' من '+minWords+' مطلوبة'):'')+'، وده '+
+    var A = window.ARn;
+    var why = 'كتبت '+A(m.wc,'كلمة واحدة','كلمتين','كلمات','كلمة')+(minWords?(' من '+minWords+' مطلوبة'):'')+'، وده '+
       (ratio>=1?'يغطي المطلوب':(ratio>=0.7?'أقل من المطلوب شوية':'أقل بكتير من المطلوب'))+
-      (task===1 ? ('، وفيه '+m.numbers+' رقم أو نسبة مستخدمة في الوصف') : ('، وفيه '+m.hedges+' تعبير تحفّظ أكاديمي'));
+      (task===1 ? ('، وفيه '+A(m.numbers,'رقم أو نسبة','رقمين أو نسبتين','أرقام أو نسب','رقمًا أو نسبة')+' مستخدمة في الوصف')
+                : ('، وفيه '+A(m.hedges,'تعبير تحفّظ واحد','تعبيرين تحفّظ','تعبيرات تحفّظ','تعبير تحفّظ')+' أكاديمي'));
     return {band:clamp(round5(b),3,8), why:why};
   }
 
@@ -3752,8 +3786,11 @@ window.MOCKS = [
     else b = 4.5;
     if(m.wc < 80) b = Math.min(b, 5.5);
     else if(m.wc < 140) b = Math.min(b, 6.5);
-    var why = 'استخدمت '+m.ucount+' كلمة مختلفة من '+m.wc+' ('+Math.round(m.ttr*100)+'% تنوع)، ومنها '+
-      m.adv+' كلمة طويلة أو متخصصة. '+(m.ttr>=0.5?'التنوع كويس.':'التنوع قليل، فيه تكرار.');
+    var A = window.ARn;
+    var why = 'استخدمت '+A(m.ucount,'كلمة مختلفة واحدة','كلمتين مختلفتين','كلمات مختلفة','كلمة مختلفة')+' من '+
+      A(m.wc,'كلمة واحدة','كلمتين','كلمات','كلمة')+' ('+Math.round(m.ttr*100)+'% تنوع)، ومنها '+
+      A(m.adv,'كلمة طويلة أو متخصصة واحدة','كلمتين طويلتين أو متخصصتين','كلمات طويلة أو متخصصة','كلمة طويلة أو متخصصة')+'. '+
+      (m.ttr>=0.5?'التنوع كويس.':'التنوع قليل، فيه تكرار.');
     return {band:clamp(round5(b),3,8), why:why};
   }
 
@@ -3768,8 +3805,10 @@ window.MOCKS = [
     else if(m.links >= 2) b = 5.0;
     else b = 4.5;
     if(m.wc < 80) b = Math.min(b, 5.0);
-    var why = 'عندك '+m.paras+' فقرة و'+m.links+' رابط منطقي. '+
-      (m.paras >= needParas ? 'التقسيم مناسب.' : 'المطلوب '+needParas+' فقرات على الأقل عشان التقسيم يبان.');
+    var A = window.ARn;
+    var why = 'عندك '+A(m.paras,'فقرة واحدة','فقرتين','فقرات','فقرة')+' و'+
+      A(m.links,'رابط منطقي واحد','رابطين منطقيين','روابط منطقية','رابطًا منطقيًا')+'. '+
+      (m.paras >= needParas ? 'التقسيم مناسب.' : 'المطلوب '+A(needParas,'فقرة واحدة','فقرتين','فقرات','فقرة')+' على الأقل عشان التقسيم يبان.');
     return {band:clamp(round5(b),3,8), why:why};
   }
 
@@ -3784,8 +3823,11 @@ window.MOCKS = [
     else b = 5.0;
     if(m.avgLen < 8 && m.wc > 40) b = Math.min(b, 5.0);
     if(m.wc < 80) b = Math.min(b, 6.0);
-    var why = m.sents+' جملة، متوسط طول الجملة '+m.avgLen+' كلمة، و'+m.complex+' تركيب تابع (which, although, whereas…)، و'+
-      m.tenses+' نمط زمني مختلف. '+(m.avgLen<8 ? 'جمل قصيرة جدًا، تحتاج جمل أطول.' : (m.avgLen>28 ? 'جمل طويلة ممكن يتوه المعنى.' : 'الطول مناسب.'));
+    var A = window.ARn;
+    var why = A(m.sents,'جملة واحدة','جملتين','جمل','جملة')+'، متوسط طول الجملة '+
+      A(m.avgLen,'كلمة واحدة','كلمتين','كلمات','كلمة')+'، و'+
+      A(m.complex,'تركيب تابع واحد','تركيبين تابعين','تراكيب تابعة','تركيبًا تابعًا')+' (which, although, whereas…)، و'+
+      A(m.tenses,'نمط زمني واحد','نمطين زمنيين','أنماط زمنية','نمطًا زمنيًا')+' مختلف. '+(m.avgLen<8 ? 'جمل قصيرة جدًا، تحتاج جمل أطول.' : (m.avgLen>28 ? 'جمل طويلة ممكن يتوه المعنى.' : 'الطول مناسب.'));
     return {band:clamp(round5(b),3,8), why:why};
   }
 
@@ -3798,7 +3840,11 @@ window.MOCKS = [
     else if(m.links >= 3 && m.wc >= 60) b = 6.0;
     else if(m.wc >= 45) b = 5.5;
     else b = 5.0;
-    var why = 'كتبت '+m.wc+' كلمة في '+m.sents+' جملة، ومعاها '+m.links+' رابط و'+m.complex+' تركيب تابع. '+
+    var A = window.ARn;
+    var why = 'كتبت '+A(m.wc,'كلمة واحدة','كلمتين','كلمات','كلمة')+' في '+
+      A(m.sents,'جملة واحدة','جملتين','جمل','جملة')+'، ومعاها '+
+      A(m.links,'رابط واحد','رابطين','روابط','رابطًا')+' و'+
+      A(m.complex,'تركيب تابع واحد','تركيبين تابعين','تراكيب تابعة','تركيبًا تابعًا')+'. '+
       (m.wc>=120 ? 'الطول كافي لموضوع كامل.' : 'الطول قليل لمحادثة كاملة (الأفضل ١٢٠ كلمة+ للجزء التاني).');
     return {band:clamp(round5(b),3,8), why:why};
   }
@@ -3890,6 +3936,24 @@ var DEF = {
 var ST;
 var KEY = (D.app && D.app.key ? D.app.key : 'enapp.v1');
 window.STOREKEY = KEY;
+/* ---------- عدّ عربي: من ٣ لـ١٠ جمع، ومن ١١ وفوق مفرد، و١ و٢ ليهم صيغتهم ---------- */
+function ARn(n, one, two, few, many){
+  n = Math.round(Number(n)||0);
+  if(n===1) return one;
+  if(n===2) return two;
+  if(n>=3 && n<=10) return n+' '+few;
+  return n+' '+many;
+}
+window.ARn = ARn;
+/* نفس القاعدة بس من غير الرقم — للخانات اللي الرقم فيها لوحده */
+function ARw(n, one, two, few, many){
+  n = Math.round(Number(n)||0);
+  if(n===1) return one;
+  if(n===2) return two;
+  if(n>=3 && n<=10) return few;
+  return many;
+}
+window.ARw = ARw;
 function loadState(){
   try{
     var raw = localStorage.getItem(KEY+'.state');
@@ -4147,6 +4211,7 @@ function isoLatin(root){
       sp.setAttribute('dir','ltr');
       sp.style.unicodeBidi = 'isolate';
       sp.style.direction = 'ltr';
+      sp.style.display = 'inline';
       sp.textContent = core;
       frag.appendChild(sp);
       if(trail) frag.appendChild(document.createTextNode(trail));
@@ -4287,7 +4352,7 @@ SCREENS.home = function(){
 
   /* كمل من هنا */
   if(firstUnit){
-    h += '<div class="sec"><h2>كمل من هنا</h2><span class="more">'+lp.done+' من '+lp.total+' وحدة</span></div>';
+    h += '<div class="sec"><h2>كمل من هنا</h2><span class="more">'+lp.done+' من '+ARn(lp.total,'وحدة واحدة','وحدتين','وحدات','وحدة')+'</span></div>';
     h += '<div class="card">'+
       '<div class="row"><div class="grow"><b style="font-size:17px">الوحدة '+firstUnit.no+': '+esc(firstUnit.title)+'</b>'+
       '<div class="small muted" style="direction:ltr;text-align:right">'+esc(firstUnit.en)+'</div></div>'+
@@ -4307,7 +4372,7 @@ SCREENS.home = function(){
 
   /* خطة اليوم */
   var plan = [
-    {t:'مراجعة '+(due||'—')+' كلمة مستحقة', s:'مراجعة متباعدة', h:'#/review', ok:due===0},
+    {t:'مراجعة '+(due? ARn(due,'كلمة واحدة مستحقة','كلمتين مستحقتين','كلمات مستحقة','كلمة مستحقة') : 'مفيش كلمات مستحقة'), s:'مراجعة متباعدة', h:'#/review', ok:due===0},
     {t:'وحدة جديدة', s:esc(firstUnit? firstUnit.title : ''), h:'#/lesson/'+(firstUnit?firstUnit.id:''), ok:false},
     {t:'تمرين مهارة', s:'استماع أو قراءة', h:'#/practice', ok:false}
   ];
@@ -4321,7 +4386,7 @@ SCREENS.home = function(){
 
   /* تقدم */
   h += '<div class="sec"><h2>تقدمك</h2><a class="more" href="#/stats">الإحصاءات</a></div>';
-  h += '<div class="card"><div class="row"><div class="grow"><b>'+esc(lv.name)+'</b><div class="small muted">'+lp.done+' وحدة مكتملة من '+lp.total+'</div></div><b style="color:var(--gold-2)">'+lp.pct+'%</b></div>'+
+  h += '<div class="card"><div class="row"><div class="grow"><b>'+esc(lv.name)+'</b><div class="small muted">'+lp.done+' من '+ARn(lp.total,'وحدة واحدة','وحدتين','وحدات','وحدة')+' مكتملة'+'</div></div><b style="color:var(--gold-2)">'+lp.pct+'%</b></div>'+
     '<div style="margin-top:10px">'+UI.bar(lp.pct)+'</div></div>';
 
   h += '</div>';
@@ -4340,7 +4405,7 @@ SCREENS.lessons = function(){
   });
   h += '</div>';
   var lp = DB.levelProgress(lv.id);
-  h += '<div class="card flat"><div class="row"><div class="grow small muted">'+lp.done+' من '+lp.total+' وحدة مكتملة</div><b class="small" style="color:var(--gold-2)">'+lp.pct+'%</b></div><div style="margin-top:8px">'+UI.bar(lp.pct)+'</div></div>';
+  h += '<div class="card flat"><div class="row"><div class="grow small muted">'+lp.done+' من '+ARn(lp.total,'وحدة واحدة','وحدتين','وحدات','وحدة')+' مكتملة</div><b class="small" style="color:var(--gold-2)">'+lp.pct+'%</b></div><div style="margin-top:8px">'+UI.bar(lp.pct)+'</div></div>';
   h += '<div class="list">';
   us.forEach(function(u){
     var p = DB.lessonProgress(u);
@@ -4381,7 +4446,7 @@ SCREENS.lesson = function(R){
   h += '</div>';
 
   if(stage==='vocab'){
-    h += '<div class="sec"><h2>المفردات</h2><span class="more">'+u.vocab.length+' كلمة</span></div>';
+    h += '<div class="sec"><h2>المفردات</h2><span class="more">'+ARn(u.vocab.length,'كلمة واحدة','كلمتين','كلمات','كلمة')+'</span></div>';
     u.vocab.forEach(function(v,i){
       h += '<div class="card">'+
         '<div class="row"><div class="grow"><div class="word-hero" style="text-align:right;padding:0">'+
@@ -4496,7 +4561,7 @@ SCREENS.skill = function(R){
     var sub = '';
     if(s.id==='listening') sub = 'Part '+t.part+' · '+t.typeAr+' · '+t.questions.length+' أسئلة';
     if(s.id==='reading') sub = t.typeAr+' · '+t.questions.length+' أسئلة';
-    if(s.id==='writing') sub = 'Task '+t.task+' · '+t.minWords+' كلمة · '+(t.task===1?'Task Achievement':'Task Response');
+    if(s.id==='writing') sub = 'Task '+t.task+' · '+ARn(t.minWords,'كلمة واحدة','كلمتين','كلمات','كلمة')+' · '+(t.task===1?'Task Achievement':'Task Response');
     if(s.id==='speaking') sub = 'Part '+t.part+' · '+(t.questions?t.questions.length:1)+' أسئلة'+(t.cue?' + cue card':'');
     h += '<a class="li" href="#/task/'+s.id+'/'+t.id+'"><span class="ic">'+(ix+1)+'</span>'+
       '<span class="tx"><b>'+esc(t.title)+' '+UI.phBadge(t.ph)+'</b><span>'+esc(sub)+'</span></span>'+
@@ -4541,7 +4606,7 @@ SCREENS.task = function(R){
   if(kind==='writing'){
     h += '<div class="card" style="margin-top:12px"><b class="small">المطلوب</b>'+
       '<div class="ex" style="margin-top:8px">'+esc(t.prompt_en)+'<span class="ar">'+esc(t.prompt_ar)+'</span></div>'+
-      '<div class="small muted" style="margin-top:10px">الحد الأدنى '+t.minWords+' كلمة</div></div>';
+      '<div class="small muted" style="margin-top:10px">الحد الأدنى '+ARn(t.minWords,'كلمة واحدة','كلمتين','كلمات','كلمة')+'</div></div>';
     if(t.data){
       h += '<div class="card"><b class="small">الرسم</b><div dir="ltr" style="margin-top:8px">'+window.CHART_HTML(t.data, t.prompt_en, t.title)+'</div></div>';
     }
@@ -4668,7 +4733,7 @@ window.MCQ = function(key, ok, btn){
 window.WCOUNT = function(){
   var t = document.getElementById('wtext'); if(!t) return;
   var n = (t.value.trim().match(/\S+/g)||[]).length;
-  var c = document.getElementById('wcount'); if(c) c.textContent = n+' كلمة';
+  var c = document.getElementById('wcount'); if(c) c.textContent = ARn(n,'كلمة واحدة','كلمتين','كلمات','كلمة');
 };
 window.BAND_SHOW_W = function(){
   var t = document.getElementById('wtext'), out = document.getElementById('bandout');
@@ -4824,7 +4889,7 @@ SCREENS.practice = function(){
   h += '<div class="page">';
   var items = [
     {t:'تحدي اليوم', s:'٥ أسئلة في دقيقتين', h:'#/test', ic:window.IC.sun},
-    {t:'كلماتي الصعبة', s:due? due+' كلمة مستحقة' : 'مفيش كلمات مستحقة', h:'#/review', ic:window.IC.dia},
+    {t:'كلماتي الصعبة', s:due? ARn(due,'كلمة واحدة مستحقة','كلمتين مستحقتين','كلمات مستحقة','كلمة مستحقة') : 'مفيش كلمات مستحقة', h:'#/review', ic:window.IC.dia},
     {t:'اختبار محاكاة', s:'نفس شكل آيلتس', h:'#/test', ic:window.IC.clock},
     {t:'تمرين استماع', s:'قسم ١ · نموذج حجز', h:'#/task/listening/l1', ic:window.IC.ear},
     {t:'تمرين قراءة', s:'TFNG + ملء فراغات', h:'#/task/reading/r1', ic:window.IC.book},
@@ -4862,7 +4927,7 @@ SCREENS.review = function(){
     h += '</div>';
     return h;
   }
-  h += '<div class="card flat"><div class="row"><div class="grow small muted">'+due.length+' كلمة مستحقة</div><span class="badge">اليوم</span></div></div>';
+  h += '<div class="card flat"><div class="row"><div class="grow small muted">'+ARn(due.length,'كلمة واحدة مستحقة','كلمتين مستحقتين','كلمات مستحقة','كلمة مستحقة')+'</div><span class="badge">اليوم</span></div></div>';
   due.forEach(function(x){
     h += '<div class="card" id="rv-'+esc(x.k)+'">'+
       '<div class="row"><div class="grow"><div style="font-size:24px;font-weight:700;direction:ltr">'+esc(x.en)+'</div>'+
@@ -4974,17 +5039,17 @@ SCREENS.stats = function(){
   var todayN = window.ST.days[window.TODAYKEY()]||0;
   h += '<div class="page">';
   h += '<div class="stat">'+
-    '<div><b>'+window.STREAK()+'</b><span>يوم متواصل</span></div>'+
-    '<div><b>'+srs+'</b><span>كلمة في المراجعة</span></div>'+
-    '<div><b>'+todayN+'</b><span>نشاط النهاردة</span></div>'+
+    '<div><b>'+window.STREAK()+'</b><span>'+ARw(window.STREAK(),'يوم متواصل','يومان متواصلان','أيام متواصلة','يومًا متواصلًا')+'</span></div>'+
+    '<div><b>'+srs+'</b><span>'+ARw(srs,'كلمة في المراجعة','كلمتان في المراجعة','كلمات في المراجعة','كلمة في المراجعة')+'</span></div>'+
+    '<div><b>'+todayN+'</b><span>'+ARw(todayN,'نشاط النهاردة','نشاطين النهاردة','أنشطة النهاردة','نشاط النهاردة')+'</span></div>'+
   '</div>';
   h += '<div class="sec"><h2>المستوى الحالي</h2><span class="more">'+esc(lv.name)+'</span></div>';
-  h += '<div class="card"><div class="row"><div class="grow"><b>'+lp.done+' / '+lp.total+' وحدة</b><div class="small muted">'+esc(lv.band)+'</div></div><b style="color:var(--gold-2)">'+lp.pct+'%</b></div><div style="margin-top:10px">'+UI.bar(lp.pct)+'</div></div>';
+  h += '<div class="card"><div class="row"><div class="grow"><b>'+lp.done+' / '+ARn(lp.total,'وحدة واحدة','وحدتين','وحدات','وحدة')+'</b><div class="small muted">'+esc(lv.band)+'</div></div><b style="color:var(--gold-2)">'+lp.pct+'%</b></div><div style="margin-top:10px">'+UI.bar(lp.pct)+'</div></div>';
   h += '<div class="sec"><h2>المهارات</h2></div>';
   h += '<div class="list">';
   D.skills.forEach(function(s){
     var arr = (D[s.id]||[]), done = arr.filter(function(t){ return scores[t.id]; }).length;
-    h += '<a class="li" href="#/skill/'+s.id+'"><span class="ic">'+s.ic+'</span><span class="tx"><b>'+esc(s.name)+'</b><span>'+done+' من '+arr.length+' مهام</span></span>'+
+    h += '<a class="li" href="#/skill/'+s.id+'"><span class="ic">'+s.ic+'</span><span class="tx"><b>'+esc(s.name)+'</b><span>'+done+' من '+ARn(arr.length,'مهمة واحدة','مهمتين','مهام','مهمة')+'</span></span>'+
       '<span class="val">'+Math.round(done/arr.length*100)+'%</span></a>';
   });
   h += '</div>';
@@ -5232,14 +5297,14 @@ window.addEventListener('load', function(){
       }
       if(skill==='reading'){
         m.passages.forEach(function(p,pi){
-          h += '<div class="sec"><h2>النص '+(pi+1)+'</h2><span class="more">'+p.questions.length+' سؤال</span></div>';
+          h += '<div class="sec"><h2>النص '+(pi+1)+'</h2><span class="more">'+ARn(p.questions.length,'سؤال واحد','سؤالين','أسئلة','سؤالًا')+'</span></div>';
           h += '<div class="passage"><div class="en">'+esc(p.passage_en)+'</div><div class="ar">'+esc(p.passage_ar)+'</div></div>';
           p.questions.forEach(function(q,qi){ n++; h += mkQ(q, 'p'+(pi+1)+'q'+(qi+1), n); });
         });
       }
       if(skill==='writing'){
         m.tasks.forEach(function(t,ti){
-          h += '<div class="sec"><h2>Task '+t.task+'</h2><span class="more">'+t.minWords+' كلمة+</span></div>';
+          h += '<div class="sec"><h2>Task '+t.task+'</h2><span class="more">'+ARn(t.minWords,'كلمة واحدة','كلمتين','كلمات','كلمة')+'+</span></div>';
           h += '<div class="card"><div class="ex">'+esc(t.prompt_en)+'<span class="ar">'+esc(t.prompt_ar)+'</span></div>';
           if(t.data){
             h += '<div dir="ltr" style="margin-top:10px">'+window.CHART_HTML(t.data, t.prompt_en, t.title)+'</div>';
